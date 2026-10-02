@@ -1,45 +1,7 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Sprint 2 - Deliverable</h1>
-&lt;!--
-GUÍA GENERAL (los comentarios &lt;!-- --&gt; no se ven en la wiki, solo en el editor; bórrenlos al final):
-<ul>
-<li>Todo lo marcado como <em>TBD</em> lo tiene que escribir el equipo.</li>
-<li>Regla del curso: NO puede ir contenido generado por IA en la entrega final. Esta plantilla solo trae
-estructura y datos que ustedes ya habían definido (BQs, tipos, responsables). Las justificaciones
-(rationale) y descripciones deben ser redactadas por ustedes.</li>
-<li>Ojo: cualquier edición a la wiki después del deadline = nota 0 para el grupo.
---&gt;</li>
-</ul>
-<h2>Table of Contents</h2>
-<ol>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#1-business-questions">Business Questions</a></li>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#2-analytics-pipeline">Analytics Pipeline</a></li>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#3-architectural-design">Architectural Design</a></li>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#4-implemented-features">Implemented Features</a></li>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#5-implemented-views">Implemented Views</a></li>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#6-ethics-video">Ethics Video</a></li>
-<li><a href="https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#7-repository-evidence-and-collaboration">Repository Evidence and Collaboration</a></li>
-</ol>
-<h3>Team Responsibilities Overview</h3>
-&lt;!-- Resumen rápido para los TAs. Llenar cuando cada uno confirme su parte. --&gt;
-
-Member | BQ | Architectural pattern (contribution) | Design pattern (responsible) | View(s)
--- | -- | -- | -- | --
-Miguel Cabrera | BQ 5 | TBD | TBD | TBD
-Joel Niño | BQ 11 | TBD | TBD | TBD
-Daniela Martínez | BQ 13 | TBD | TBD | TBD
-Sofía Arias | BQ 7 | TBD | TBD | TBD
-Sofía Morato | BQ 12 | TBD | TBD | TBD
-Nicolás Godoy | TBD | TBD | TBD | TBD
-
-
-<p><em>TBD: short description of how the team organized and reviewed the work.</em></p></body></html><!--EndFragment-->
-</body>
-</html># Sprint 2 - Deliverable
+# Sprint 2 - Deliverable
 
 <!--
-GUÍA GENERAL (los comentarios <!-- --> no se ven en la wiki, solo en el editor; bórrenlos al final):
+GUÍA GENERAL (estos comentarios no se ven en la wiki publicada, solo en el editor; bórrenlos al final):
 - Todo lo marcado como _TBD_ lo tiene que escribir el equipo.
 - Regla del curso: NO puede ir contenido generado por IA en la entrega final. Esta plantilla solo trae
   estructura y datos que ustedes ya habían definido (BQs, tipos, responsables). Las justificaciones
@@ -49,13 +11,13 @@ GUÍA GENERAL (los comentarios <!-- --> no se ven en la wiki, solo en el editor;
 
 ## Table of Contents
 
-1. [[Business Questions](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#1-business-questions)](#1-business-questions)
-2. [[Analytics Pipeline](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#2-analytics-pipeline)](#2-analytics-pipeline)
-3. [[Architectural Design](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#3-architectural-design)](#3-architectural-design)
-4. [[Implemented Features](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#4-implemented-features)](#4-implemented-features)
-5. [[Implemented Views](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#5-implemented-views)](#5-implemented-views)
-6. [[Ethics Video](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#6-ethics-video)](#6-ethics-video)
-7. [[Repository Evidence and Collaboration](https://claude.ai/chat/39f4283e-95ac-4210-a61b-54e290e23aec#7-repository-evidence-and-collaboration)](#7-repository-evidence-and-collaboration)
+1. [Business Questions](#1-business-questions)
+2. [Analytics Pipeline](#2-analytics-pipeline)
+3. [Architectural Design](#3-architectural-design)
+4. [Implemented Features](#4-implemented-features)
+5. [Implemented Views](#5-implemented-views)
+6. [Ethics Video](#6-ethics-video)
+7. [Repository Evidence and Collaboration](#7-repository-evidence-and-collaboration)
 
 ### Team Responsibilities Overview
 
