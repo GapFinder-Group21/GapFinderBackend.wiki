@@ -486,15 +486,19 @@ The analytics dashboard shows the answers to all the business questions implemen
 
 ### Type 2: BQ 3 and BQ 5
 
-IMAGE_TYPE_2
+<img width="1547" height="751" alt="Type2" src="https://github.com/user-attachments/assets/21717ebf-0fa7-483b-acda-02c4148a2267" />
 
 ### Type 3: BQ 7
 
-IMAGE_TYPE_3
+<img width="1557" height="450" alt="Type3" src="https://github.com/user-attachments/assets/1bfee9ec-72c2-4745-978e-47b1c3bd7bac" />
+
 
 ### Type 4: BQ 11 and BQ 12
 
-IMAGE_TYPE_4
+
+<img width="1600" height="855" alt="Type4" src="https://github.com/user-attachments/assets/d097793f-0c93-4f95-bbd0-a6b7a63d66ff" />
+
+
 
 ### Kanban boards and issues
 
