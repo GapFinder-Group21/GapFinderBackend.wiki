@@ -174,6 +174,12 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 **Rationale:**
 
+#### 3.1.1 Domain Model
+
+**PNG filename:** sprint2-domain-model.png
+
+![Domain model](images/sprint2-domain-model.png)
+
 ### 3.2 Architecture Design: Component Interaction
 
 #### 3.2.1 Authentication flow (register / login / token refresh)
