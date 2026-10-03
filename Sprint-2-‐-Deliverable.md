@@ -445,7 +445,6 @@ Team: Daniela Martínez and Sofía Arias.
 
 ## 7. Repository Evidence and Collaboration
 
-**Kanban boards:** [GapFinder project board 2](https://github.com/orgs/GapFinder-Group21/projects/2) · [GapFinder project board 4](https://github.com/orgs/GapFinder-Group21/projects/4)
 
 | Evidence | Details |
 |---|---|
