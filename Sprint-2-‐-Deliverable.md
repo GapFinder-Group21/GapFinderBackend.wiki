@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | Miguel Cabrera | | | | |
 | Joel Niño | | | | |
-| Daniela Martínez | BQ 13 | Layered | Facade | Kotlin: Schedule, Gap detail, Friends, Match, Recommendations, Searching match, Match found, Waiting response, Match invitation, It's a match |
 | Sofía Arias | BQ 7 | Client-Server (REST resources) | Builder | Kotlin: Welcome, Register, Login, Location permission, Interests, Schedule setup, Google connect, Google calendar, Open tables map, Create open table, Open table detail, My open tables |
+| Daniela Martínez | BQ 13 | Layered | Facade | Kotlin: Schedule, Gap detail, Friends, Match, Recommendations, Searching match, Match found, Waiting response, Match invitation, It's a match |
 | Sofía Morato | BQ 12 | Layered | Adapter | Flutter: Location permission, Schedule, Campus map, Create open table, My open tables, Recommendations |
 
 **Repositories**
@@ -41,8 +41,9 @@ These are our editable .drawio files. Each diagram is shown in its section below
 | Miguel Cabrera | [diagramas-miguel-cabrera.drawio](https://github.com/user-attachments/files/32985302/diagramas-miguel-cabrera.drawio) |
 | Joel Niño | [diagramas-joel.drawio](https://github.com/user-attachments/files/32985423/diagramas-joel.drawio) |
 | Sofía Morato | [diagramas-sofia-morato.drawio](https://github.com/user-attachments/files/32985518/diagramas-sofia-morato.drawio) |
-| Sofía Arias | [diagramas-sofia-arias.drawio](https://github.com/user-attachments/files/32985595/diagramas-sofia-arias.drawio) |
 | Daniela Martínez | [diagramas-daniela.drawio](https://github.com/user-attachments/files/32985646/diagramas-daniela.drawio) |
+| Sofía Arias | [diagramas-sofia-arias.drawio](https://github.com/user-attachments/files/32985595/diagramas-sofia-arias.drawio) |
+
 
 ---
 
