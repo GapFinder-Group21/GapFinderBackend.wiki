@@ -1,14 +1,5 @@
 # Sprint 2 - Deliverable
 
-<!--
-GUÍA GENERAL (estos comentarios no se ven en la wiki publicada, solo en el editor; bórrenlos al final):
-- Todo lo marcado como _TBD_ lo tiene que escribir el equipo.
-- Regla del curso: NO puede ir contenido generado por IA en la entrega final. Esta plantilla solo trae
-  estructura y datos que ustedes ya habían definido (BQs, tipos, responsables). Las justificaciones
-  (rationale) y descripciones deben ser redactadas por ustedes.
-- Ojo: cualquier edición a la wiki después del deadline = nota 0 para el grupo.
--->
-
 ## Table of Contents
 
 1. [Business Questions](#1-business-questions)
@@ -21,231 +12,419 @@ GUÍA GENERAL (estos comentarios no se ven en la wiki publicada, solo en el edit
 
 ### Team Responsibilities Overview
 
-<!-- Resumen rápido para los TAs. Llenar cuando cada uno confirme su parte. -->
-
-| Member | BQ | Architectural pattern (contribution) | Design pattern (responsible) | View(s) |
-|---|---|---|---|---|
-| Miguel Cabrera | BQ 5 | _TBD_ | _TBD_ | _TBD_ |
-| Joel Niño | BQ 11 | _TBD_ | _TBD_ | _TBD_ |
-| Daniela Martínez | BQ 13 | _TBD_ | _TBD_ | _TBD_ |
-| Sofía Arias | BQ 7 | _TBD_ | _TBD_ | _TBD_ |
-| Sofía Morato | BQ 12 | _TBD_ | _TBD_ | _TBD_ |
-| Nicolás Godoy | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Member | Platform | BQ | Architectural pattern (contribution) | Design pattern (responsible) | View(s) |
+|---|---|---|---|---|---|
+| Miguel Cabrera | Flutter | [BQ #] | [pattern] | [pattern] | [views] |
+| Joel Niño | Flutter | [BQ #] | [pattern] | [pattern] | [views] |
+| Sofía Morato | Flutter | [BQ #] | [pattern] | [pattern] | [views] |
+| Daniela Martínez | Kotlin | [BQ #] | [pattern] | [pattern] | [views] |
+| Sofía Arias | Kotlin | [BQ #] | [pattern] | [pattern] | [views] |
+| Nicolás Godoy | [platform] | [BQ #] | [pattern] | [pattern] | [views] |
 
 **Repositories**
 
-- Backend: https://github.com/GapFinder-Group21/GapFinderBackend
-- Frontend: _TBD_
-- Kanban board: _TBD_
+- Backend: [link]
+- Frontend (Flutter / Dart): [link]
+- Frontend (Kotlin): [link]
+- Kanban board: [link]
+
+### Diagram Source Files
+
+| Owner | Editable diagram file |
+|---|---|
+| Group | [link] |
+| Miguel Cabrera | [link] |
+| Joel Niño | [link] |
+| Sofía Morato | [link] |
+| Daniela Martínez | [link] |
+| Sofía Arias | [link] |
+| Nicolás Godoy | [link] |
 
 ---
 
 ## 1. Business Questions
 
-<!--
-Requisito: cada integrante implementa UNA BQ, que debe venir de la lista del Sprint 1.
-Para cada una: quién la hizo, tipo y rationale corto. Si cambió por feedback, comentario breve de qué cambió y por qué.
-La numeración usa la tabla de la sección 6 del Sprint 1 Deliverable.
--->
-
 | Sprint 1 # | Business Question (implemented version) | Type | Implemented by | Rationale |
 |---|---|---|---|---|
-| 5 | Which gap durations have the lowest match coverage? | Type 2 | Miguel Cabrera | _TBD_ |
-| 7 | Which connection method leads to more accepted meetups: open tables or matches? | Type 3 | Sofía Arias | _TBD_ |
-| 11 | Where do the most students have free time on campus? | Type 4 | Joel Niño | _TBD_ |
-| 12 | Which careers and semesters have the highest rate of unmatched free time on campus? | Type 4 | Sofía Morato | _TBD_ |
-| 13 | Which interests are shared by the largest groups of students who are free at the same time? | Type * | Daniela Martínez | _TBD_ |
-| _TBD_ | _TBD_ | _TBD_ | Nicolás Godoy | _TBD_ |
-
-<!-- Rationale: 1-2 frases sobre quién consume la respuesta y qué decisión se toma con ella (mismo estilo del Sprint 1). -->
+| [#] | [question] | [type] | Miguel Cabrera | [rationale] |
+| [#] | [question] | [type] | Joel Niño | [rationale] |
+| [#] | [question] | [type] | Sofía Morato | [rationale] |
+| [#] | [question] | [type] | Daniela Martínez | [rationale] |
+| [#] | [question] | [type] | Sofía Arias | [rationale] |
+| [#] | [question] | [type] | Nicolás Godoy | [rationale] |
+| [#] (group) | [question] | Type 2 | Group | [rationale] |
 
 ### 1.1 Changes after feedback
 
 | Sprint 1 # | Sprint 1 wording | Sprint 2 wording | What changed and why |
 |---|---|---|---|
-| 5 | Which gap durations most often end without a match? | Which gap durations have the lowest match coverage? | _TBD_ |
-| 7 | Which connection method leads to more accepted meetups: open plans or direct invitations? | Which connection method leads to more accepted meetups: open tables or matches? | _TBD_ |
-| 11 | When and where do the most students have free time on campus? | Where do the most students have free time on campus? | _TBD_ |
-| 12 | Which faculties and semesters concentrate the highest amount of unmatched free time on campus? | Which careers and semesters have the highest rate of unmatched free time on campus? | _TBD_ |
-| 13 | _(no changes)_ | _(no changes)_ | No changes. |
-
-<!--
-Pistas para redactar (1 frase cada una, con sus palabras):
-- BQ 5: contar gaps "sin match" en absoluto es injusto porque hay más gaps de unas duraciones que de otras -> se pasa a una proporción (coverage).
-- BQ 7: "open plans / direct invitations" no son las funcionalidades que existen en la app -> se cambian por las reales (Open Tables y Match).
-- BQ 11: tenía dos preguntas en una (cuándo y dónde) -> ambigua; se acota a "dónde".
-- BQ 12: "amount" no considera cuántos estudiantes hay por grupo -> se pasa a tasa (rate); y la app guarda carrera/programa, no facultad.
--->
+| [#] | [wording] | [wording] | [explanation] |
 
 ---
 
 ## 2. Analytics Pipeline
 
-<!-- [5 puntos individuales] Diagrama del pipeline + explicación. En la viva voce cada uno debe poder explicar su BQ dentro del pipeline. -->
-
 ### 2.1 Pipeline Diagram
 
-_TBD: insert diagram (image + .drawio link)._
+#### 2.1.1 General pipeline
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![General analytics pipeline]([image link])
+
+**Rationale:** [rationale]
+
+#### 2.1.2 Pipeline per Business Question
+
+**BQ [#] – Miguel Cabrera**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![BQ [#] pipeline]([image link])
+
+**Rationale:** [rationale]
+
+**BQ [#] – Joel Niño**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![BQ [#] pipeline]([image link])
+
+**Rationale:** [rationale]
+
+**BQ [#] – Sofía Morato**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![BQ [#] pipeline]([image link])
+
+**Rationale:** [rationale]
+
+**BQ [#] – Daniela Martínez**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![BQ [#] pipeline]([image link])
+
+**Rationale:** [rationale]
+
+**BQ [#] – Sofía Arias**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![BQ [#] pipeline]([image link])
+
+**Rationale:** [rationale]
+
+**BQ [#] – Nicolás Godoy**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![BQ [#] pipeline]([image link])
+
+**Rationale:** [rationale]
+
+**Type 2 feature – [name] (BQ [#], group)**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![Type 2 feature pipeline]([image link])
+
+**Rationale:** [rationale]
 
 ### 2.2 Pipeline Stages
 
 | Stage | Technology / component | Description |
 |---|---|---|
-| Data collection (app events) | _TBD_ | _TBD_ |
-| Ingestion (backend endpoints) | _TBD_ | _TBD_ |
-| Storage | _TBD_ | _TBD_ |
-| Processing / aggregation | _TBD_ | _TBD_ |
-| Visualization / consumption | _TBD_ | _TBD_ |
+| Data collection | [technology] | [description] |
+| Ingestion | [technology] | [description] |
+| Storage | [technology] | [description] |
+| Processing / aggregation | [technology] | [description] |
+| Visualization / consumption | [technology] | [description] |
 
 ### 2.3 BQ-to-Pipeline Mapping
 
 | BQ | Data collected | Where it is stored | How it is computed | Where the answer is shown |
 |---|---|---|---|---|
-| BQ 5 – Miguel Cabrera | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| BQ 7 – Sofía Arias | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| BQ 11 – Joel Niño | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| BQ 12 – Sofía Morato | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| BQ 13 – Daniela Martínez | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| _TBD_ – Nicolás Godoy | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| Type 2 feature: Open Table creation abandonment | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| BQ [#] – Miguel Cabrera | [data] | [tables] | [computation] | [endpoint / screen] |
+| BQ [#] – Joel Niño | [data] | [tables] | [computation] | [endpoint / screen] |
+| BQ [#] – Sofía Morato | [data] | [tables] | [computation] | [endpoint / screen] |
+| BQ [#] – Daniela Martínez | [data] | [tables] | [computation] | [endpoint / screen] |
+| BQ [#] – Sofía Arias | [data] | [tables] | [computation] | [endpoint / screen] |
+| BQ [#] – Nicolás Godoy | [data] | [tables] | [computation] | [endpoint / screen] |
+| Type 2 feature: [name] | [data] | [tables] | [computation] | [endpoint / screen] |
 
 ### 2.4 Rationale
 
-_TBD_
+[rationale]
 
 ---
 
 ## 3. Architectural Design
 
-<!--
-[15 puntos individuales]. TODO diagrama necesita un rationale corto debajo; sin rationale no cuenta.
-Cada integrante: contribuye a UN patrón arquitectónico y es responsable de UN patrón de diseño.
--->
-
 ### 3.1 Architecture: Overall Structure and Components
 
-_TBD: insert diagram._
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![Deployment diagram]([image link])
 
 | Component | Technology | Responsibility |
 |---|---|---|
-| Mobile app (frontend) | Flutter (Dart) | _TBD_ |
-| Backend API | Spring Boot (Java, Maven) | _TBD_ |
-| Database | _TBD_ | _TBD_ |
-| External services | _TBD_ | _TBD_ |
-| Analytics | _TBD_ | _TBD_ |
+| Mobile app (Flutter) | [technology] | [responsibility] |
+| Mobile app (Kotlin) | [technology] | [responsibility] |
+| Backend API | [technology] | [responsibility] |
+| Database | [technology] | [responsibility] |
+| External services | [technology] | [responsibility] |
+| Analytics | [technology] | [responsibility] |
 
-**Rationale:** _TBD_
+**Rationale:** [rationale]
 
 ### 3.2 Architecture Design: Component Interaction
 
-<!-- Diagramas de secuencia o de componentes para los flujos principales. Sugerencias abajo; quiten o agreguen. -->
+#### 3.2.1 [Flow name]
 
-#### 3.2.1 Authentication flow (register / login / token refresh)
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
 
-_TBD: insert diagram._
+![[Flow name]]([image link])
 
-**Rationale:** _TBD_
+**Rationale:** [rationale]
 
-#### 3.2.2 Location flow (GPS → backend → building detection)
+#### 3.2.2 [Flow name]
 
-_TBD: insert diagram._
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
 
-**Rationale:** _TBD_
+![[Flow name]]([image link])
 
-#### 3.2.3 Open Table creation and abandonment reporting
+**Rationale:** [rationale]
 
-_TBD: insert diagram._
+#### 3.2.3 [Flow name]
 
-**Rationale:** _TBD_
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![[Flow name]]([image link])
+
+**Rationale:** [rationale]
 
 ### 3.3 Design Patterns and Tactics
 
-<!--
-Candidatos que ya se ven en el código del backend (verifíquenlos antes de ponerlos):
-- Layered architecture: controllers / services / repositories / models.
-- Repository pattern: carpetas repositories/ (Spring Data).
-- DTO pattern: carpeta dto/ (BasicDTO / CompleteDTO, requests / responses).
-- Observer / event-driven: notification event + publisher + listener.
-- Dependency Injection: Spring.
-- Scheduled job: WeeklyGapJob.
-Falta lo del frontend (ej. MVVM, Provider/BLoC, Singleton, caché, etc.).
--->
+#### 3.3.1 Architectural patterns
+
+**[Pattern] – [Responsible]**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![[Pattern] – [Responsible]]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – [Responsible]**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![[Pattern] – [Responsible]]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – [Responsible]**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![[Pattern] – [Responsible]]([image link])
+
+**Rationale:** [rationale]
+
+**Frontend architecture (Flutter) – Miguel Cabrera, Joel Niño, Sofía Morato**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![Frontend architecture (Flutter)]([image link])
+
+**Rationale:** [rationale]
+
+**Frontend architecture (Kotlin) – Daniela Martínez, Sofía Arias**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![Frontend architecture (Kotlin)]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – Nicolás Godoy**
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+
+![[Pattern] – Nicolás Godoy]([image link])
+
+**Rationale:** [rationale]
+
+#### 3.3.2 Design patterns
+
+**[Pattern] – Miguel Cabrera** ([where it is used])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-class.png]
+
+![[Pattern] – class diagram]([image link])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-sequence.png]
+
+![[Pattern] – sequence diagram]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – Joel Niño** ([where it is used])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-class.png]
+
+![[Pattern] – class diagram]([image link])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-sequence.png]
+
+![[Pattern] – sequence diagram]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – Sofía Morato** ([where it is used])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-class.png]
+
+![[Pattern] – class diagram]([image link])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-sequence.png]
+
+![[Pattern] – sequence diagram]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – Daniela Martínez** ([where it is used])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-class.png]
+
+![[Pattern] – class diagram]([image link])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-sequence.png]
+
+![[Pattern] – sequence diagram]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – Sofía Arias** ([where it is used])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-class.png]
+
+![[Pattern] – class diagram]([image link])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-sequence.png]
+
+![[Pattern] – sequence diagram]([image link])
+
+**Rationale:** [rationale]
+
+**[Pattern] – Nicolás Godoy** ([where it is used])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-class.png]
+
+![[Pattern] – class diagram]([image link])
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file-sequence.png]
+
+![[Pattern] – sequence diagram]([image link])
+
+**Rationale:** [rationale]
+
+#### 3.3.3 Summary of patterns and tactics
 
 | Pattern / Tactic | Kind | Where it is used | Responsible | Rationale |
 |---|---|---|---|---|
-| _TBD_ | Architectural pattern | _TBD_ | _TBD_ | _TBD_ |
-| _TBD_ | Design pattern | _TBD_ | _TBD_ | _TBD_ |
-| _TBD_ | Tactic | _TBD_ | _TBD_ | _TBD_ |
+| [name] | [kind] | [where] | [responsible] | [rationale] |
+| [name] | [kind] | [where] | [responsible] | [rationale] |
+| [name] | [kind] | [where] | [responsible] | [rationale] |
 
 ---
 
 ## 4. Implemented Features
 
-<!--
-Mínimo por plataforma: a) sensor, b) BQ tipo 2, c) context aware, d) smart feature, e) autenticación, f) servicio externo
-(otra funcionalidad distinta a autenticación debe estar conectada al backend).
-Nota 2 del enunciado: CADA integrante debe contribuir en CADA ítem -> la columna de responsables debe decir qué hizo cada uno.
-Si son dos apps (ej. Flutter y Kotlin), duplicar la tabla por app.
--->
+### 4.1 Flutter app (+ backend)
 
-| Item | Feature | Description | Responsible(s) and contribution |
+Team: Miguel Cabrera, Joel Niño, Sofía Morato.
+
+| Item | Feature | Description | Responsibilities and contributions |
 |---|---|---|---|
-| a. Sensor | GPS location | _TBD_ | Miguel Cabrera: _TBD_<br>Others: _TBD_ |
-| b. Type 2 BQ | Open Table creation abandonment | _TBD_ | Miguel Cabrera: _TBD_<br>Others: _TBD_ |
-| c. Context aware | Nearby friends | _TBD_ | Miguel Cabrera: _TBD_<br>Others: _TBD_ |
-| d. Smart feature | Building recommendation | _TBD_ | Miguel Cabrera: _TBD_<br>Others: _TBD_ |
-| e. Authentication | Register / login / token refresh | _TBD_ | Miguel Cabrera: _TBD_<br>Others: _TBD_ |
-| f. External service | Google import | _TBD_ | Miguel Cabrera: _TBD_<br>Others: _TBD_ |
+| a. Sensor | [feature] | [description] | **Miguel Cabrera:** [contribution]<br>**Joel Niño:** [contribution]<br>**Sofía Morato:** [contribution] |
+| b. Type 2 BQ | [feature] | [description] | **Miguel Cabrera:** [contribution]<br>**Joel Niño:** [contribution]<br>**Sofía Morato:** [contribution] |
+| c. Context aware | [feature] | [description] | **Miguel Cabrera:** [contribution]<br>**Joel Niño:** [contribution]<br>**Sofía Morato:** [contribution] |
+| d. Smart feature | [feature] | [description] | **Miguel Cabrera:** [contribution]<br>**Joel Niño:** [contribution]<br>**Sofía Morato:** [contribution] |
+| e. Authentication | [feature] | [description] | **Miguel Cabrera:** [contribution]<br>**Joel Niño:** [contribution]<br>**Sofía Morato:** [contribution] |
+| f. External service | [feature] | [description] | **Miguel Cabrera:** [contribution]<br>**Joel Niño:** [contribution]<br>**Sofía Morato:** [contribution] |
 
-<!--
-Partes de Miguel según el plan del back/front (para que él lo redacte):
-- Sensor: back UserModel / UserBasicDTO / UserCompleteDTO; front permisos, GPS y envío de coordenadas.
-- Auth: back LoginRequest, RefreshRequest, RegisterRequest, AuthController; front RegisterScreen.
-- Servicio externo (Google): front pantalla de importación.
-- Smart feature: front lista de edificios recomendados.
-- Context aware: front vibración sin repetir en el mismo edificio.
-- BQ tipo 2: back OpenTableAbandonmentRepository, OpenTableService, OpenTableAbandonmentController; front reportAbandonment.
-Confirmar a qué BQ del Sprint 1 corresponde la funcionalidad tipo 2 (la más cercana es la BQ 3, abandono del flujo de publicación).
--->
+### 4.2 Kotlin app (+ backend)
+
+Team: Daniela Martínez, Sofía Arias.
+
+| Item | Feature | Description | Responsibilities and contributions |
+|---|---|---|---|
+| a. Sensor | [feature] | [description] | **Daniela Martínez:** [contribution]<br>**Sofía Arias:** [contribution] |
+| b. Type 2 BQ | [feature] | [description] | **Daniela Martínez:** [contribution]<br>**Sofía Arias:** [contribution] |
+| c. Context aware | [feature] | [description] | **Daniela Martínez:** [contribution]<br>**Sofía Arias:** [contribution] |
+| d. Smart feature | [feature] | [description] | **Daniela Martínez:** [contribution]<br>**Sofía Arias:** [contribution] |
+| e. Authentication | [feature] | [description] | **Daniela Martínez:** [contribution]<br>**Sofía Arias:** [contribution] |
+| f. External service | [feature] | [description] | **Daniela Martínez:** [contribution]<br>**Sofía Arias:** [contribution] |
+
+### 4.3 [Platform] app
+
+Team: Nicolás Godoy.
+
+| Item | Feature | Description | Responsibilities and contributions |
+|---|---|---|---|
+| a. Sensor | [feature] | [description] | **Nicolás Godoy:** [contribution] |
+| b. Type 2 BQ | [feature] | [description] | **Nicolás Godoy:** [contribution] |
+| c. Context aware | [feature] | [description] | **Nicolás Godoy:** [contribution] |
+| d. Smart feature | [feature] | [description] | **Nicolás Godoy:** [contribution] |
+| e. Authentication | [feature] | [description] | **Nicolás Godoy:** [contribution] |
+| f. External service | [feature] | [description] | **Nicolás Godoy:** [contribution] |
 
 ---
 
 ## 5. Implemented Views
 
-<!-- [15 puntos individuales en viva voce] Cada integrante codifica al menos una vista y debe poder explicarla. -->
-
-| View | Responsible | Description | Screenshot |
-|---|---|---|---|
-| _TBD_ | Miguel Cabrera | _TBD_ | _TBD_ |
-| _TBD_ | Joel Niño | _TBD_ | _TBD_ |
-| _TBD_ | Daniela Martínez | _TBD_ | _TBD_ |
-| _TBD_ | Sofía Arias | _TBD_ | _TBD_ |
-| _TBD_ | Sofía Morato | _TBD_ | _TBD_ |
-| _TBD_ | Nicolás Godoy | _TBD_ | _TBD_ |
+| View | Platform | Responsible | Description | Screenshot |
+|---|---|---|---|---|
+| [view] | Flutter | Miguel Cabrera | [description] | <img src="[image link]" width="200"> |
+| [view] | Flutter | Joel Niño | [description] | <img src="[image link]" width="200"> |
+| [view] | Flutter | Sofía Morato | [description] | <img src="[image link]" width="200"> |
+| [view] | Kotlin | Daniela Martínez | [description] | <img src="[image link]" width="200"> |
+| [view] | Kotlin | Sofía Arias | [description] | <img src="[image link]" width="200"> |
+| [view] | [platform] | Nicolás Godoy | [description] | <img src="[image link]" width="200"> |
 
 ---
 
 ## 6. Ethics Video
 
-**Video link:** _TBD_
+**Video link:** [link]
 
 ---
 
 ## 7. Repository Evidence and Collaboration
 
-<!--
-Sin evidencia de colaboración, los multiplicadores quedan en 0 y la nota del sprint es 0.
-Mismo formato que la sección 11 del Sprint 1: Kanban, issues, milestones, pull requests (squash and merge),
-commits descriptivos. Poner links y números.
--->
-
-**Kanban board:** _TBD_
+**Kanban board:** [link]
 
 | Evidence | Details |
 |---|---|
-| Issues | _TBD_ |
-| Milestones | _TBD_ |
-| Pull requests | _TBD_ |
-| Commit conventions | _TBD_ |
+| Issues | [details] |
+| Milestones | [details] |
+| Pull requests | [details] |
+| Review and approval | [details] |
+| Branch convention | [details] |
+| Commit convention | [details] |
 
-_TBD: short description of how the team organized and reviewed the work._
+### Contribution per member
+
+| Member | Commits (Backend) | Commits (Frontend) | Pull requests | Issues closed |
+|---|---|---|---|---|
+| Miguel Cabrera | [n] | [n] | [n] | [n] |
+| Joel Niño | [n] | [n] | [n] | [n] |
+| Sofía Morato | [n] | [n] | [n] | [n] |
+| Daniela Martínez | [n] | [n] | [n] | [n] |
+| Sofía Arias | [n] | [n] | [n] | [n] |
+| Nicolás Godoy | [n] | [n] | [n] | [n] |
+
+[description]
