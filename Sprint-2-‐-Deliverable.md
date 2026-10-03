@@ -20,7 +20,7 @@
 | Joel Niño | | | | |
 | Daniela Martínez | BQ 13 | Layered | Facade | Kotlin: Schedule, Gap detail, Friends, Match, Recommendations, Searching match, Match found, Waiting response, Match invitation, It's a match |
 | Sofía Arias | BQ 7 | Client-Server (REST resources) | Builder | Kotlin: Welcome, Register, Login, Location permission, Interests, Schedule setup, Google connect, Google calendar, Open tables map, Create open table, Open table detail, My open tables |
-| Sofía Morato | | | | |
+| Sofía Morato | BQ 12 | Layered | Adapter | Flutter: Location permission, Schedule, Campus map, Create open table, My open tables, Recommendations |
 
 **Repositories**
 
