@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1161" height="651" viewBox="0 0 1161 651" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L9,5 L0,10" fill="none" stroke="#333" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="1161" height="651" fill="#ffffff"/>
+  <text x="580" y="26" text-anchor="middle" font-size="15" font-weight="bold">Frontend architecture (Kotlin) – package diagram</text>
+
+  <!-- notes -->
+  <g font-size="9.5" fill="#333" text-anchor="middle">
+    <path d="M1,49 H171 L181,59 V160 H1 Z" fill="#fff9c4" stroke="#d6b656"/><path d="M171,49 V59 H181" fill="none" stroke="#d6b656"/>
+    <text x="91" y="90">Built from the project structure</text>
+    <text x="91" y="103">(README, TAREAS.md and</text>
+    <text x="91" y="116">build.gradle.kts). Daniela's packages</text>
+    <text x="91" y="129">are documented from TAREAS.md.</text>
+    <path d="M1,190 H171 L181,200 V290 H1 Z" fill="#fff9c4" stroke="#d6b656"/><path d="M171,190 V200 H181" fill="none" stroke="#d6b656"/>
+    <text x="91" y="222">Ownership is by package: Sofía Arias</text>
+    <text x="91" y="235">owns domain/, onboarding, open tables</text>
+    <text x="91" y="248">and navigation; Daniela Martínez owns</text>
+    <text x="91" y="261">data/, home and match (see section 5).</text>
+  </g>
+
+  <!-- Presentation -->
+  <path d="M210,50 H342 V70 H210 Z" fill="#e1d5e7" stroke="#9673a6"/>
+  <rect x="210" y="70" width="560" height="100" fill="#e1d5e7" stroke="#9673a6"/>
+  <g font-size="10.5" fill="#000">
+    <text x="222" y="89" font-weight="bold">Presentation</text>
+    <text x="222" y="115">screens/ — onboarding, home (schedule, friends, match, recommendations), pairing, hangouts</text>
+    <text x="222" y="128">ui/kit/ — reusable Compose components (PillButton, FormField, DockBar, NearbyFriendsDialog ...)</text>
+    <text x="222" y="141">ui/nav/ — Destination (sealed interface), StackNavigator, AppStage, Toaster</text>
+    <text x="222" y="154">ui/theme/ — Palette, Typo (Montserrat, Magra, Cambay)</text>
+  </g>
+
+  <!-- State -->
+  <path d="M210,220 H342 V240 H210 Z" fill="#ffe6cc" stroke="#d79b00"/>
+  <rect x="210" y="240" width="560" height="70" fill="#ffe6cc" stroke="#d79b00"/>
+  <g font-size="10.5">
+    <text x="222" y="259" font-weight="bold">State</text>
+    <text x="222" y="285">Compose state per screen (remember / mutableStateOf) + Fetch and OnTabWake (HomeTabKit);</text>
+    <text x="222" y="298">screens stay alive in the StackNavigator stack, so they keep their state and timers</text>
+  </g>
+
+  <!-- Data access -->
+  <path d="M210,360 H342 V380 H210 Z" fill="#fff2cc" stroke="#d6b656"/>
+  <rect x="210" y="380" width="560" height="100" fill="#fff2cc" stroke="#d6b656"/>
+  <g font-size="10.5">
+    <text x="222" y="399" font-weight="bold">Data access</text>
+    <text x="222" y="425">data/ — one repository per backend resource (AccountRepository, PairingRepository, HangoutRepository,</text>
+    <text x="222" y="438">RecommendationRepository, CalendarBridge ...) + GeoProbe (GPS and location permissions)</text>
+    <text x="222" y="451">domain/ — Records.kt (Member, FreeWindow, Pairing, Hangout ...) and Kinds.kt (enums)</text>
+  </g>
+
+  <!-- Core -->
+  <path d="M210,530 H342 V550 H210 Z" fill="#f5f5f5" stroke="#666"/>
+  <rect x="210" y="550" width="560" height="100" fill="#f5f5f5" stroke="#666"/>
+  <g font-size="10.5">
+    <text x="222" y="569" font-weight="bold">Core</text>
+    <text x="222" y="595">foundation/HttpGateway.kt — OkHttp client, adds Authorization: Bearer, refreshes the token on 401 / 403</text>
+    <text x="222" y="608">foundation/SessionVault.kt — tokens in EncryptedSharedPreferences (AES-256)</text>
+    <text x="222" y="621">foundation/ServerEnv.kt, JsonKit, LinkOpener, Catalogs</text>
+  </g>
+
+  <!-- use arrows -->
+  <g stroke="#333" stroke-dasharray="4,3" fill="none" marker-end="url(#open)">
+    <line x1="490" y1="170" x2="490" y2="218"/>
+    <line x1="490" y1="310" x2="490" y2="358"/>
+    <line x1="490" y1="480" x2="490" y2="528"/>
+    <line x1="770" y1="417" x2="858" y2="417"/>
+    <line x1="770" y1="590" x2="858" y2="590"/>
+  </g>
+  <g font-size="9" text-anchor="middle">
+    <rect x="474" y="190" width="32" height="12" fill="#fff"/><text x="490" y="199">«use»</text>
+    <rect x="474" y="330" width="32" height="12" fill="#fff"/><text x="490" y="339">«use»</text>
+    <rect x="474" y="500" width="32" height="12" fill="#fff"/><text x="490" y="509">«use»</text>
+    <rect x="799" y="411" width="32" height="12" fill="#fff"/><text x="815" y="420">«use»</text>
+    <rect x="799" y="584" width="32" height="12" fill="#fff"/><text x="815" y="593">HTTP</text>
+  </g>
+
+  <!-- Device -->
+  <rect x="860" y="370" width="260" height="90" fill="#dae8fc" stroke="#6c8ebf"/>
+  <g font-size="10.5" text-anchor="middle">
+    <text x="990" y="405" font-weight="bold">Device</text>
+    <text x="990" y="420">GPS (Play Services Location) · encrypted storage ·</text>
+    <text x="990" y="433">haptics · browser (LinkOpener) · images (Coil)</text>
+  </g>
+
+  <!-- Backend component -->
+  <rect x="877" y="550" width="243" height="80" fill="#fff" stroke="#333"/>
+  <rect x="860" y="570" width="34" height="10" fill="#fff" stroke="#333"/>
+  <rect x="860" y="598" width="34" height="10" fill="#fff" stroke="#333"/>
+  <g font-size="10.5">
+    <text x="900" y="581">«component»</text>
+    <text x="900" y="594" font-weight="bold">GapFinder backend</text>
+    <text x="900" y="607">REST API (JSON + JWT)</text>
+  </g>
+</svg>
