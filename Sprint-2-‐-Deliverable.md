@@ -149,12 +149,12 @@ We use both scheduled and on-demand work. Jobs generate the weekly gaps and upda
 
 | BQ | Data collected | Where it is stored | How it is computed | Where the answer is shown |
 |---|---|---|---|---|
-| BQ 5 – Miguel Cabrera | | | | |
+| BQ 5 – Miguel Cabrera | Class schedule, match proposals / responses | class\_blocks → gaps, matches | GapRepository.findCoverageByDurationBucket (native SQL, duration buckets) + AnalyticsService.getMatchCoverageByGapDuration | GET /analytics/gap-coverage/by-duration; analytics dashboard (Type 2 section, column chart with the lowest coverage highlighted) |
 | BQ 7 – Sofía Arias | Match and open table status changes | matches, open\_tables | countByStatus(COMPLETED) + count() (Spring Data) + AnalyticsService.compareConnectionMethods | GET /analytics/connection-methods/accepted-meetups; analytics dashboard (Type 3 section) |
 | BQ 11 – Joel Niño | GPS location during gaps, class schedule | location\_logs, buildings, gaps | UserLocationLogRepository.findGapPresenceByBuilding (native SQL, DISTINCT ON) + AnalyticsService.getBuildingsByGapPresence | GET /analytics/buildings/gap-presence; analytics dashboard (Type 4 section) |
 | BQ 12 – Sofía Morato | Career and semester (sign-up), class schedule, match outcomes | users, class\_blocks → gaps, matches | GapRepository.findFreeTimeByCareerAndSemester (native SQL) + AnalyticsService.getUnmatchedFreeTimeByCareerAndSemester | GET /analytics/free-time/unmatched-by-career-semester; analytics dashboard (Type 4 section) |
 | BQ 13 – Daniela Martínez | Interests in the profile, class schedule | interests, user\_interests, gaps | GapRepository.findLargestFreeGroupByInterest (native SQL, ROW\_NUMBER) + AnalyticsService.getInterestsByLargestFreeGroup | GET /analytics/interests/largest-free-groups; analytics dashboard (Type 2 + Type 4 section, with a table of peak times) |
-| Type 2 feature: Open Table creation abandonment | | | | <!-- Owner: Miguel Cabrera --> |
+| Type 2 feature: Open Table creation abandonment | Step where the user left the creation wizard; open tables created | open\_table\_abandonments, open\_tables | OpenTableAbandonmentRepository.countGroupedByStep (JPQL) + OpenTableAbandonmentService.getMostAbandonedStep | GET /analytics/open-tables/most-abandoned-step; analytics dashboard (Type 2 section) |
 
 ### 2.4 Rationale
 
