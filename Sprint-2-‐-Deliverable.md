@@ -269,7 +269,7 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 **Rationale:** We organized the Kotlin app in the same layers as the Flutter app: screens and reusable UI components (`screens/`, `ui/kit/`), repositories (`data/`), domain models (`domain/`), and the core code for HTTP requests and token storage (`foundation/`). Screens call repositories, and repositories use HttpGateway, which handles the base URL, the Authorization header, and the token refresh. This means a change to authentication or the API client does not need to be repeated in every screen. Screens are Jetpack Compose functions that keep their own state, and navigation uses a sealed `Destination` interface with a custom `StackNavigator`, the equivalent of the named routes in Flutter. Screens lower in the stack stay alive, so they keep their state and timers, and HttpGateway can send the student back to the Welcome screen when the session ends.
 
-### 3.3.2 Design patterns
+## 3.3.2 Design patterns
 
 **Adapter – Sofía Morato** (Google Calendar schedule import)
 
