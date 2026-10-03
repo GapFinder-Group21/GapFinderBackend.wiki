@@ -355,7 +355,8 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 | Authentication (security) | Tactic | JWT (JwtService, JwtAuthFilter), AuthService (BCrypt), refresh tokens (RefreshTokenService) | Joel Niño, Sofía Arias, Sofía Morato | We check identity with tokens and store passwords as hashes. |
 | Layered (Flutter frontend) | Architectural pattern | screens/ + widgets/ → services/ → core/ (ApiClient, TokenStorage), models/ | Miguel Cabrera, Joel Niño, Sofía Morato | We keep request details out of the screens, so each layer has one job. |
 | Encryption at rest (security, front) | Tactic | core/token\_storage.dart: tokens in flutter\_secure\_storage | Sofía Morato | We save tokens in secure device storage. |
-| | | | Miguel Cabrera | |
+| Observer | Design pattern | MatchEvent / FriendshipEvent / OpenTableEvent, NotificationListener | Miguel Cabrera | We can add notification listeners without changing MatchService. |
+| Event-driven | Architectural pattern | Spring ApplicationEventPublisher + NotificationListener | Miguel Cabrera | A service reports an event without needing to call the code that reacts to it. |
 | Strategy | Design pattern | MatchingStrategy + 4 strategies, MatchService.findCandidates | Joel Niño | We can change and test each scoring rule separately. |
 | Ping/Echo (availability) | Tactic | pg\_isready healthcheck in docker-compose.yml; API waits for service\_healthy | Joel Niño | We wait for the database to respond before starting the API. |
 | Authorization (security) | Tactic | SecurityConfig: only /auth/\*\*, /google/callback, /dashboard.html, and /analytics/dashboard are public | Joel Niño | We restrict every other endpoint, including the individual BQ endpoints, to authenticated users. |
