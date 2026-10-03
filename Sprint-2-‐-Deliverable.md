@@ -163,6 +163,12 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 ![Deployment diagram](https://github.com/user-attachments/assets/718b4ca6-1365-4e35-932b-acafce7e90a4)
 
+**Deployment with both mobile apps (Flutter and Kotlin) – Sofía Arias**
+
+**Diagram file:** [Deployment diagram (draw.io)](https://app.diagrams.net/#G1tOKJJzk-InFDbLo8iMxognBq_H0ZqfuV#%7B%22pageId%22%3A%228s_501p_c9CoBLSCSnU7%22%7D) · **Page:** Deployment · **PNG filename:** sprint2-deployment-diagram.png
+
+![Deployment diagram with Flutter and Kotlin apps](images/sprint2-deployment-diagram.png)
+
 | Component | Technology | Responsibility |
 |---|---|---|
 | Mobile app (frontend) – Flutter | | |
@@ -176,7 +182,7 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 #### 3.1.1 Domain Model
 
-**PNG filename:** sprint2-domain-model.png
+**Diagram file:** [Domain model (draw.io)](https://app.diagrams.net/#G1tOKJJzk-InFDbLo8iMxognBq_H0ZqfuV#%7B%22pageId%22%3A%22jce9Nd7N-dPvrhVUqLNu%22%7D) · **Page:** Domain model · **PNG filename:** sprint2-domain-model.png
 
 ![Domain model](images/sprint2-domain-model.png)
 
