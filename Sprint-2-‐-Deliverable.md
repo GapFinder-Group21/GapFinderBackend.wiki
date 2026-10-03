@@ -445,9 +445,6 @@ Team: Daniela Martínez and Sofía Arias.
 
 ## 7. Repository Evidence and Collaboration
 
-
-## 7. Repository Evidence and Collaboration
-
 We have three repositories in the GapFinder-Group21 organization, and every one of them follows the same workflow: **issue → branch → pull request → main**.
 
 ### Summary
