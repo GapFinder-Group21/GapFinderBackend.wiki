@@ -258,6 +258,10 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 <!-- Owner: Daniela Martínez -->
 
+**Diagram file:** [frontend-architecture-kotlin.svg](images/frontend-architecture-kotlin.svg) · **Page:** Frontend architecture (Kotlin) · **PNG filename:** frontend-architecture-kotlin.png
+
+![Frontend architecture (Kotlin)](images/frontend-architecture-kotlin.png)
+
 **Rationale:** We organized the Kotlin app in the same layers as the Flutter app: screens and reusable UI components (`screens/`, `ui/kit/`), repositories (`data/`), domain models (`domain/`), and the core code for HTTP requests and token storage (`foundation/`). Screens call repositories, and repositories use HttpGateway, which handles the base URL, the Authorization header, and the token refresh. This means a change to authentication or the API client does not need to be repeated in every screen. Screens are Jetpack Compose functions that keep their own state, and navigation uses a sealed `Destination` interface with a custom `StackNavigator`, the equivalent of the named routes in Flutter. Screens lower in the stack stay alive, so they keep their state and timers, and HttpGateway can send the student back to the Welcome screen when the session ends.
 
 #### 3.3.2 Design patterns
@@ -314,6 +318,7 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 | Adapter | Design pattern | ScheduleSource, GoogleCalendarScheduleAdapter, GoogleScheduleImportService | Sofía Morato | We keep Google-specific code behind the schedule-source interface. |
 | Exceptions (availability) | Tactic | GlobalExceptionHandler, AuthExceptionHandler, ScheduleSourceUnavailableException | Sofía Morato, Daniela Martínez | We handle errors in one place and return an appropriate HTTP response. |
 | Graceful degradation (availability) | Tactic | Adapter skips unsupported Google events; Facade returns null / empty list when a BQ has no data | Sofía Morato, Daniela Martínez | An unsupported Google event or a BQ with no data does not stop the rest of the result. |
+| Concurrency (performance) | Tactic | @Scheduled jobs: WeeklyGapJob, completeExpiredMatches | Miguel Cabrera, Daniela Martínez | Jobs handle scheduled updates separately from user requests. |
 | Authentication (security) | Tactic | JWT (JwtService, JwtAuthFilter), AuthService (BCrypt), refresh tokens (RefreshTokenService) | Joel Niño, Sofía Arias, Sofía Morato | We check identity with tokens and store passwords as hashes. |
 | Layered (Flutter frontend) | Architectural pattern | screens/ + widgets/ → services/ → core/ (ApiClient, TokenStorage), models/ | Miguel Cabrera, Joel Niño, Sofía Morato | We keep request details out of the screens, so each layer has one job. |
 | Encryption at rest (security, front) | Tactic | core/token\_storage.dart: tokens in flutter\_secure\_storage | Sofía Morato | We save tokens in secure device storage. |
@@ -405,7 +410,7 @@ Team: Daniela Martínez and Sofía Arias.
 
 
 
-**Video link**](https://youtu.be/ZqWtqxVwtlI)
+**Video link:** [https://youtu.be/ZqWtqxVwtlI](https://youtu.be/ZqWtqxVwtlI)
 
 ---
 
