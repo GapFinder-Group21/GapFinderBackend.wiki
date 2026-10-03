@@ -403,9 +403,9 @@ Team: Daniela Martínez and Sofía Arias.
 
 ## 6. Ethics Video
 
-<!-- Owner: Daniela Martínez -->
 
-**Video link:**
+
+**Video link**](https://youtu.be/ZqWtqxVwtlI)
 
 ---
 
