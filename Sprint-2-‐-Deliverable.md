@@ -483,7 +483,8 @@ Milestones group the issues by required feature:
 - **Sofía Arias** (`sofiafront` → `sofia-nuevo-backend` → `sofia-navegacion-amigos-cercanos`): base structure, domain models, onboarding, Open Tables, Google Calendar schedule import, and navigation with the nearby friends alert.
 - **Daniela Martínez** (`danielafront` → `daniela-home` → `daniela-match`): repositories and the GPS probe, the home tabs (schedule, friends, match and recommendations), and the match flow from search to confirmation.
 
-Commits describe what they add, such as "agregar mapa de open tables". We use merge commits so the full history of every branch is kept.
+Each commit describes what it adds. We use merge commits so the full history of every branch is kept.
+
 
 
 ### Kanban boards
