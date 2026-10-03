@@ -89,7 +89,11 @@ We use both scheduled and on-demand work. Jobs generate the weekly gaps and upda
 
 **BQ 5 – Miguel Cabrera**
 
-**Rationale:**
+**Diagram file:** [diagramas-miguel-cabrera.drawio](https://github.com/user-attachments/files/32985302/diagramas-miguel-cabrera.drawio) · **Page:** 1. Pipeline BQ5 · **PNG filename:** pipeline-bq5.png
+
+![BQ 5 pipeline](https://github.com/user-attachments/assets/318f1cb1-6176-4fa8-ac0f-3d2c050746b2)
+
+**Rationale:** We generate the weekly gaps from each student's class schedule. For BQ 5, the query groups those gaps by duration and adds the minutes covered by accepted or completed matches. We cap the covered minutes at the length of the gap so coverage cannot go above 100%. AnalyticsService calculates the percentage and puts the least-covered duration groups first. Grouping by duration helps us compare short and long gaps without treating them as if they were the same.
 
 **BQ 7 – Sofía Arias**
 
