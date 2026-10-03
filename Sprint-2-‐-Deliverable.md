@@ -16,7 +16,7 @@
 
 | Member | BQ | Architectural pattern (contribution) | Design pattern (responsible) | View(s) |
 |---|---|---|---|---|
-| Miguel Cabrera | | | | |
+| Miguel Cabrera | BQ 5 | Event-driven | Observer | Flutter: Register, Interests, Schedule setup, Google calendar, Gap detail, Match, Searching match, Match found, Waiting, Open table detail |
 | Joel Niño | BQ 11 | Client-Server (security and deployment) | Strategy | Flutter: Welcome, Login, Main screen, Friends, Match invitation, It's a match, Google connect |
 | Sofía Arias | BQ 7 | Client-Server (REST resources) | Builder | Kotlin: Welcome, Register, Login, Location permission, Interests, Schedule setup, Google connect, Google calendar, Open tables map, Create open table, Open table detail, My open tables |
 | Daniela Martínez | BQ 13 | Layered | Facade | Kotlin: Schedule, Gap detail, Friends, Match, Recommendations, Searching match, Match found, Waiting response, Match invitation, It's a match |
@@ -52,7 +52,7 @@ These are our editable .drawio files. Each diagram is shown in its section below
 | Sprint 1 # | Business Question (implemented version) | Type | Implemented by | Rationale |
 |---|---|---|---|---|
 | 3 | At which step do students most often leave the Open Table creation process? | Type 2 | Group | We want to know which step of the Open Table wizard makes students give up. The answer appears in the Type 2 section of our analytics dashboard and shows us which step to simplify so creating an Open Table is easier for students. |
-| 5 | | | Miguel Cabrera | |
+| 5 | Which gap durations have the lowest match coverage? | Type 2 | Miguel Cabrera | We want to see which gap lengths are harder to fill with a match. The answer can help students decide how to use that free time or try an Open Table. The answer appears in the Type 2 section of our analytics dashboard. |
 | 7 | Which connection method leads to more accepted meetups: open tables or matches? | Type 3 | Sofía Arias | We compare the two ways students can meet in GapFinder. This helps us decide which feature to improve and which one may need changes. |
 | 11 | Where do the most students have free time on campus? | Type 4 | Joel Niño | Campus administration and student organizations can use these building-level results to decide where to offer spaces or activities. These decisions happen outside the app. |
 | 12 | Which careers and semesters have the highest rate of unmatched free time on campus? | Type 4 | Sofía Morato | University Wellbeing can use the results to see which careers and semesters have more unmatched free time and decide where to focus its programs. We show group results rather than individual students. |
