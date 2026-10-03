@@ -254,7 +254,11 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 **Event-driven – Miguel Cabrera**
 
-**Rationale:**
+**Diagram file:** [diagramas-miguel-cabrera.drawio](https://github.com/user-attachments/files/32985302/diagramas-miguel-cabrera.drawio) · **Page:** 2. Event-driven (architecture) · **PNG filename:** event-driven.png
+
+![Event-driven – notifications](https://github.com/user-attachments/assets/ec27328f-c305-481b-bb70-1ba0a4cac481)
+
+**Rationale:** We use events so a service can report what happened without calling the notification code directly. For example, accepting a match publishes an event that a listener can react to. If we add another reaction later, we can add a listener without changing the match logic. Spring's event system is enough for our current scale. MatchService publishes an event when a match is proposed, accepted, or rejected, and NotificationListener also has handlers for friendship and Open Table events, so those services can use the same channel.
 
 **Frontend architecture (Flutter) – Joel Niño, Sofía Morato, Miguel Cabrera**
 
@@ -304,7 +308,15 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 **Observer – Miguel Cabrera** (notifications)
 
-**Rationale:**
+**Diagram file:** [diagramas-miguel-cabrera.drawio](https://github.com/user-attachments/files/32985302/diagramas-miguel-cabrera.drawio) · **Page:** 3. Observer (UML class) · **PNG filename:** observer-class.png
+
+![Observer – class diagram](https://github.com/user-attachments/assets/6c7d8533-b556-4cd3-8a00-72a8938b0923)
+
+**Diagram file:** [diagramas-miguel-cabrera.drawio](https://github.com/user-attachments/files/32985302/diagramas-miguel-cabrera.drawio) · **Page:** 4. Observer (UML sequence) · **PNG filename:** observer-sequence.png
+
+![Observer – sequence diagram](https://github.com/user-attachments/assets/8d582b03-8670-415b-942c-07096cf1257d)
+
+**Rationale:** MatchService publishes events through ApplicationEventPublisher, and NotificationListener reacts to them. The service does not need to know which listeners are watching. We use immutable events so a listener cannot change the information that was published. This also lets us add more observers without changing MatchService. NotificationListener also includes methods for FriendshipEvent and OpenTableEvent.
 
 **Builder – Sofía Arias** (open table recommendation response)
 
