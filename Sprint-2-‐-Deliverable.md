@@ -18,15 +18,15 @@
 |---|---|---|---|---|
 | Miguel Cabrera | | | | |
 | Joel Niño | | | | |
-| Daniela Martínez | | | | |
-| Sofía Arias | | | | |
+| Daniela Martínez | BQ 13 | Layered | Facade | Kotlin: Schedule, Gap detail, Friends, Match, Recommendations, Searching match, Match found, Waiting response, Match invitation, It's a match |
+| Sofía Arias | BQ 7 | Client-Server (REST resources) | Builder | Kotlin: Welcome, Register, Login, Location permission, Interests, Schedule setup, Google connect, Google calendar, Open tables map, Create open table, Open table detail, My open tables |
 | Sofía Morato | | | | |
 
 **Repositories**
 
 - Backend: [GapFinderBackend](https://github.com/GapFinder-Group21/GapFinderBackend)
 - Frontend (Flutter / Dart): [GapFinderFrontEnd-Dart](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart)
-- Frontend (Kotlin): <!-- Sofía Arias / Daniela Martínez: add the Kotlin repository link -->
+- Frontend (Kotlin): [front-kotlin](https://github.com/GapFinder-Group21/front-kotlin)
 - Kanban board: <!-- Sofía Arias: add the Kanban board link -->
 
 ---
@@ -52,10 +52,10 @@ These are our editable .drawio files. Each diagram is shown in its section below
 |---|---|---|---|---|
 | 3 | | | Group | <!-- Owner: Miguel Cabrera --> |
 | 5 | | | Miguel Cabrera | |
-| 7 | | | Sofía Arias | |
+| 7 | Which connection method leads to more accepted meetups: open tables or matches? | Type 3 | Sofía Arias | We compare the two ways students can meet in GapFinder. This helps us decide which feature to improve and which one may need changes. |
 | 11 | | | Joel Niño | |
 | 12 | Which careers and semesters have the highest rate of unmatched free time on campus? | Type 4 | Sofía Morato | University Wellbeing can use the results to see which careers and semesters have more unmatched free time and decide where to focus its programs. We show group results rather than individual students. |
-| 13 | | | Daniela Martínez | |
+| 13 | Which interests are shared by the largest groups of students who are free at the same time? | Type 2 and Type 4 | Daniela Martínez | This answer can improve group suggestions inside the app (Type 2). It can also help student clubs plan activities around shared interests using group-level results (Type 4). |
 
 ### 1.1 Changes after feedback
 
@@ -63,10 +63,10 @@ These are our editable .drawio files. Each diagram is shown in its section below
 |---|---|---|---|
 | 3 (group, Type 2) | | | <!-- Owner: Miguel Cabrera --> |
 | 5 | | | |
-| 7 | | | |
+| 7 | Which connection method leads to more accepted meetups: open plans or direct invitations? | Which connection method leads to more accepted meetups: open tables or matches? | We replaced the original terms with the features we actually have in the app: Open Tables and Matches. |
 | 11 | | | |
 | 12 | Which faculties and semesters concentrate the highest amount of unmatched free time on campus? | Which careers and semesters have the highest rate of unmatched free time on campus? | We use a rate to compare groups of different sizes. We also changed faculty to career because our app stores the academic program. |
-| 13 | | | |
+| 13 | Unchanged | Unchanged | We kept the same question. |
 
 ---
 
@@ -92,7 +92,11 @@ We use both scheduled and on-demand work. Jobs generate the weekly gaps and upda
 
 **BQ 7 – Sofía Arias**
 
-**Rationale:**
+**Diagram file:** [diagramas-sofia-arias.drawio](https://github.com/user-attachments/files/32985595/diagramas-sofia-arias.drawio) · **Page:** 1. Pipeline BQ7 · **PNG filename:** pipeline-bq7.png
+
+![BQ 7 pipeline](https://github.com/user-attachments/assets/856a2292-9e6a-4b75-a56e-d1aa953d0165)
+
+**Rationale:** We compare Open Tables and Matches using the completed and total counts for each method. Scheduled jobs update their status to COMPLETED after they end, so students do not have to close them manually. Since we only need four counts, Spring Data queries are enough here. The service calculates both percentages and handles a tie. We use COMPLETED as the indicator of a finished meetup, although this status does not tell us whether everyone actually attended.
 
 **BQ 11 – Joel Niño**
 
@@ -108,7 +112,11 @@ We use both scheduled and on-demand work. Jobs generate the weekly gaps and upda
 
 **BQ 13 – Daniela Martínez**
 
-**Rationale:**
+**Diagram file:** [diagramas-daniela.drawio](https://github.com/user-attachments/files/32985646/diagramas-daniela.drawio) · **Page:** 1. Pipeline BQ13 · **PNG filename:** pipeline-bq13.png
+
+![BQ 13 pipeline](https://github.com/user-attachments/assets/2f043516-a771-4832-b527-252dc757b5c3)
+
+**Rationale:** To find students who are free at the same time, we check the start of each gap. At each of those times, we count students who share an interest and have an active gap. ROW_NUMBER lets us keep the largest group for each interest. We only need to check gap starts because that is when the number of available students can increase. The service checks the date range, sorts the groups, and applies the requested limit.
 
 **Type 2 feature – Open Table creation abandonment (BQ 3, group)**
 
@@ -131,10 +139,10 @@ We use both scheduled and on-demand work. Jobs generate the weekly gaps and upda
 | BQ | Data collected | Where it is stored | How it is computed | Where the answer is shown |
 |---|---|---|---|---|
 | BQ 5 – Miguel Cabrera | | | | |
-| BQ 7 – Sofía Arias | | | | |
+| BQ 7 – Sofía Arias | Match and open table status changes | matches, open\_tables | countByStatus(COMPLETED) + count() (Spring Data) + AnalyticsService.compareConnectionMethods | GET /analytics/connection-methods/accepted-meetups; analytics dashboard (Type 3 section) |
 | BQ 11 – Joel Niño | | | | |
 | BQ 12 – Sofía Morato | Career and semester (sign-up), class schedule, match outcomes | users, class\_blocks → gaps, matches | GapRepository.findFreeTimeByCareerAndSemester (native SQL) + AnalyticsService.getUnmatchedFreeTimeByCareerAndSemester | GET /analytics/free-time/unmatched-by-career-semester; analytics dashboard (Type 4 section) |
-| BQ 13 – Daniela Martínez | | | | |
+| BQ 13 – Daniela Martínez | Interests in the profile, class schedule | interests, user\_interests, gaps | GapRepository.findLargestFreeGroupByInterest (native SQL, ROW\_NUMBER) + AnalyticsService.getInterestsByLargestFreeGroup | GET /analytics/interests/largest-free-groups; analytics dashboard (Type 2 + Type 4 section, with a table of peak times) |
 | Type 2 feature: Open Table creation abandonment | | | | <!-- Owner: Miguel Cabrera --> |
 
 ### 2.4 Rationale
@@ -158,7 +166,7 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 | Component | Technology | Responsibility |
 |---|---|---|
 | Mobile app (frontend) – Flutter | | |
-| Mobile app (frontend) – Kotlin | | <!-- Daniela Martínez --> |
+| Mobile app (frontend) – Kotlin | Kotlin (Android): Jetpack Compose + Material 3, OkHttp, EncryptedSharedPreferences (security-crypto), Play Services Location, Coil, Kotlin Coroutines | Our Kotlin app shows the same screens and flows as the Flutter app, reads GPS coordinates, stores tokens encrypted, and calls the same REST API. Daniela and Arias work on this platform. |
 | Backend API | | |
 | Database | | |
 | External services | | |
@@ -208,13 +216,23 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 ![Layered – Sofía Morato](https://github.com/user-attachments/assets/aa9ec2d5-c21c-4a0c-a2ef-c94d5523544b)
 
-<!-- Daniela Martínez: add your Layered diagram here -->
+**Diagram file:** [diagramas-daniela.drawio](https://github.com/user-attachments/files/32985646/diagramas-daniela.drawio) · **Page:** 2. Layered (UML packages) · **PNG filename:** layered-daniela.png
 
-**Rationale:** We split the backend into controllers, services, repositories, models, and DTOs. Controllers receive requests, services apply business rules, and repositories read or write data. DTOs define what the API returns. This structure helped us divide the work while keeping the same organization across features. Morato's contribution belongs to the Flutter team's backend work. <!-- Daniela Martínez: add one sentence about your contribution -->
+![Layered – Daniela Martínez](https://github.com/user-attachments/assets/83e9046e-e9e2-4f6e-9659-079f48d2f9ca)
+
+**Rationale:** We split the backend into controllers, services, repositories, models, and DTOs. Controllers receive requests, services apply business rules, and repositories read or write data. DTOs define what the API returns. This structure helped us divide the work while keeping the same organization across features. Morato's contribution belongs to the Flutter team's backend work; Daniela's belongs to the Kotlin team's backend work and includes the analytics facade.
 
 **Client-Server – Joel Niño and Sofía Arias**
 
-**Rationale:**
+**Diagram file:** [diagramas-joel.drawio](https://github.com/user-attachments/files/32985423/diagramas-joel.drawio) · **Page:** 2. Client-Server (UML component) · **PNG filename:** client-server-joel.png
+
+![Client-Server – security and deployment (Joel Niño)](https://github.com/user-attachments/assets/7a6b52f8-f458-4b5c-a9ea-0efd5dd9cc45)
+
+**Diagram file:** [diagramas-sofia-arias.drawio](https://github.com/user-attachments/files/32985595/diagramas-sofia-arias.drawio) · **Page:** 2. Client-Server (UML component) · **PNG filename:** client-server-arias.png
+
+![Client-Server – REST resources (Sofía Arias)](https://github.com/user-attachments/assets/94178660-8e67-4f6f-aeaf-6856b04cb9ee)
+
+**Rationale:** Both apps use the same server for data and business rules. Joel worked on JWT security and Docker deployment as part of the Flutter team. Arias worked on REST resources and their rules as part of the Kotlin team. Authentication is stateless, so an API instance does not need to keep a separate session for every logged-in student.
 
 **Event-driven – Miguel Cabrera**
 
@@ -234,7 +252,7 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 <!-- Owner: Daniela Martínez -->
 
-**Rationale:**
+**Rationale:** We organized the Kotlin app in the same layers as the Flutter app: screens and reusable UI components (`screens/`, `ui/kit/`), repositories (`data/`), domain models (`domain/`), and the core code for HTTP requests and token storage (`foundation/`). Screens call repositories, and repositories use HttpGateway, which handles the base URL, the Authorization header, and the token refresh. This means a change to authentication or the API client does not need to be repeated in every screen. Screens are Jetpack Compose functions that keep their own state, and navigation uses a sealed `Destination` interface with a custom `StackNavigator`, the equivalent of the named routes in Flutter. Screens lower in the stack stay alive, so they keep their state and timers, and HttpGateway can send the student back to the Welcome screen when the session ends.
 
 #### 3.3.2 Design patterns
 
@@ -260,11 +278,27 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 **Builder – Sofía Arias** (open table recommendation response)
 
-**Rationale:**
+**Diagram file:** [diagramas-sofia-arias.drawio](https://github.com/user-attachments/files/32985595/diagramas-sofia-arias.drawio) · **Page:** 3. Builder (UML class) · **PNG filename:** builder-class.png
+
+![Builder – class diagram](https://github.com/user-attachments/assets/8b4991d5-2326-457c-8394-9015283e4c87)
+
+**Diagram file:** [diagramas-sofia-arias.drawio](https://github.com/user-attachments/files/32985595/diagramas-sofia-arias.drawio) · **Page:** 4. Builder (UML sequence) · **PNG filename:** builder-sequence.png
+
+![Builder – sequence diagram](https://github.com/user-attachments/assets/cf612c23-9541-4f98-a2f9-8e5b80ed2a67)
+
+**Rationale:** The recommendation response has several parts and two main cases: a student with a favorite building and a student without one. OpenTableRecommendationResponseBuilder lets us set each part by name, which is easier to follow than a constructor with several arguments. Its default values also cover the empty response. We did not add a separate builder interface because we only have one response product.
 
 **Facade – Daniela Martínez** (analytics dashboard)
 
-**Rationale:**
+**Diagram file:** [diagramas-daniela.drawio](https://github.com/user-attachments/files/32985646/diagramas-daniela.drawio) · **Page:** 3. Facade (UML class) · **PNG filename:** facade-class.png
+
+![Facade – class diagram](https://github.com/user-attachments/assets/e785fe25-b98d-472f-8f94-78914bcbaa0b)
+
+**Diagram file:** [diagramas-daniela.drawio](https://github.com/user-attachments/files/32985646/diagramas-daniela.drawio) · **Page:** 4. Facade (UML sequence) · **PNG filename:** facade-sequence.png
+
+![Facade – sequence diagram](https://github.com/user-attachments/assets/f4aa4cde-f4d6-4913-88e8-b0c7396b8872)
+
+**Rationale:** The dashboard needs six answers that come from different methods. AnalyticsFacade brings them together in one call and uses the last 30 days by default. If a question has no data, we return an empty or null result for that part so the other answers can still be shown. We do not put all the queries in one transaction because we want each part to be handled independently.
 
 #### 3.3.3 Summary of patterns and tactics
 
@@ -279,8 +313,11 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 | Encryption at rest (security, front) | Tactic | core/token\_storage.dart: tokens in flutter\_secure\_storage | Sofía Morato | We save tokens in secure device storage. |
 | | | | Miguel Cabrera | |
 | | | | Joel Niño | |
-| | | | Daniela Martínez | |
-| | | | Sofía Arias | |
+| Facade | Design pattern | AnalyticsFacade, AnalyticsDashboardController | Daniela Martínez | The dashboard gets its answers through one call. |
+| Builder | Design pattern | OpenTableRecommendationResponseBuilder, RecommendationService | Sofía Arias | We build each part of the response by name and use defaults for the empty case. |
+| Client-Server | Architectural pattern | Flutter and Kotlin apps ↔ Spring Boot REST API; security filter chain; Docker deployment | Joel Niño, Sofía Arias | Both apps use the same data and rules on the server. |
+| Layered (Kotlin frontend) | Architectural pattern | screens/ + ui/kit/ → data/ (repositories) → foundation/ (HttpGateway, SessionVault), domain/ | Daniela Martínez, Sofía Arias | We keep request details out of the screens, so each layer has one job. |
+| Encryption at rest (security, front) | Tactic | foundation/SessionVault.kt: tokens in EncryptedSharedPreferences (AES-256) | Sofía Arias | We save tokens in encrypted device storage. |
 
 ---
 
@@ -292,7 +329,22 @@ We calculate the BQs when they are requested so we do not have to maintain separ
 
 | # | Functionality | Description | Flutter app | Backend | Kotlin app |
 |---|---|---|---|---|---|
-| | | | | | |
+| 1 | Register, login, and session | Students create an account with their email and password, log in, and stay logged in while their refresh token is valid. Logging out removes the session from the phone. | Miguel Cabrera (register, auth service), Joel Niño (welcome, login, API client), Sofía Morato (secure token storage) | Miguel Cabrera, Joel Niño, Sofía Arias, Sofía Morato, Daniela Martínez | Sofía Arias (welcome, register, login, session refresh in HttpGateway, SessionVault), Daniela Martínez (AccountRepository) |
+| 2 | Onboarding: interests and location permission | After registering, students choose their interests and give location permission so the app can work with their place on campus. | Miguel Cabrera (interests, location service and Android permissions), Sofía Morato (location permission screen) | Daniela Martínez (interests), Miguel Cabrera (user location fields) | Sofía Arias (location permission, interests), Daniela Martínez (GeoProbe, HobbyRepository) |
+| 3 | Class schedule (manual) | Students add their class blocks by day and time and see their weekly schedule with their classes and free gaps. | Miguel Cabrera (schedule setup), Sofía Morato (schedule view) | Sofía Morato (class blocks) | Sofía Arias (schedule setup), Daniela Martínez (schedule tab, LectureRepository) |
+| 4 | Schedule import from Google Calendar | Students connect their Google account and import their classes from Google Calendar instead of typing them. | Miguel Cabrera (Google calendar screen), Joel Niño (Google connect screen), Sofía Morato (Google service) | Joel Niño, Sofía Morato, Sofía Arias, Daniela Martínez | Sofía Arias (Google connect, Google calendar import), Daniela Martínez (CalendarBridge) |
+| 5 | Weekly gap generation | Every Sunday night, the backend creates next week's free gaps from each student's class schedule. Students can also generate them on demand. | Miguel Cabrera (gap detail) | Miguel Cabrera | Daniela Martínez (gap detail, WindowRepository) |
+| 6 | Matching between free gaps | From a free gap, students search for another student who is free at the same time. They can search by career or by shared interests, see the match found, and send a request. | Miguel Cabrera | Joel Niño (scoring strategies), Daniela Martínez (match and interest entities) | Daniela Martínez (match tab, searching match, match found, PairingRepository) |
+| 7 | Match invitations and responses | Students receive match invitations, accept or reject them, and see the "It's a match" confirmation. Matches that already ended are marked as completed automatically. | Joel Niño (invitation, it's a match), Miguel Cabrera (waiting) | Daniela Martínez, Joel Niño, Miguel Cabrera | Daniela Martínez (waiting response, match invitation, it's a match) |
+| 8 | Friends | Students search other students by name, send friend requests, accept or reject them, and see their friends list. | Joel Niño | Joel Niño | Daniela Martínez (friends tab, user search, friend requests, BondRepository) |
+| 9 | Notifications | The backend creates a notification when someone proposes, accepts, or rejects a match. The main screen checks for new notifications regularly and opens the match invitation when one arrives. | Joel Niño (main screen, notification service) | Miguel Cabrera | Daniela Martínez (HomeShell checks notifications every 10 s, AlertRepository) |
+| 10 | GPS location and building detection | The app reads the phone's GPS and the backend finds the campus building the student is in. | Miguel Cabrera (location service), Joel Niño (location log service), Sofía Morato (location banner) | Sofía Morato (building detection), Joel Niño (location update), Sofía Arias (location logs) | Sofía Arias (SpotStatusLine), Daniela Martínez (GeoProbe, SpotRepository, PingRepository) |
+| 11 | Campus map | Students see the campus buildings and their current location on a map. | Sofía Morato | Sofía Morato, Miguel Cabrera (building coordinates) | Sofía Arias (open tables map with campus buildings) |
+| 12 | Nearby friends alert | When the student enters a different building, the app shows which friends are in that building and vibrates. | Miguel Cabrera, Joel Niño, Sofía Morato | Joel Niño, Sofía Morato | Sofía Arias (NearbyFriendsDialog, building change detection and haptic feedback in SpotStatusLine), Daniela Martínez (NearbyRepository) |
+| 13 | Open Tables | Students create an Open Table in four steps (activity, description, participants, location), see their own tables, open a table's details, and join other tables. Tables that already ended are closed automatically. | Sofía Morato (create, my tables, map), Miguel Cabrera (table detail, participants), Joel Niño (Open Table models) | Sofía Arias, Miguel Cabrera | Sofía Arias (open tables map, create, detail, my open tables), Daniela Martínez (HangoutRepository, AttendeeRepository) |
+| 14 | Open Table abandonment tracking | When a student leaves the creation wizard without publishing, the app reports the step where they left. | Sofía Morato, Miguel Cabrera, Joel Niño | Miguel Cabrera, Joel Niño, Daniela Martínez, Sofía Arias | Sofía Arias (step tracking in HangoutComposerPage), Daniela Martínez (DropOffRepository) |
+| 15 | Favorite building and recommended Open Tables | The app finds the building where the student spends the most free time and recommends Open Tables there that fit their upcoming gaps. | Sofía Morato (recommendations screen), Miguel Cabrera (recommendation service), Joel Niño (Open Table models) | Joel Niño, Sofía Morato, Sofía Arias | Daniela Martínez (recommendations tab, RecommendationRepository), Sofía Arias (Recommendation model, recommendations in the bottom bar) |
+| 16 | Analytics endpoints and web dashboard | The backend answers each BQ through its own endpoint, and a web dashboard shows all the answers as charts grouped by type, with period and Top N filters. | – | Miguel Cabrera, Joel Niño, Sofía Morato, Sofía Arias, Daniela Martínez | – |
 
 ### 4.2 Required features – Flutter app (+ backend)
 
@@ -317,12 +369,12 @@ Team: Daniela Martínez and Sofía Arias.
 
 | Item | Feature | Description | Responsibilities and contributions |
 |---|---|---|---|
-| a. Sensor | | | **Sofía Arias:**<br>**Daniela Martínez:** |
-| b. Type 2 BQ | | | **Sofía Arias:**<br>**Daniela Martínez:** |
-| c. Context aware | | | **Sofía Arias:**<br>**Daniela Martínez:** |
-| d. Smart feature | | | **Sofía Arias:**<br>**Daniela Martínez:** |
-| e. Authentication | | | **Sofía Arias:**<br>**Daniela Martínez:** |
-| f. External service | | | **Sofía Arias:**<br>**Daniela Martínez:** |
+| a. Sensor | GPS location | The app asks for location permission and reads the phone's GPS with Play Services Location. It sends the coordinates to our backend, which finds the campus building and saves the location record. | **Sofía Arias:** Kotlin – LocationGatePage (location permission), SpotStatusLine (refreshes the current building every 2 min and when the GPS changes); Backend – location logs (UserLocationLog model / repository / service / controller)<br>**Daniela Martínez:** Kotlin – GeoProbe (permissions, GPS state, current fix), SpotRepository, PingRepository; Backend – location log DTOs |
+| b. Type 2 BQ | Open Table creation abandonment | When a student leaves Open Table creation, we record the step where they left (activity, description, participants, or location). Those records let us calculate the step with the highest abandonment rate for BQ 3. | **Sofía Arias:** Kotlin – HangoutComposerPage: four-step wizard and step tracking (DraftStage, HangoutDropOff); Backend – BQ 3 analytics endpoint and DTOs<br>**Daniela Martínez:** Kotlin – DropOffRepository; Backend – abandonment statistics in OpenTableAbandonmentService |
+| c. Context aware | Nearby friends when the building changes | When a student changes buildings, the app checks which friends are in that building. It shows an alert and gives haptic feedback so the student can notice nearby friends. | **Sofía Arias:** Kotlin – SpotStatusLine: GPS updates, building change detection, and haptic feedback; NearbyFriendsDialog ("Friends Nearby!")<br>**Daniela Martínez:** Kotlin – NearbyRepository (saves the location and returns the friends in the same building) |
+| d. Smart feature | Favorite building + recommended open tables | We use location history to find where the student spends the most free time. We then recommend open tables in that building that overlap their upcoming gaps. | **Sofía Arias:** Kotlin – Recommendation model, recommendations in the bottom bar (DockBar); Backend – RecommendationService (+ Builder)<br>**Daniela Martínez:** Kotlin – RecommendationsTab, RecommendationRepository |
+| e. Authentication | Register / login / token refresh | Students can register and log in with an email and password. Our backend returns access and refresh tokens, which the Kotlin app stores encrypted. When the access token expires, the app refreshes it and retries the request without asking the student to log in again. | **Sofía Arias:** Kotlin – LandingPage, SignUpPage, SignInPage, SessionVault (EncryptedSharedPreferences), HttpGateway (token refresh and retry on 401 / 403); Backend – AuthService<br>**Daniela Martínez:** Kotlin – AccountRepository; Backend – AuthResponse, UserBasicDTO, AuthExceptionHandler |
+| f. External service | Google Calendar import | Students connect their Google account and import their class schedule from Google Calendar. The import skips events that are not supported as classes. | **Sofía Arias:** Kotlin – CalendarLinkPage (opens Google sign-in in the browser), CalendarImportPage, TimetableSetupPage; Backend – GoogleImportController, GoogleScheduleImportService<br>**Daniela Martínez:** Kotlin – CalendarBridge; Backend – GoogleImportResult |
 
 ---
 
@@ -335,8 +387,11 @@ Team: Daniela Martínez and Sofía Arias.
 | Location permission | Sofía Morato | Students learn why GapFinder needs their location and give permission. | |
 | Schedule, Campus map | Sofía Morato | Students see their weekly class schedule and the campus map, including buildings and their current location. | |
 | Create open table, My open tables, Recommendations | Sofía Morato | Students create an Open Table step by step, see their own tables, and browse the tables recommended for their favorite building. | |
-| | Daniela Martínez | | |
-| | Sofía Arias | | |
+| Schedule, Gap detail, Friends, Recommendations (Kotlin) | Daniela Martínez | Students see their weekly schedule and free gaps, open a gap, manage friends and friend requests, and browse the Open Tables recommended for their favorite building. | |
+| Match, Searching match, Match found, Waiting response, Match invitation, It's a match (Kotlin) | Daniela Martínez | Students start a match from a free gap, see the candidate, wait for a response, answer invitations, and see the match confirmation with a contact phone. | |
+| Welcome, Register, Login, Location permission, Interests (Kotlin) | Sofía Arias | Students enter the app, create an account or log in, give location permission, and choose their interests. | |
+| Schedule setup, Google connect, Google calendar (Kotlin) | Sofía Arias | Students set up their schedule manually or connect their Google account and import their classes from Google Calendar. | |
+| Open tables map, Create open table, Open table detail, My open tables (Kotlin) | Sofía Arias | Students see Open Tables on the campus map, create one step by step, open a table's details with its participants and seats, and see their own tables. | |
 
 ---
 
