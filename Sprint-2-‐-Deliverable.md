@@ -9,6 +9,7 @@
 5. [Implemented Views](#5-implemented-views)
 6. [Ethics Video](#6-ethics-video)
 7. [Repository Evidence and Collaboration](#7-repository-evidence-and-collaboration)
+8. [Dashboard BQ's](#8-dashboard-bqs)
 
 ### Team Responsibilities Overview
 
@@ -63,7 +64,7 @@ These are our editable .drawio files. Each diagram is shown in its section below
 | Sprint 1 # | Sprint 1 wording | Sprint 2 wording | What changed and why |
 |---|---|---|---|
 | 3 (group, Type 2) | At which step do students most often leave the gap-publishing process? | At which step do students most often leave the Open Table creation process? | We changed the flow to the Open Table wizard because it has four clear steps we can track: activity, description, participants, and location. |
-| 5 | | | |
+| 5 | Which gap durations most often end without a match? | Which gap durations have the lowest match coverage? | We changed from a count to a coverage percentage. Otherwise, the duration groups with more gaps would be harder to compare with smaller groups. |
 | 7 | Which connection method leads to more accepted meetups: open plans or direct invitations? | Which connection method leads to more accepted meetups: open tables or matches? | We replaced the original terms with the features we actually have in the app: Open Tables and Matches. |
 | 11 | When and where do the most students have free time on campus? | Where do the most students have free time on campus? | The original wording asked both when and where. We focused on where, which we can answer with locations recorded during gaps. |
 | 12 | Which faculties and semesters concentrate the highest amount of unmatched free time on campus? | Which careers and semesters have the highest rate of unmatched free time on campus? | We use a rate to compare groups of different sizes. We also changed faculty to career because our app stores the academic program. |
@@ -457,6 +458,30 @@ We have three repositories in the GapFinder-Group21 organization, and every one 
 | Milestones | 9 | 7 | 7 |
 | Merged pull requests | 42 (#2–#85) | 21 (#2–#42) | 6 (#1–#6) |
 | Branch naming | `{Member}-{Task}` | `front-{member}-{phase}` | `{member}-{part of the app}` |
+
+
+
+---
+
+## 8. Dashboard BQ's
+
+The analytics dashboard shows the answers to all the business questions implemented in this sprint, grouped by type, using live data from the database. It includes filters for the period and the number of results (Top N), and it refreshes automatically every 60 seconds.
+
+**How to open it:** first run the backend, then open this link in the browser:
+
+<http://localhost:8080/dashboard.html>
+
+### Type 2: BQ 3 and BQ 5
+
+IMAGE_TYPE_2
+
+### Type 3: BQ 7
+
+IMAGE_TYPE_3
+
+### Type 4: BQ 11 and BQ 12
+
+IMAGE_TYPE_4
 
 ### Kanban boards and issues
 
