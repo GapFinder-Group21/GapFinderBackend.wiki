@@ -460,3 +460,14 @@ We divided the backend work by feature and phase: sensors, authentication, Googl
 For Flutter, each person has one branch per phase, matching the six required features plus a base branch with their screens and the models, services, and widgets those screens need. This gave each person responsibility for a complete part of the app and one contribution to every required feature.
 
 For Kotlin, each person has three branches that build on each other in order. Sofía Arias works on the base structure, domain models, onboarding, Open Tables, and navigation with the nearby friends alert (sofiafront, sofia-nuevo-backend, sofia-navegacion-amigos-cercanos). Daniela Martínez works on the repositories and the GPS probe, the home tabs (schedule, friends, match, and recommendations), and the match flow from search to confirmation (danielafront, daniela-home, daniela-match). We use merge commits in this repository so every commit is kept in the history.
+
+### Kanban boards
+
+We use one Kanban board per repository:
+
+| Board | Link |
+|---|---|
+| Backend | [GapFinder Backend board](https://github.com/orgs/GapFinder-Group21/projects/2) |
+| Flutter frontend | [GapFinder Dart board](https://github.com/orgs/GapFinder-Group21/projects/4) |
+| Kotlin frontend | [GapFinder Kotlin board](https://github.com/orgs/GapFinder-Group21/projects/5) |
+
