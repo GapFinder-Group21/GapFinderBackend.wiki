@@ -164,9 +164,9 @@
 
 ### 3.1 Architecture: Overall Structure and Components
 
-**Diagram file:** [link] · **Page:** [page] · **PNG filename:** [file.png]
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** sprint2-deployment-diagram.png
 
-![Deployment diagram]([image link])
+![Deployment diagram](images/sprint2-deployment-diagram.png)
 
 | Component | Technology | Responsibility |
 |---|---|---|
@@ -176,6 +176,14 @@
 | Database | [technology] | [responsibility] |
 | External services | [technology] | [responsibility] |
 | Analytics | [technology] | [responsibility] |
+
+**Rationale:** [rationale]
+
+#### 3.1.1 Domain Model
+
+**Diagram file:** [link] · **Page:** [page] · **PNG filename:** sprint2-domain-model.png
+
+![Domain model](images/sprint2-domain-model.png)
 
 **Rationale:** [rationale]
 
