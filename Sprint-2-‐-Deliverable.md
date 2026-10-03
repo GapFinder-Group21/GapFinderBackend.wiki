@@ -446,19 +446,45 @@ Team: Daniela Martínez and Sofía Arias.
 ## 7. Repository Evidence and Collaboration
 
 
-| Evidence | Details |
-|---|---|
-| Kanban boards | We track our tasks in two GitHub Projects boards inside the GapFinder-Group21 organization. Each card is linked to an issue and moves through the board as the task progresses. |
-| Issues | Backend: 41 issues (40 closed) in [GapFinderBackend](https://github.com/GapFinder-Group21/GapFinderBackend/issues?q=is%3Aissue). Frontend (Flutter): 21 issues (14 closed) in [GapFinderFrontEnd-Dart](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/issues?q=is%3Aissue). Each issue belongs to a milestone and covers one task of a required feature. |
-| Milestones | Backend: 9 milestones, one per required feature or deliverable (Backend Foundation, Sensor & Location, Authentication Function, Google Calendar Integration, Smart Recommendations, Context-Aware Nearby Friends, BQ Grupal Type 2 Open Table Abandonment Analytics, Individual Business Questions (BQ) and DASHBOARD, Implement design patterns (individuals)); all their issues are closed. Frontend (Flutter): 7 milestones (Frontend Base, Frontend Sensor & Location, Front Auth Implementation and Backend Connection, Front Google External API implementation and Backend Connection, Smart Feature Implementation and Backend Connection, Context Aware Function Front Implementation And Backend Conection, BQ Type 2 Grupal Function Frontend Implementation and Backend Conection). |
-| Pull requests | Backend: 41 merged pull requests (#2–#84) in [GapFinderBackend](https://github.com/GapFinder-Group21/GapFinderBackend), one branch per member and feature. Frontend (Flutter): 21 merged pull requests (#2–#42) in [GapFinderFrontEnd-Dart](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart), one per member and phase. Frontend (Kotlin): pull requests in [front-kotlin](https://github.com/GapFinder-Group21/front-kotlin), three branches per member. |
-| Branch and commit conventions | In the backend, we use branches named after the person and task, such as Sofia-Morato-Adapter-Pattern and MIGUEL-BQ5-INDIVIDUAL. In the Flutter repository, branches follow front-{member}-{phase}, such as front-sofia-context and front-miguel-sensor. In the Kotlin repository, branches are named after the member and the part of the app, such as daniela-home and sofia-navegacion-amigos-cercanos. We merge the work into main through pull requests. Backend commit messages start with the phase or feature they belong to, such as "Base:", "Sensor:", "Auth:", "Google:", "Smart Feature:", "Context Aware:", or the BQ number, and our later commits also use the "feat:" and "fix:" prefixes. In Flutter and Kotlin, each commit describes what it adds, such as "Add current location banner with building change detection" or "agregar mapa de open tables". |
+## 7. Repository Evidence and Collaboration
 
-We divided the backend work by feature and phase: sensors, authentication, Google integration, recommendations, nearby friends, BQs, and patterns. Each person worked in a branch for their task and brought the changes into main through a pull request. In almost every case, a teammate other than the author merged the pull request, so each change was seen by a second person before reaching main.
+We have three repositories in the GapFinder-Group21 organization, and every one of them follows the same workflow: **issue → branch → pull request → main**.
 
-For Flutter, each person has one branch per phase, matching the six required features plus a base branch with their screens and the models, services, and widgets those screens need. This gave each person responsibility for a complete part of the app and one contribution to every required feature.
+### Summary
 
-For Kotlin, each person has three branches that build on each other in order. Sofía Arias works on the base structure, domain models, onboarding, Open Tables, and navigation with the nearby friends alert (sofiafront, sofia-nuevo-backend, sofia-navegacion-amigos-cercanos). Daniela Martínez works on the repositories and the GPS probe, the home tabs (schedule, friends, match, and recommendations), and the match flow from search to confirmation (danielafront, daniela-home, daniela-match). We use merge commits in this repository so every commit is kept in the history.
+| | Backend | Flutter frontend | Kotlin frontend |
+|---|---|---|---|
+| Repository | [GapFinderBackend](https://github.com/GapFinder-Group21/GapFinderBackend) | [GapFinderFrontEnd-Dart](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart) | [front-kotlin](https://github.com/GapFinder-Group21/front-kotlin) |
+| Kanban board | [Backend board](https://github.com/orgs/GapFinder-Group21/projects/2) | [Dart board](https://github.com/orgs/GapFinder-Group21/projects/4) | [Kotlin board](https://github.com/orgs/GapFinder-Group21/projects/5) |
+| Issues | 41 (all closed) | 21 (all closed) | 19 (all closed) |
+| Milestones | 9 | 7 | 7 |
+| Merged pull requests | 42 (#2–#85) | 21 (#2–#42) | 6 (#1–#6) |
+| Branch naming | `{Member}-{Task}` | `front-{member}-{phase}` | `{member}-{part of the app}` |
+
+### Kanban boards and issues
+
+Each repository has its own GitHub Projects board. Every task is an issue, every issue is shown as a card on the board, and the card moves across the board as the work progresses. All issues are closed.
+
+### Milestones
+
+Milestones group the issues by required feature:
+
+- **Backend (9):** Backend Foundation, Sensor & Location, Authentication Function, Google Calendar Integration, Smart Recommendations, Context-Aware Nearby Friends, BQ Grupal Type 2 Open Table Abandonment Analytics, Individual Business Questions (BQ) and DASHBOARD, and Implement design patterns (individuals).
+- **Flutter and Kotlin (7 each, same names):** Frontend Base, Frontend Sensor & Location, Front Auth Implementation and Backend Connection, Front Google External API implementation and Backend Connection, Smart Feature Implementation and Backend Connection, Context Aware Function Front Implementation And Backend Conection, and BQ Type 2 Grupal Function Frontend Implementation and Backend Conection.
+
+### Branches, pull requests and commits
+
+**Backend.** Each person worked on one branch per task, such as `Sofia-Morato-Adapter-Pattern` or `MIGUEL-BQ5-INDIVIDUAL`, and brought the work into `main` through a pull request. In 41 of the 42 pull requests, a teammate other than the author merged it, so almost every change was reviewed by a second person. Commit messages start with the phase (`Base:`, `Sensor:`, `Auth:`, `Google:`…) or the task name, and the latest ones use `feat:` and `fix:`.
+
+**Flutter.** Joel, Miguel and Sofía Morato each have seven branches, one per phase: base, sensor, auth, Google, smart feature, context aware and BQ (for example `front-sofia-context`). This way each person built a complete part of the app and contributed to every required feature. Each commit describes what it adds, such as "Add current location banner with building change detection".
+
+**Kotlin.** Sofía Arias and Daniela Martínez each have three branches that build on each other in order:
+
+- **Sofía Arias** (`sofiafront` → `sofia-nuevo-backend` → `sofia-navegacion-amigos-cercanos`): base structure, domain models, onboarding, Open Tables, Google Calendar schedule import, and navigation with the nearby friends alert.
+- **Daniela Martínez** (`danielafront` → `daniela-home` → `daniela-match`): repositories and the GPS probe, the home tabs (schedule, friends, match and recommendations), and the match flow from search to confirmation.
+
+Commits describe what they add, such as "agregar mapa de open tables". We use merge commits so the full history of every branch is kept.
+
 
 ### Kanban boards
 
