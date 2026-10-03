@@ -524,15 +524,14 @@ Milestones group the issues by required feature:
 
 | Sofía | Daniela |
 | :--- | :--- |
-| 1. Modelos y enums del dominio | 1. Repositorios REST y GeoProbe |
-| 2. Bienvenida, registro e inicio de sesión | 2. Contenedor home y utilidades de pestañas |
-| 3. Permiso de ubicación e intereses | 3. Pestañas de horario y perfil |
-| 4. Horario y Google Calendar | 4. Pestañas de amigos y match |
-| 5. Componentes de open tables | 5. Componentes de match |
-| 6. Mapa de open tables | 6. Búsqueda y candidato de match |
-| 7. Crear open table | 7. Espera, invitación y confirmación de match |
-| 8. Detalle y mis open tables | 8. Chat |
-
+| 1. Domain Models and Enums | 1. REpositories REST and GeoProbe |
+| 2. Welcome, registration and login | 2. Home Container and Eyelash Utilities |
+| 3. Location and Interest Permit | 3. Schedule and profile tabs |
+| 4. Timetable and Google Calendar | 4. Friends and match tabs |
+| 5. Open Tables Components | 5. Match Components |
+| 6. Map of open tables | 6. Search and match candidate |
+| 7. Create open table | 7. Wait, invite and match confirmation |
+| 8. Detail and my open tables | 8. Chat |
 
 Sofía Arias and Daniela Martínez each have three branches that build on each other in order:
 
