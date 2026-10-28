@@ -109,21 +109,15 @@
 
 <!-- Owner: Daniela Martínez -->
 
-<!-- TODO Daniela: write a short introduction (how the app detects the connection state and how the screens use it). -->
+<!-- TODO Daniela: write the introduction (how NetworkMonitor detects the connection and how the screens read it). -->
 
-| Component | Class | File | Responsibility |
-|---|---|---|---|
-| Network monitor | NetworkMonitor | foundation/NetworkMonitor.kt | <!-- TODO Daniela --> |
-| Connection state | NetworkStatus, Connectivity, rememberOnline | foundation/NetworkStatus.kt | <!-- TODO Daniela --> |
-| Global connection banner | OfflineBanner, rememberBannerMode | ui/kit/OfflineBanner.kt | <!-- TODO Daniela --> |
+| Scenario | Screen | Strategy | Behavior without a connection | Evidence |
+|---|---|---|---|---|
+| Lose the connection | OfflineBanner | <!-- TODO Daniela --> | <!-- TODO Daniela --> | <img src="images/sprint3-network-monitor-01-offline-banner.png" width="180"> |
+| The connection returns | OfflineBanner | <!-- TODO Daniela --> | <!-- TODO Daniela --> | <img src="images/sprint3-network-monitor-02-back-online.png" width="180"> <img src="images/sprint3-network-monitor-04-back-online-landing.png" width="180"> |
+| Two seconds after the connection returns | OfflineBanner | <!-- TODO Daniela --> | <!-- TODO Daniela --> | <img src="images/sprint3-network-monitor-03-banner-hidden-after-2s.png" width="180"> |
 
-| State | Evidence | Description |
-|---|---|---|
-| No connection | <img src="images/sprint3-network-monitor-01-offline-banner.png" width="180"> | <!-- TODO Daniela --> |
-| Connection returns | <img src="images/sprint3-network-monitor-02-back-online.png" width="180"> <img src="images/sprint3-network-monitor-04-back-online-landing.png" width="180"> | <!-- TODO Daniela --> |
-| Banner hidden | <img src="images/sprint3-network-monitor-03-banner-hidden-after-2s.png" width="180"> | <!-- TODO Daniela --> |
-
-<!-- TODO Daniela: explain why you chose this strategy for detecting the connection. -->
+<!-- TODO Daniela: add the rows of your screens (for example TimetableTab) and explain why you chose this strategy. -->
 
 #### 3.2.2 Sofía Arias: screens, pending actions queue and offline behavior
 
