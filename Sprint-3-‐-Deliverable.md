@@ -32,11 +32,11 @@
 
 ### Diagram Source Files
 
-<!-- TODO Sofía: after exporting pending-actions-queue.drawio to PNG, upload the .drawio as an attachment, replace the file name below with its link, and upload the PNG to images/. Add the other owners' .drawio files if they have new diagrams. -->
+These are our editable .drawio files. Each diagram is shown in its section below, with the source page and PNG filename beside it.
 
 | Owner | Editable diagram file |
 |---|---|
-| Sofía Arias | pending-actions-queue.drawio |
+| Sofía Arias | [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) |
 
 ---
 
@@ -143,26 +143,9 @@ All the screens below read the connection state through Connectivity in foundati
 
 #### 3.2.3 Pending actions queue
 
-**Diagram file:** pending-actions-queue.drawio · **Page:** Pending actions queue · **PNG filename:** pending-actions-queue.png
+**Diagram file:** [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) · **Page:** Pending actions queue · **PNG filename:** pending-actions-queue.png
 
 ![Pending actions queue](images/pending-actions-queue.png)
-
-<!-- TODO Sofía: export pending-actions-queue.drawio to PNG, save it as images/pending-actions-queue.png in the wiki, and delete the mermaid preview below if the PNG is enough. -->
-
-Preview in mermaid:
-
-```mermaid
-flowchart LR
-    A["User action<br/>Create Open Table, Join,<br/>wizard abandonment, interests"] --> B["Outbox.enqueue<br/>HangoutCouriers"]
-    B --> C[("pending_actions<br/>Room table")]
-    C --> D["OutboxWorker<br/>WorkManager<br/>NetworkType.CONNECTED"]
-    D --> E["HttpGateway"]
-    E --> F["Backend<br/>Spring Boot REST API"]
-    F -->|"2xx"| G["Action removed<br/>from the queue"]
-    F -->|"401, 403, 408, 429, 5xx<br/>or no network"| H["Retry<br/>exponential backoff from 30 s<br/>discarded after 8 attempts"]
-    F -->|"any other 4xx"| I["Action discarded"]
-    H --> D
-```
 
 How the queue behaves in the code:
 
