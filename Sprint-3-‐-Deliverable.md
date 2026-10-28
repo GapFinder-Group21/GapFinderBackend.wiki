@@ -260,7 +260,7 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [GapFinderBackend #93](https://github.com/GapFinder-Group21/GapFinderBackend/pull/93) | Sprint3 Sofia - BQ 2 Type 1 (actualizaciones de ubicación por hora) | Sprint3-SofiaArias-BQ2-type1-BACK | Open |
+| Pull request | [GapFinderBackend #93](https://github.com/GapFinder-Group21/GapFinderBackend/pull/93) | Sprint3 Sofia - BQ 2 Type 1 (location updates per hour) | Sprint3-SofiaArias-BQ2-type1-BACK | Open |
 
 <!-- TODO Sofía: PR #93 is still open. Merge it before the deadline or note it here. -->
 <!-- TODO Sofía: the backend has no Sprint 3 issue for BQ 2. Create one and add it here if you want it listed. -->
