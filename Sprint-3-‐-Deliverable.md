@@ -109,6 +109,10 @@
 
 <!-- Owner: Daniela Martínez -->
 
+<!-- TODO Daniela: write the description of the network monitor and the banner. -->
+
+<img src="images/sprint3-network-monitor-01-offline-banner.png" width="180"> <img src="images/sprint3-network-monitor-02-back-online.png" width="180"> <img src="images/sprint3-network-monitor-03-banner-hidden-after-2s.png" width="180"> <img src="images/sprint3-network-monitor-04-back-online-landing.png" width="180">
+
 #### 3.2.2 Sofía Arias: screens, pending actions queue and offline behavior
 
 All the screens below read the connection state through Connectivity in foundation/NetworkStatus.kt. Until the network monitor from the Pull Request front-kotlin #29 is merged, this file uses a provisional DeviceNetworkStatus based on registerDefaultNetworkCallback.
