@@ -105,13 +105,25 @@
 
 ### 3.2 Kotlin
 
-#### 3.2.1 Network monitor
+#### 3.2.1 Daniela Martínez: network monitor
 
 <!-- Owner: Daniela Martínez -->
 
-<!-- TODO Daniela: write the description of the network monitor and the banner. -->
+<!-- TODO Daniela: write a short introduction (how the app detects the connection state and how the screens use it). -->
 
-<img src="images/sprint3-network-monitor-01-offline-banner.png" width="180"> <img src="images/sprint3-network-monitor-02-back-online.png" width="180"> <img src="images/sprint3-network-monitor-03-banner-hidden-after-2s.png" width="180"> <img src="images/sprint3-network-monitor-04-back-online-landing.png" width="180">
+| Component | Class | File | Responsibility |
+|---|---|---|---|
+| Network monitor | NetworkMonitor | foundation/NetworkMonitor.kt | <!-- TODO Daniela --> |
+| Connection state | NetworkStatus, Connectivity, rememberOnline | foundation/NetworkStatus.kt | <!-- TODO Daniela --> |
+| Global connection banner | OfflineBanner, rememberBannerMode | ui/kit/OfflineBanner.kt | <!-- TODO Daniela --> |
+
+| State | Evidence | Description |
+|---|---|---|
+| No connection | <img src="images/sprint3-network-monitor-01-offline-banner.png" width="180"> | <!-- TODO Daniela --> |
+| Connection returns | <img src="images/sprint3-network-monitor-02-back-online.png" width="180"> <img src="images/sprint3-network-monitor-04-back-online-landing.png" width="180"> | <!-- TODO Daniela --> |
+| Banner hidden | <img src="images/sprint3-network-monitor-03-banner-hidden-after-2s.png" width="180"> | <!-- TODO Daniela --> |
+
+<!-- TODO Daniela: explain why you chose this strategy for detecting the connection. -->
 
 #### 3.2.2 Sofía Arias: screens, pending actions queue and offline behavior
 
