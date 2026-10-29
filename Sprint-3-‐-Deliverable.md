@@ -271,15 +271,18 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 <!-- TODO Sofía: PR #93 is still open. Merge it before the deadline or note it here. -->
 <!-- TODO Sofía: the backend has no Sprint 3 issue for BQ 2. Create one and add it here if you want it listed. -->
 
-### 8.3 Team
-#### 5.2.1 Daniela Martínez: parallel loading and background work
+### 8.x Daniela Martínez: Kotlin frontend
 
-The home screen loads the timetable, gaps, notifications and recommendations at the same time instead of one request after another, through a new helper (`HomeWarmup.kt`) that runs them with `async`/`awaitAll`. Heavy JSON parsing of repository responses was moved to `Dispatchers.Default`, kept separate from the `Dispatchers.IO` that `HttpGateway` already uses. `FriendsTab` now consults friends, friend requests and friend gaps in parallel instead of sequentially. The notification polling every 10 seconds in `HomeShell` runs inside a coroutine scoped to the screen's lifecycle, so it is cancelled correctly when the screen leaves.
+| Type | Number | Title | Branch | State |
+|---|---|---|---|---|
+| Pull request | [front-kotlin #32](https://github.com/GapFinder-Group21/front-kotlin/pull/32) | Daniela network monitor | Daniela-NetworkMonitor | Open |
+| Pull request | [front-kotlin #33](https://github.com/GapFinder-Group21/front-kotlin/pull/33) | Daniela multi threading | Daniela-MultiThreading | Open |
+| Pull request | [front-kotlin #34](https://github.com/GapFinder-Group21/front-kotlin/pull/34) | Sprint3 daniela bq1 | Sprint3-Daniela-BQ1 | Open |
+| Issue | [front-kotlin #29](https://github.com/GapFinder-Group21/front-kotlin/issues/29) | [Frontend] Network monitor and offline banner | | Open |
+| Issue | [front-kotlin #30](https://github.com/GapFinder-Group21/front-kotlin/issues/30) | [Frontend] Multithreading | | Open |
+| Issue | [front-kotlin #31](https://github.com/GapFinder-Group21/front-kotlin/issues/31) | [Frontend] Sprint 3 BQ1 | | Open |
 
-| What runs in parallel / off the main thread | Mechanism | File(s) |
-|---|---|---|
-| Home screen warm-up: timetable, gaps, notifications and recommendations loaded together | `async` / `awaitAll` | `screens/home/HomeWarmup.kt`, `HomeShell.kt`, `TimetableTab.kt`, `RecommendationsTab.kt` |
-| Friends tab: friends list, friend requests and friend gaps | `async` / `awaitAll` | `screens/home/FriendsTab.kt` |
-| Heavy JSON parsing of repository responses | `Dispatchers.Default` (separate from the `Dispatchers.IO` used by `HttpGateway`) | `data/Repositories.kt`, `foundation/JsonKit.kt` |
-| Notification polling every 10 s | Coroutine scoped to `HomeShell`'s lifecycle, cancelled when the screen leaves | `screens/home/HomeShell.kt` |
-<!-- TODO Sofía: summary table of the team (issues, milestones, merged pull requests per repository), kanban boards, and the Flutter and the other Kotlin members' pull requests and issues. -->
+The network monitor PR has to be merged first, since Sofía Arías's pending-actions queue and the eventual-connectivity screens depend on it.
+
+Daniela reviewed, approved and merged Sofía Arías's five Sprint 3 pull requests: [#24](https://github.com/GapFinder-Group21/front-kotlin/pull/24), [#25](https://github.com/GapFinder-Group21/front-kotlin/pull/25), [#26](https://github.com/GapFinder-Group21/front-kotlin/pull/26), [#27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) and [#28](https://github.com/GapFinder-Group21/front-kotlin/pull/28).
+
