@@ -699,9 +699,6 @@ In Sprint 3 we worked with one branch per topic, named `Sprint3-{Member}-{Topic}
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [GapFinderFrontEnd-Dart #43](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/43) | Refactor to MVVM (views + viewmodels) and unit tests for the main ViewModels | grupal-MVVM-pattern | Merged |
-| Pull request | [GapFinderFrontEnd-Dart #46](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/46) | front: Sensor - light - Sofia Morato | front-sofia-light-sensor | Merged |
-| Pull request | [GapFinderFrontEnd-Dart #47](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/47) | Front: BQ type 2 - Sofia Morato | front-sofia-morato-bq4 | Merged |
 | Pull request | [GapFinderFrontEnd-Dart #48](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/48) | Base: Sprint 3 shared infrastructure | Sprint3-Sofia-Base-FRONT | Merged |
 | Pull request | [GapFinderFrontEnd-Dart #49](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/49) | Sprint 3 - Local Storage – Sofia Morato | Sprint3-Sofia-Storage-FRONT | Merged |
 | Pull request | [GapFinderFrontEnd-Dart #52](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/52) | Sprint 3 - Eventual Connectivity – Sofia Morato | Sprint3-Sofia-EventualConnectivity-FRONT | Merged |
@@ -710,13 +707,12 @@ In Sprint 3 we worked with one branch per topic, named `Sprint3-{Member}-{Topic}
 | Pull request | [GapFinderFrontEnd-Dart #57](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/57) | Sprint 3 - Multithreading – Sofia Morato | Sprint3-Sofia-Multithreading-FRONT | Merged |
 | Pull request | [GapFinderFrontEnd-Dart #61](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/61) | LRU expiry policy for the table detail and offline fixes - Sofia Morato | Sprint3-Sofia-LRU-Expiry-Fixes-FRONT | Merged |
 
-The branches of Sprint 3 build on each other in this order: Base, Storage, Eventual Connectivity, Caching, Multithreading and the LRU fixes. Joel Niño merged #43, #46, #47 and #48, and Miguel Cabrera merged #49, #52, #55, #56, #57 and #61. Pull requests #43, #46 and #47 come from the feedback of Sprint 2 (the MVVM refactor, the light sensor theme and the gap reminders).
+The branches build on each other in this order: Base, Storage, Eventual Connectivity, Caching, Multithreading and the LRU fixes. Joel Niño merged #48 and Miguel Cabrera merged #49, #52, #55, #56, #57 and #61.
 
 ### 8.6 Sofía Morato: Backend
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [GapFinderBackend #91](https://github.com/GapFinder-Group21/GapFinderBackend/pull/91) | Sofia morato bq4 app open delay | Sofia-Morato-BQ4-App-Open-Delay | Merged |
 | Pull request | [GapFinderBackend #92](https://github.com/GapFinder-Group21/GapFinderBackend/pull/92) | Business Question Type 3 (Least Selected Activities) – Sofia Morato | Sprint3-Sofia-BQ8-type3-BACK | Merged |
 
-Joel Niño merged #91 (gap reminders, feedback of Sprint 2) and Miguel Cabrera merged #92 (BQ 8).
+Miguel Cabrera merged #92.
