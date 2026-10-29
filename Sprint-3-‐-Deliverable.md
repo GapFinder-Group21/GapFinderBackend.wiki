@@ -68,6 +68,9 @@ These are our editable .drawio files. Each diagram is shown in its section below
 | 15 | Favorite building and recommended Open Tables | The app finds the building where the student spends the most free time and recommends Open Tables there that fit their upcoming gaps. | Sofía Morato (recommendations screen), Miguel Cabrera (recommendation service), Joel Niño (Open Table models); Sprint 3: Sofía Morato (the last answer is saved in Hive and shown at once, then updated by the network) | Joel Niño, Sofía Morato, Sofía Arias | Daniela Martínez (RecommendationsTab, RecommendationRepository), Sofía Arias (Recommendation model, DockBar) |
 | 16 | Analytics endpoints and web dashboard | The backend answers each BQ through its own endpoint, and a web dashboard shows all the answers as charts grouped by type, with period and Top N filters. | – | Miguel Cabrera, Joel Niño, Sofía Morato, Sofía Arias, Daniela Martínez | – |
 | 17 | Mandatory photo when creating an Open Table | When a student creates an Open Table, the wizard asks for a photo taken with the camera or picked from the gallery. The photo is sent with the table and shown in the table detail. | <!-- TODO Sofía: Flutter owner and classes --> | Joel Niño (required photo in Open Table creation, GapFinderBackend PR #89) | Sofía Arias (HangoutComposerPage with TakePicture and PickVisualMedia, HangoutPhotos, multipart request in HangoutRepository and HttpGateway) |
+| 18 | Use of the app without a connection | Students can open the app, see what they saw before and keep using the screens that do not need the network. What they do without a connection is saved and sent by itself when the connection returns. | Sofía Morato, Miguel Cabrera | – | Sofía Arias, Daniela Martínez |
+| 20 | Gap reminders at the usual time | The reminder of each gap is sent at the time the student usually opens the app after a gap starts. | Sofía Morato | Sofía Morato | – |
+| 21 | Dark and light mode with the light sensor | The app changes to dark mode when the ambient light is low and back to light mode when it is bright. | Sofía Morato | – | – |
 
 ---
 
@@ -79,9 +82,6 @@ These are our editable .drawio files. Each diagram is shown in its section below
 |---|---|---|---|---|---|---|
 | 1 | <!-- Owner: Daniela Martínez --> | | Daniela Martínez | | | |
 | 2 | How many location updates per hour does the backend receive from each student while they are inside a campus building? | Type 1 | Sofía Arias | GET /analytics/location-updates/per-hour?since={dateTime}&limit={n} | <!-- TODO Sofía: why this question is Type 1, who consumes the answer and what decision it supports --> | A headline with the median updates per student-hour, plus the average, the maximum and the number of student-hours and students. A column chart with the share of student-hours in each range of updates per hour (1, 2-5, 6-15, 16-30, 31+), with the largest range highlighted. A table with the students that send the most updates (average per hour, maximum per hour, hours inside). |
-| 18 | Use of the app without a connection | Students can open the app, see what they saw before and keep using the screens that do not need the network. What they do without a connection is saved and sent by itself when the connection returns. | Sofía Morato, Miguel Cabrera | – | Sofía Arias, Daniela Martínez |
-| 20 | Gap reminders at the usual time | The reminder of each gap is sent at the time the student usually opens the app after a gap starts. | Sofía Morato | Sofía Morato | – |
-| 21 | Dark and light mode with the light sensor | The app changes to dark mode when the ambient light is low and back to light mode when it is bright. | Sofía Morato | – | – |
 | 6 | <!-- Owner: Joel Niño --> | | Joel Niño | | | |
 | 8 | Which activities are never or rarely chosen when creating Open Tables? | Type 3 | Sofía Morato | GET /analytics/activities/unused?since={dateTime}&limit={n} | Every activity we offer makes the wizard longer, and an activity nobody chooses is a wrong option for the students. This question tells us which activities to keep, change or remove, so the team decides with data and not with guesses. It is a decision for the team and not a change in the app, so it is Type 3. An activity is NEVER if no table used it, RARELY if it is in less than 5 % of the tables (less than 1 of every 20) and OK otherwise. | Dashboard: how many activities are never chosen and which ones, and bars from the least to the most chosen. |
 | 10 | <!-- Owner: Miguel Cabrera --> | | Miguel Cabrera | | | |
@@ -693,6 +693,30 @@ This pull request implements BQ 14: which interests have the most students inter
 
 <!-- TODO Daniela: confirm whether the BQ 13 endpoint (GET /analytics/interests/largest-free-groups) also in this PR's diff is your work or came from merging main; add it here only if it's yours. -->
 
-### 8.5 Sofía Morato: Flutter
+### 8.5 Sofía Morato: Flutter frontend
 
-**Sofía Morato.** In Sprint 3 we worked with one branch per topic, named `Sprint3-{Member}-{Topic}-{FRONT or BACK}`. We did the topics in this order, because each one uses the one before: the shared Base first, then Storage, Eventual Connectivity, Caching and Multithreading, then the LRU fixes and the BQ branches. Each topic reached `main` through its own pull request, and a teammate other than the author always merged it: mine were merged by Joel or Miguel. In total, 10 pull requests in the Flutter repository (#43, #46, #47, #48, #49, #52, #55, #56, #57 and #61) and 2 in the backend (#91 and #92) were merged. Each commit says what the branch adds, for example "Eventual Connectivity: Offline support for Sofia view". Each pull request has a description of what it changes, and the last one (#61) also lists how to test it on a phone and reports that the 109 tests of the app pass and that the code analysis has no errors. The work is tracked on the Kanban board of each repository, linked above.
+In Sprint 3 we worked with one branch per topic, named `Sprint3-{Member}-{Topic}-{FRONT or BACK}`. Each topic reached `main` through its own pull request, and a teammate other than the author always merged it. Each commit says what the branch adds, for example "Eventual Connectivity: Offline support for Sofia view". The last pull request (#61) also lists how to test it on a phone and reports that the 109 tests of the app pass and that the code analysis has no errors.
+
+| Type | Number | Title | Branch | State |
+|---|---|---|---|---|
+| Pull request | [GapFinderFrontEnd-Dart #43](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/43) | Refactor to MVVM (views + viewmodels) and unit tests for the main ViewModels | grupal-MVVM-pattern | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #46](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/46) | front: Sensor - light - Sofia Morato | front-sofia-light-sensor | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #47](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/47) | Front: BQ type 2 - Sofia Morato | front-sofia-morato-bq4 | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #48](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/48) | Base: Sprint 3 shared infrastructure | Sprint3-Sofia-Base-FRONT | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #49](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/49) | Sprint 3 - Local Storage – Sofia Morato | Sprint3-Sofia-Storage-FRONT | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #52](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/52) | Sprint 3 - Eventual Connectivity – Sofia Morato | Sprint3-Sofia-EventualConnectivity-FRONT | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #55](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/55) | Conflicts | Sprint3-Sofia-EventualConnectivity-FRONT | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #56](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/56) | Sprint 3 - Caching – Sofia Morato | Sprint3-Sofia-Caching-FRONT | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #57](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/57) | Sprint 3 - Multithreading – Sofia Morato | Sprint3-Sofia-Multithreading-FRONT | Merged |
+| Pull request | [GapFinderFrontEnd-Dart #61](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart/pull/61) | LRU expiry policy for the table detail and offline fixes - Sofia Morato | Sprint3-Sofia-LRU-Expiry-Fixes-FRONT | Merged |
+
+The branches of Sprint 3 build on each other in this order: Base, Storage, Eventual Connectivity, Caching, Multithreading and the LRU fixes. Joel Niño merged #43, #46, #47 and #48, and Miguel Cabrera merged #49, #52, #55, #56, #57 and #61. Pull requests #43, #46 and #47 come from the feedback of Sprint 2 (the MVVM refactor, the light sensor theme and the gap reminders).
+
+### 8.6 Sofía Morato: Backend
+
+| Type | Number | Title | Branch | State |
+|---|---|---|---|---|
+| Pull request | [GapFinderBackend #91](https://github.com/GapFinder-Group21/GapFinderBackend/pull/91) | Sofia morato bq4 app open delay | Sofia-Morato-BQ4-App-Open-Delay | Merged |
+| Pull request | [GapFinderBackend #92](https://github.com/GapFinder-Group21/GapFinderBackend/pull/92) | Business Question Type 3 (Least Selected Activities) – Sofia Morato | Sprint3-Sofia-BQ8-type3-BACK | Merged |
+
+Joel Niño merged #91 (gap reminders, feedback of Sprint 2) and Miguel Cabrera merged #92 (BQ 8).
