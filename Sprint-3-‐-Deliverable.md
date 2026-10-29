@@ -271,7 +271,7 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 <!-- TODO Sofía: PR #93 is still open. Merge it before the deadline or note it here. -->
 <!-- TODO Sofía: the backend has no Sprint 3 issue for BQ 2. Create one and add it here if you want it listed. -->
 
-### 8.x Daniela Martínez: Kotlin frontend
+### 8.3 Daniela Martínez: Kotlin frontend
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
@@ -285,4 +285,14 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 The network monitor PR has to be merged first, since Sofía Arías's pending-actions queue and the eventual-connectivity screens depend on it.
 
 Daniela reviewed, approved and merged Sofía Arías's five Sprint 3 pull requests: [#24](https://github.com/GapFinder-Group21/front-kotlin/pull/24), [#25](https://github.com/GapFinder-Group21/front-kotlin/pull/25), [#26](https://github.com/GapFinder-Group21/front-kotlin/pull/26), [#27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) and [#28](https://github.com/GapFinder-Group21/front-kotlin/pull/28).
+
+### 8.4 Daniela Martínez: Backend
+
+| Type | Number | Title | Branch | State |
+|---|---|---|---|---|
+| Pull request | [GapFinderBackend #95](https://github.com/GapFinder-Group21/GapFinderBackend/pull/95) | BQ7 daniela | BQ7-Daniela | Merged |
+
+Despite its title, this pull request implements BQ 14: which interests have the most students interested but the fewest Open Tables offering them (unmet demand). The endpoint `GET /analytics/interests/demand-gap` (parameters `since`, `limit`) was added to `AnalyticsController.java` and calls `analyticsService.getInterestsWithMostStudentsAndFewestTables()`, returning a list of `InterestDemandGapBasicDTO` ranked by demand gap. `AnalyticsFacade.java` exposes it to the dashboard through `getInterestDemandGapOrEmpty(start, limit)`, and `AnalyticsDashboardResponseDTO` and `dashboard.html` were updated to show it.
+
+<!-- TODO Daniela: confirm whether the BQ 13 endpoint (GET /analytics/interests/largest-free-groups) also in this PR's diff is your work or came from merging main; add it here only if it's yours. -->
 
