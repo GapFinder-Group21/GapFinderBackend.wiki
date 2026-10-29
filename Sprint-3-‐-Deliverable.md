@@ -199,7 +199,16 @@ The photo of the draft and of the queued tables is not stored in Room. The entit
 
 ### 5.2 Kotlin
 
-<!-- Owner: Daniela Martínez -->
+#### 5.2.1 Daniela Martínez: parallel loading and background work
+
+The home screen loads the timetable, gaps, notifications and recommendations at the same time instead of one request after another, through a new helper (`HomeWarmup.kt`) that runs them with `async`/`awaitAll`. Heavy JSON parsing of repository responses was moved to `Dispatchers.Default`, kept separate from the `Dispatchers.IO` that `HttpGateway` already uses. `FriendsTab` now consults friends, friend requests and friend gaps in parallel instead of sequentially. The notification polling every 10 seconds in `HomeShell` runs inside a coroutine scoped to the screen's lifecycle, so it is cancelled correctly when the screen leaves.
+
+| What runs in parallel / off the main thread | Mechanism | File(s) |
+|---|---|---|
+| Home screen warm-up: timetable, gaps, notifications and recommendations loaded together | `async` / `awaitAll` | `screens/home/HomeWarmup.kt`, `HomeShell.kt`, `TimetableTab.kt`, `RecommendationsTab.kt` |
+| Friends tab: friends list, friend requests and friend gaps | `async` / `awaitAll` | `screens/home/FriendsTab.kt` |
+| Heavy JSON parsing of repository responses | `Dispatchers.Default` (separate from the `Dispatchers.IO` used by `HttpGateway`) | `data/Repositories.kt`, `foundation/JsonKit.kt` |
+| Notification polling every 10 s | Coroutine scoped to `HomeShell`'s lifecycle, cancelled when the screen leaves | `screens/home/HomeShell.kt` |
 
 ---
 
@@ -266,5 +275,14 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 <!-- TODO Sofía: the backend has no Sprint 3 issue for BQ 2. Create one and add it here if you want it listed. -->
 
 ### 8.3 Team
+#### 5.2.1 Daniela Martínez: parallel loading and background work
 
+The home screen loads the timetable, gaps, notifications and recommendations at the same time instead of one request after another, through a new helper (`HomeWarmup.kt`) that runs them with `async`/`awaitAll`. Heavy JSON parsing of repository responses was moved to `Dispatchers.Default`, kept separate from the `Dispatchers.IO` that `HttpGateway` already uses. `FriendsTab` now consults friends, friend requests and friend gaps in parallel instead of sequentially. The notification polling every 10 seconds in `HomeShell` runs inside a coroutine scoped to the screen's lifecycle, so it is cancelled correctly when the screen leaves.
+
+| What runs in parallel / off the main thread | Mechanism | File(s) |
+|---|---|---|
+| Home screen warm-up: timetable, gaps, notifications and recommendations loaded together | `async` / `awaitAll` | `screens/home/HomeWarmup.kt`, `HomeShell.kt`, `TimetableTab.kt`, `RecommendationsTab.kt` |
+| Friends tab: friends list, friend requests and friend gaps | `async` / `awaitAll` | `screens/home/FriendsTab.kt` |
+| Heavy JSON parsing of repository responses | `Dispatchers.Default` (separate from the `Dispatchers.IO` used by `HttpGateway`) | `data/Repositories.kt`, `foundation/JsonKit.kt` |
+| Notification polling every 10 s | Coroutine scoped to `HomeShell`'s lifecycle, cancelled when the screen leaves | `screens/home/HomeShell.kt` |
 <!-- TODO Sofía: summary table of the team (issues, milestones, merged pull requests per repository), kanban boards, and the Flutter and the other Kotlin members' pull requests and issues. -->
