@@ -185,9 +185,6 @@ The photo of the draft and of the queued tables is not stored in Room. The entit
 
 <!-- TODO Sofía: explain why you chose Room over DataStore or SharedPreferences (the Room pull request #26 has a comparison table you can reuse in your own words). -->
 
-#### 4.2.2 Daniela Martínez
-
-<!-- Owner: Daniela Martínez -->
 
 ---
 
