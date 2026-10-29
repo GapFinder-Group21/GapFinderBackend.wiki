@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="read-path" id="read-path">
+    <mxGraphModel dx="1679" dy="1032" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;" value="Eventual connectivity: how a screen shows its data" vertex="1">
+          <mxGeometry height="30" width="900" x="20" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="A" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="The student opens a screen" vertex="1">
+          <mxGeometry height="50" width="260" x="310" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="B" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="The ViewModel listens to ConnectivityService (isOffline, lastUpdated)" vertex="1">
+          <mxGeometry height="60" width="340" x="270" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Is there internet? connectivity_plus + a real request to the API (4 s)" vertex="1">
+          <mxGeometry height="130" width="340" x="270" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="D" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Read what is saved: SQLite, Hive or a file" vertex="1">
+          <mxGeometry height="60" width="300" x="290" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="E" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Is there something saved?" vertex="1">
+          <mxGeometry height="100" width="260" x="310" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="F" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Show it with the banner &#39;Sin conexión&#39; and the time of the last update" vertex="1">
+          <mxGeometry height="80" width="250" x="15" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="G" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="Show the message of that screen, with a Reintentar button when it makes sense" vertex="1">
+          <mxGeometry height="70" width="300" x="290" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="H" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Is it fresh in the LRU memory? (table detail, friend search)" vertex="1">
+          <mxGeometry height="130" width="300" x="700" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="I" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Show it, no request is needed" vertex="1">
+          <mxGeometry height="60" width="200" x="1090" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="J" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Ask the network (timeout 8 s)" vertex="1">
+          <mxGeometry height="60" width="260" x="720" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="K" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Did it answer in time?" vertex="1">
+          <mxGeometry height="100" width="260" x="720" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="L" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Show the fresh data and save it (SQLite, Hive or a file)" vertex="1">
+          <mxGeometry height="80" width="240" x="1070" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="M" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="The connection returns: the screen reloads by itself (onRestored)" vertex="1">
+          <mxGeometry height="70" width="240" x="1070" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="A" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="B" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="B" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="C" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="C" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="D" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="D" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="E" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="E" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="F" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="E" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="G" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="C" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="H" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="H" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="I" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="H" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="J" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="J" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="K" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="K" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="L" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="K" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="D" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="540" />
+              <mxPoint x="640" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="M" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="J" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
