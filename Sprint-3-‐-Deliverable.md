@@ -290,9 +290,9 @@ Daniela reviewed, approved and merged Sofía Arías's five Sprint 3 pull request
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [GapFinderBackend #95](https://github.com/GapFinder-Group21/GapFinderBackend/pull/95) | BQ7 daniela | BQ7-Daniela | Merged |
+| Pull request | [GapFinderBackend #95](https://github.com/GapFinder-Group21/GapFinderBackend/pull/95) | BQ14 daniela | BQ7-Daniela | Merged |
 
-Despite its title, this pull request implements BQ 14: which interests have the most students interested but the fewest Open Tables offering them (unmet demand). The endpoint `GET /analytics/interests/demand-gap` (parameters `since`, `limit`) was added to `AnalyticsController.java` and calls `analyticsService.getInterestsWithMostStudentsAndFewestTables()`, returning a list of `InterestDemandGapBasicDTO` ranked by demand gap. `AnalyticsFacade.java` exposes it to the dashboard through `getInterestDemandGapOrEmpty(start, limit)`, and `AnalyticsDashboardResponseDTO` and `dashboard.html` were updated to show it.
+This pull request implements BQ 14: which interests have the most students interested but the fewest Open Tables offering them (unmet demand). The endpoint `GET /analytics/interests/demand-gap` (parameters `since`, `limit`) was added to `AnalyticsController.java` and calls `analyticsService.getInterestsWithMostStudentsAndFewestTables()`, returning a list of `InterestDemandGapBasicDTO` ranked by demand gap. `AnalyticsFacade.java` exposes it to the dashboard through `getInterestDemandGapOrEmpty(start, limit)`, and `AnalyticsDashboardResponseDTO` and `dashboard.html` were updated to show it.
 
 <!-- TODO Daniela: confirm whether the BQ 13 endpoint (GET /analytics/interests/largest-free-groups) also in this PR's diff is your work or came from merging main; add it here only if it's yours. -->
 
