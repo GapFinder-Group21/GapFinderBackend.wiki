@@ -121,7 +121,7 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 #### 3.2.2 Sofía Arias: screens, pending actions queue and offline behavior
 
-All the screens below read the connection state through Connectivity in foundation/NetworkStatus.kt. Until the network monitor from the Pull Request front-kotlin #29 is merged, this file uses a provisional DeviceNetworkStatus based on registerDefaultNetworkCallback.
+All the screens below read the connection state through Connectivity in foundation/NetworkStatus.kt, which uses the NetworkMonitor by Daniela Martínez (section 3.2.1).
 
 | Scenario | Screen | Strategy | Behavior without a connection | Evidence |
 |---|---|---|---|---|
@@ -244,15 +244,15 @@ The photo of an Open Table is shown in HangoutDetailPage (HangoutPhoto). Hangout
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [front-kotlin #26](https://github.com/GapFinder-Group21/front-kotlin/pull/26) | Sprint 3 - Sofía Arias: local storage con Room | Sprint3-SofiaArias-Storage-FRONT | Merged |
-| Pull request | [front-kotlin #27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) | Sprint 3 - Sofía Arias: cola de acciones pendientes (outbox) | Sprint3-SofiaArias-Outbox-FRONT | Merged |
-| Pull request | [front-kotlin #28](https://github.com/GapFinder-Group21/front-kotlin/pull/28) | Sprint 3 - Sofía Arias: eventual connectivity de mis pantallas | Sprint3-SofiaArias-EventualConnectivity-FRONT | Merged |
-| Pull request | [front-kotlin #35](https://github.com/GapFinder-Group21/front-kotlin/pull/35) | Sprint 3 - Sofía Arias: arreglar compilación de HomeShell | Sprint3-SofiaArias-FixHomeShell-FRONT | Open |
-| Pull request | [front-kotlin #37](https://github.com/GapFinder-Group21/front-kotlin/pull/37) | Sprint 3 - Sofía Arias: caché en memoria y fotos de las open tables | Sprint3-SofiaArias-Caching-FRONT | Open |
-| Issue | [front-kotlin #32](https://github.com/GapFinder-Group21/front-kotlin/issues/32) | [Frontend] Local storage with Room | | Closed |
-| Issue | [front-kotlin #33](https://github.com/GapFinder-Group21/front-kotlin/issues/33) | [Frontend] Pending actions queue (outbox) with WorkManager | | Closed |
-| Issue | [front-kotlin #34](https://github.com/GapFinder-Group21/front-kotlin/issues/34) | [Frontend] Eventual connectivity in the onboarding and Open Table screens | | Closed |
-| Issue | [front-kotlin #36](https://github.com/GapFinder-Group21/front-kotlin/issues/36) | [Frontend] In-memory cache and Open Table photos | | Closed |
+| Pull request | [front-kotlin #24](https://github.com/GapFinder-Group21/front-kotlin/pull/24) | Sprint 3 - Sofía Arias: local storage con Room | Sprint3-SofiaArias-Storage-FRONT | Open |
+| Pull request | [front-kotlin #25](https://github.com/GapFinder-Group21/front-kotlin/pull/25) | Sprint 3 - Sofía Arias: cola de acciones pendientes (outbox) | Sprint3-SofiaArias-Outbox-FRONT | Open |
+| Pull request | [front-kotlin #26](https://github.com/GapFinder-Group21/front-kotlin/pull/26) | Sprint 3 - Sofía Arias: eventual connectivity de mis pantallas | Sprint3-SofiaArias-EventualConnectivity-FRONT | Open |
+| Pull request | [front-kotlin #27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) | Sprint 3 - Sofía Arias: arreglar compilación de HomeShell | Sprint3-SofiaArias-FixHomeShell-FRONT | Open |
+| Pull request | [front-kotlin #28](https://github.com/GapFinder-Group21/front-kotlin/pull/28) | Sprint 3 - Sofía Arias: caché en memoria y fotos de las open tables | Sprint3-SofiaArias-Caching-FRONT | Open |
+| Issue | [front-kotlin #20](https://github.com/GapFinder-Group21/front-kotlin/issues/20) | [Frontend] Local storage with Room | | Closed |
+| Issue | [front-kotlin #21](https://github.com/GapFinder-Group21/front-kotlin/issues/21) | [Frontend] Pending actions queue (outbox) with WorkManager | | Closed |
+| Issue | [front-kotlin #22](https://github.com/GapFinder-Group21/front-kotlin/issues/22) | [Frontend] Eventual connectivity in the onboarding and Open Table screens | | Closed |
+| Issue | [front-kotlin #23](https://github.com/GapFinder-Group21/front-kotlin/issues/23) | [Frontend] In-memory cache and Open Table photos | | Closed |
 
 The three branches build on each other in this order: Storage, Outbox, EventualConnectivity.
 
@@ -260,7 +260,7 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [GapFinderBackend #93](https://github.com/GapFinder-Group21/GapFinderBackend/pull/93) | Sprint3 Sofia - BQ 2 Type 1 (location updates per hour) | Sprint3-SofiaArias-BQ2-type1-BACK | Open |
+| Pull request | [GapFinderBackend #93](https://github.com/GapFinder-Group21/GapFinderBackend/pull/93) | Sprint3 Sofia - BQ 2 Type 1 (location updates per hour) | Sprint3-SofiaArias-BQ2-type1-BACK | Merged |
 
 <!-- TODO Sofía: PR #93 is still open. Merge it before the deadline or note it here. -->
 <!-- TODO Sofía: the backend has no Sprint 3 issue for BQ 2. Create one and add it here if you want it listed. -->
