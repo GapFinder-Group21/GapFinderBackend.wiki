@@ -899,17 +899,27 @@ The photo of an Open Table is shown in HangoutDetailPage (HangoutPhoto). Hangout
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [front-kotlin #24](https://github.com/GapFinder-Group21/front-kotlin/pull/24) | Sprint 3 - Sofía Arias: local storage con Room | Sprint3-SofiaArias-Storage-FRONT | Open |
-| Pull request | [front-kotlin #25](https://github.com/GapFinder-Group21/front-kotlin/pull/25) | Sprint 3 - Sofía Arias: cola de acciones pendientes (outbox) | Sprint3-SofiaArias-Outbox-FRONT | Open |
-| Pull request | [front-kotlin #26](https://github.com/GapFinder-Group21/front-kotlin/pull/26) | Sprint 3 - Sofía Arias: eventual connectivity de mis pantallas | Sprint3-SofiaArias-EventualConnectivity-FRONT | Open |
-| Pull request | [front-kotlin #27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) | Sprint 3 - Sofía Arias: arreglar compilación de HomeShell | Sprint3-SofiaArias-FixHomeShell-FRONT | Open |
-| Pull request | [front-kotlin #28](https://github.com/GapFinder-Group21/front-kotlin/pull/28) | Sprint 3 - Sofía Arias: caché en memoria y fotos de las open tables | Sprint3-SofiaArias-Caching-FRONT | Open |
+| Pull request | [front-kotlin #24](https://github.com/GapFinder-Group21/front-kotlin/pull/24) | Sprint 3 - Sofía Arias: local storage with Room | Sprint3-SofiaArias-Storage-FRONT | Merged |
+| Pull request | [front-kotlin #25](https://github.com/GapFinder-Group21/front-kotlin/pull/25) | Sprint 3 - Sofía Arias: pending actions queue (outbox) | Sprint3-SofiaArias-Outbox-FRONT | Merged |
+| Pull request | [front-kotlin #26](https://github.com/GapFinder-Group21/front-kotlin/pull/26) | Sprint 3 - Sofía Arias: eventual connectivity of my screens | Sprint3-SofiaArias-EventualConnectivity-FRONT | Merged |
+| Pull request | [front-kotlin #27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) | Sprint 3 - Sofía Arias: fix HomeShell compilation | Sprint3-SofiaArias-FixHomeShell-FRONT | Merged |
+| Pull request | [front-kotlin #28](https://github.com/GapFinder-Group21/front-kotlin/pull/28) | Sprint 3 - Sofía Arias: in-memory cache and open table photos | Sprint3-SofiaArias-Caching-FRONT | Merged |
 | Issue | [front-kotlin #20](https://github.com/GapFinder-Group21/front-kotlin/issues/20) | [Frontend] Local storage with Room | | Closed |
 | Issue | [front-kotlin #21](https://github.com/GapFinder-Group21/front-kotlin/issues/21) | [Frontend] Pending actions queue (outbox) with WorkManager | | Closed |
 | Issue | [front-kotlin #22](https://github.com/GapFinder-Group21/front-kotlin/issues/22) | [Frontend] Eventual connectivity in the onboarding and Open Table screens | | Closed |
 | Issue | [front-kotlin #23](https://github.com/GapFinder-Group21/front-kotlin/issues/23) | [Frontend] In-memory cache and Open Table photos | | Closed |
+| Issue | [front-kotlin #35](https://github.com/GapFinder-Group21/front-kotlin/issues/35) | [Frontend] Time left of open tables wraps one letter per line | | Open |
+| Issue | [front-kotlin #36](https://github.com/GapFinder-Group21/front-kotlin/issues/36) | [Frontend] Open table drop-off report goes to a wrong endpoint and blocks the outbox | | Open |
+| Issue | [front-kotlin #37](https://github.com/GapFinder-Group21/front-kotlin/issues/37) | [Frontend] Raw exception messages shown to the user | | Open |
+| Issue | [front-kotlin #38](https://github.com/GapFinder-Group21/front-kotlin/issues/38) | [Frontend] Some messages are still in Spanish | | Open |
+| Pull request | [front-kotlin #39](https://github.com/GapFinder-Group21/front-kotlin/pull/39) | Sprint 3 - Sofía Arias: fix the drop-off endpoint of the outbox | Sprint3-SofiaArias-FixDropOffPath-FRONT | Open |
+| Pull request | [front-kotlin #40](https://github.com/GapFinder-Group21/front-kotlin/pull/40) | Sprint 3 - Sofía Arias: show the time left of open tables on one line | Sprint3-SofiaArias-FixTimeLeft-FRONT | Open |
+| Pull request | [front-kotlin #41](https://github.com/GapFinder-Group21/front-kotlin/pull/41) | Sprint 3 - Sofía Arias: readable error messages instead of raw exceptions | Sprint3-SofiaArias-FriendlyErrors-FRONT | Open |
+| Pull request | [front-kotlin #42](https://github.com/GapFinder-Group21/front-kotlin/pull/42) | Sprint 3 - Sofía Arias: show the remaining Spanish messages in English | Sprint3-SofiaArias-EnglishStrings-FRONT | Open |
 
 The three branches build on each other in this order: Storage, Outbox, EventualConnectivity.
+
+Issues #35 to #38 are problems found while testing the merged features (#25, #26 and Daniela's #32 to #34) in the emulator. Each one is fixed by its own pull request (#39 to #42), reviewed by Daniela.
 
 ### 8.2 Sofía Arias: Backend
 
@@ -917,23 +927,20 @@ The three branches build on each other in this order: Storage, Outbox, EventualC
 |---|---|---|---|---|
 | Pull request | [GapFinderBackend #93](https://github.com/GapFinder-Group21/GapFinderBackend/pull/93) | Sprint3 Sofia - BQ 2 Type 1 (location updates per hour) | Sprint3-SofiaArias-BQ2-type1-BACK | Merged |
 
-<!-- TODO Sofía: PR #93 is still open. Merge it before the deadline or note it here. -->
-<!-- TODO Sofía: the backend has no Sprint 3 issue for BQ 2. Create one and add it here if you want it listed. -->
-
 ### 8.3 Daniela Martínez: Kotlin frontend
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
-| Pull request | [front-kotlin #32](https://github.com/GapFinder-Group21/front-kotlin/pull/32) | Daniela network monitor | Daniela-NetworkMonitor | Open |
-| Pull request | [front-kotlin #33](https://github.com/GapFinder-Group21/front-kotlin/pull/33) | Daniela multi threading | Daniela-MultiThreading | Open |
-| Pull request | [front-kotlin #34](https://github.com/GapFinder-Group21/front-kotlin/pull/34) | Sprint3 daniela bq1 | Sprint3-Daniela-BQ1 | Open |
-| Issue | [front-kotlin #29](https://github.com/GapFinder-Group21/front-kotlin/issues/29) | [Frontend] Network monitor and offline banner | | Open |
-| Issue | [front-kotlin #30](https://github.com/GapFinder-Group21/front-kotlin/issues/30) | [Frontend] Multithreading | | Open |
-| Issue | [front-kotlin #31](https://github.com/GapFinder-Group21/front-kotlin/issues/31) | [Frontend] Sprint 3 BQ1 | | Open |
+| Pull request | [front-kotlin #32](https://github.com/GapFinder-Group21/front-kotlin/pull/32) | Daniela network monitor | Daniela-NetworkMonitor | Merged |
+| Pull request | [front-kotlin #33](https://github.com/GapFinder-Group21/front-kotlin/pull/33) | Daniela multi threading | Daniela-MultiThreading | Merged |
+| Pull request | [front-kotlin #34](https://github.com/GapFinder-Group21/front-kotlin/pull/34) | Sprint3 daniela bq1 | Sprint3-Daniela-BQ1 | Merged |
+| Issue | [front-kotlin #29](https://github.com/GapFinder-Group21/front-kotlin/issues/29) | [Frontend] Network monitor and offline banner | | Closed |
+| Issue | [front-kotlin #30](https://github.com/GapFinder-Group21/front-kotlin/issues/30) | [Frontend] Multithreading | | Closed |
+| Issue | [front-kotlin #31](https://github.com/GapFinder-Group21/front-kotlin/issues/31) | [Frontend] Sprint 3 BQ1 | | Closed |
 
-The network monitor PR has to be merged first, since Sofía Arías's pending-actions queue and the eventual-connectivity screens depend on it.
+Sofía Arias reviewed, approved and merged these three pull requests.
 
-Daniela reviewed, approved and merged Sofía Arías's five Sprint 3 pull requests: [#24](https://github.com/GapFinder-Group21/front-kotlin/pull/24), [#25](https://github.com/GapFinder-Group21/front-kotlin/pull/25), [#26](https://github.com/GapFinder-Group21/front-kotlin/pull/26), [#27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) and [#28](https://github.com/GapFinder-Group21/front-kotlin/pull/28).
+Daniela reviewed, approved and merged Sofía Arias's five Sprint 3 pull requests: [#24](https://github.com/GapFinder-Group21/front-kotlin/pull/24), [#25](https://github.com/GapFinder-Group21/front-kotlin/pull/25), [#26](https://github.com/GapFinder-Group21/front-kotlin/pull/26), [#27](https://github.com/GapFinder-Group21/front-kotlin/pull/27) and [#28](https://github.com/GapFinder-Group21/front-kotlin/pull/28).
 
 ### 8.4 Daniela Martínez: Backend
 
