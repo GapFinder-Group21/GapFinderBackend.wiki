@@ -442,8 +442,6 @@ All the screens below read the connection state through Connectivity in foundati
 | Join an Open Table | HangoutDetailPage | Pending actions queue | The request is not sent. It goes to the queue (JOIN in HangoutCouriers), a toast explains it, and the button changes to "Join pending". | <img src="images/sprint3-offline-14-join-offline.png" width="180"> <img src="images/sprint3-offline-14b-join-pending.png" width="180"> <img src="images/sprint3-offline-14c-join-synced-online.png" width="180"> |
 | Detect the current building | SpotStatusLine | Pause | The location is not sent and friends are not looked up. The header line says that building detection is paused. | <img src="images/sprint3-offline-15-building-detection-paused.png" width="180"> |
 
-<!-- TODO Sofía: the schedule tab (TimetableTab) and the other Daniela screens belong to her section. -->
-
 #### 3.2.3 Pending actions queue
 
 **Diagram file:** [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) · **Page:** Pending actions queue · **PNG filename:** pending-actions-queue.png
