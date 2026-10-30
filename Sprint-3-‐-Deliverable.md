@@ -38,7 +38,7 @@ These are our editable .drawio files. Each diagram is shown in its section below
 | Owner | Editable diagram file |
 |---|---|
 | Sofía Arias | [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) |
-| Sofía Morato and Joel Niño | [s3-eventual-connectivity-read-path.drawio](images/s3-eventual-connectivity-read-path.drawio), [s3-eventual-connectivity-write-path.drawio](images/s3-eventual-connectivity-write-path.drawio) |
+| Flutter | [s3-eventual-connectivity-read-path.drawio](images/s3-eventual-connectivity-read-path.drawio), [s3-eventual-connectivity-write-path.drawio](images/s3-eventual-connectivity-write-path.drawio) |
 
 ---
 
