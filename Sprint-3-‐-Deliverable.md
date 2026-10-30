@@ -82,7 +82,7 @@ These are our editable .drawio files. Each diagram is shown in its section below
 | Sprint 1 # | Business Question (implemented version) | Type | Implemented by | Endpoint | Rationale | Answer format |
 |---|---|---|---|---|---|---|
 | 1 | <!-- Owner: Daniela Martínez --> | | Daniela Martínez | | | |
-| 2 | How many location updates per hour does the backend receive from each student while they are inside a campus building? | Type 1 | Sofía Arias | GET /analytics/location-updates/per-hour?since={dateTime}&limit={n} | <!-- TODO Sofía: why this question is Type 1, who consumes the answer and what decision it supports --> | A headline with the median updates per student-hour, plus the average, the maximum and the number of student-hours and students. A column chart with the share of student-hours in each range of updates per hour (1, 2-5, 6-15, 16-30, 31+), with the largest range highlighted. A table with the students that send the most updates (average per hour, maximum per hour, hours inside). |
+| 2 | How many location updates per hour does the backend receive from each student while they are inside a campus building? | Type 1 | Sofía Arias | GET /analytics/location-updates/per-hour?since={dateTime}&limit={n} | It is Type 1 because it is about how the app itself works (the telemetry that the app sends), not about the student's behavior or the business. The development team consumes it to tune how often the app reports the location and to find students whose phones send too many updates. | A headline with the median updates per student-hour, plus the average, the maximum and the number of student-hours and students. A column chart with the share of student-hours in each range of updates per hour (1, 2-5, 6-15, 16-30, 31+), with the largest range highlighted. A table with the students that send the most updates (average per hour, maximum per hour, hours inside). |
 | 6 | Which activity does the student choose most often when creating Open Tables, so the app can preselect it the next time they create one? | Type 2 | Joel Niño | GET /analytics/preferred-activity?since={dateTime} and GET /analytics/preferred-activity/user/{userId}?since={dateTime} | A student in a gap has little time, and every step to create an Open Table is a chance to give up. If the wizard already has their favorite activity selected, they create the table with fewer taps, and the answer improves a screen the student already uses (with a small "Tu favorita" label), so it is Type 2. It also tells the team which activity students really prefer. | Dashboard: the most preferred activity, the share of students who always repeat the same one and bars with the top activities. In the app: the preselected activity. |
 | 8 | Which activities are never or rarely chosen when creating Open Tables? | Type 3 | Sofía Morato | GET /analytics/activities/unused?since={dateTime}&limit={n} | Every activity we offer makes the wizard longer, and an activity nobody chooses is a wrong option for the students. This question tells us which activities to keep, change or remove, so the team decides with data and not with guesses. It is a decision for the team and not a change in the app, so it is Type 3. An activity is NEVER if no table used it, RARELY if it is in less than 5 % of the tables (less than 1 of every 20) and OK otherwise. | Dashboard: how many activities are never chosen and which ones, and bars from the least to the most chosen. |
 | 10 | What share of the match requests is rejected in each score range, and in which range are they rejected the most? | Type 3 | Miguel Cabrera | GET /analytics/matches/rejection-by-score?since={dateTime} | The score decides which student we suggest. If many matches of one score range are rejected, that score is not a good sign of a good match, and the team should change how the score is calculated or the minimum score we accept. It is a decision for the team and not a change in the app, so it is Type 3. Only the matches that were already answered (accepted or rejected) count. | Dashboard: a card with the five score ranges (0-50, 50-100, 100-150, 150-200 and 200+), the total, the rejected ones, the rejection percentage and the range with the highest rejection marked. |
@@ -106,7 +106,7 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 | Sprint 1 # | Sprint 1 wording | Sprint 3 wording | What changed and why |
 |---|---|---|---|
-| 2 | At which step of institutional email verification do accounts most often fail to complete, and with which error? | How many location updates per hour does the backend receive from each student while they are inside a campus building? | <!-- TODO Sofía: explain why you changed the question (what in the feedback or in the app led to it) and what the new question lets you decide --> |
+| 2 | At which step of institutional email verification do accounts most often fail to complete, and with which error? | How many location updates per hour does the backend receive from each student while they are inside a campus building? | The app does not have an institutional email verification flow, so the backend had no data to answer the old question. The location updates are data the backend already stores every time the app reports that a student is inside a building. The new question shows how many updates each student really sends per hour, so we can decide if the reporting interval of the app (every 2 minutes with the Open Tables tab open, plus every GPS change) is too frequent for the server and the battery, or too slow to detect building changes. |
 | 1 | <!-- Owner: Daniela Martínez --> | | |
 | 6 | Which parts of the app do students spend the most time in during a gap? | Which activity does the student choose most often when creating Open Tables, so the app can preselect it the next time they create one? | We do not measure the time spent on each screen, but every Open Table already saves its activity. So we chose a question that our data can answer and that the app can use right away. |
 | 8 | Which Gap features do students stop using after their first week? | Which activities are never or rarely chosen when creating Open Tables? | We do not measure the use of each feature by week, but we do save the activity of each Open Table. The new question shows which activities nobody uses, so we can keep, change or remove them. |
@@ -450,7 +450,11 @@ How the queue behaves in the code:
 - The worker sends the actions in the order they were created and stops at the first one that must be retried, so a join never arrives before the creation of the same table.
 - Each row of pending_actions stores the type, the JSON payload, the number of attempts, the creation date, the last error and the memberId.
 
-<!-- TODO Sofía: explain in your own words why you used a queue backed by Room and WorkManager, why the order is kept and why a 4xx is discarded. -->
+**Why Room and WorkManager.** A pending action has to survive the student closing the app or restarting the phone, so it cannot live only in memory. It goes in the pending_actions table of the same Room database that already stores the student's data, with its memberId, so two accounts on the same phone do not send each other's actions. WorkManager runs OutboxWorker only when there is network (NetworkType.CONNECTED), also when the app is closed, and retries with an exponential backoff that starts at 30 seconds. With APPEND_OR_REPLACE, an action queued while the worker is sending is chained behind it instead of waiting for the next retry.
+
+**Why the order is kept.** Some actions depend on the ones before them: a student can create an Open Table offline and then join another, or pick interests and then change them. If the worker skipped an action that failed and sent the next one, the backend could receive them in a different order than the student made them. That is why it stops at the first action that must be retried and tries again from there.
+
+**Why a 4xx is discarded.** A 4xx (except 401, 403, 408 and 429) means the backend read the request and rejected it: invalid data, a full table or a join that already exists. Sending it again gives the same answer, and since the queue keeps the order, that action would block everything behind it forever. So it is removed and its photo, if it had one, is deleted. Network errors, 401/403 (expired session), 408, 429 and 5xx are temporary, so they are retried, up to 8 attempts. Issue #36 showed why this matters: the drop-off report went to a wrong path, the backend answered 500 instead of 404 and the queue got stuck until #39 fixed the path.
 
 ---
 
@@ -691,7 +695,17 @@ The database is GapFinderDatabase (file gapfinder.db, version 4). The screens do
 
 The photo of the draft and of the queued tables is not stored in Room. The entities keep the path of the file (photoPath).
 
-<!-- TODO Sofía: explain why you chose Room over DataStore or SharedPreferences (the Room pull request #24 has a comparison table you can reuse in your own words). -->
+**Why Room and not DataStore or SharedPreferences**
+
+| | Room | DataStore / SharedPreferences |
+|---|---|---|
+| Shape of the data | Lists of related rows: classes, gaps, tables, pending actions | Key-value pairs or one small object |
+| Reading | SQL queries by user, ordered by time, or the latest saved date | The whole value is read and filtered in memory |
+| Writing | The list of a user is replaced in one transaction | The whole file is rewritten on every change |
+| Several accounts on one phone | memberId column with an index | A key or a file per account would be needed |
+| Pending actions queue | A table in the same database | It does not work as a queue |
+
+What the app saves offline are lists that are queried and replaced together, and the queue needs rows that are added, read in order and deleted one by one. That is what a relational database does well. DataStore and SharedPreferences are for a few small settings, like a theme or a flag. The session tokens are a few keys, so they stay in SessionVault (EncryptedSharedPreferences).
 
 
 ---
@@ -1107,9 +1121,24 @@ TtlCache (foundation/TtlCache.kt) wraps an Android LruCache and gives each entry
 
 The photo of an Open Table is shown in HangoutDetailPage (HangoutPhoto). Hangout.photoUrl comes from the backend, and the saved copy in Room keeps it in my_hangouts.photoUrl.
 
-<!-- TODO Sofía: explain why these data go in a memory cache and not in Room, why those time to live values, and the difference between this cache and Room. -->
+**Why a memory cache and not Room.** Buildings, interests and recommendations are not the student's own data: the buildings and interests are the same for everyone, and the recommendations are recalculated by the backend as tables open and close. The cache is there to avoid asking the backend for the same thing every time the student changes tab, not to show it offline. If the app closes and the cache is lost, the cost is one request. What must be shown offline (schedule, my Open Tables, the map, the catalogs used by the forms) is in Room.
 
-<!-- TODO Sofía: add evidence (a log or a screenshot) that the second request is served from the cache. -->
+**Why those times to live.**
+- Buildings and interests, 24 hours: the catalog almost never changes, and when the app adds, edits or deletes a building or an interest, that cache is cleared right away.
+- Recommendations, 5 minutes: they depend on the Open Tables that are active right now, which last from minutes to a few hours. Five minutes is enough to avoid repeated requests while the student moves between tabs, and short enough that a new table appears soon. It keeps up to 4 entries, one per account used on the phone.
+
+**Difference with Room.** Room is on disk, survives closing the app and is the source when there is no connection. The memory cache only lives while the app is open, expires by time and only avoids repeated requests while there is a connection. Both are cleared when the student signs out.
+
+**Evidence.** Log of the app (Logcat) and of the backend (Docker) on Oct 30. RecommendationRepository writes `REC` only when it goes to the network. The recommendation is loaded once when the home opens (HomeWarmup); after that, the Suggest tab was opened twice and neither opening reached the backend:
+
+```
+App     10:28:02.994  D/Repo  REC userId=201 status=200 body={"favoriteBuildingId":null,...,"openTables":[]}
+Backend 10:28:03.145  RecommendationService : Inicia proceso de recomendar open tables para el usuario 201
+App     10:28:16      Suggest tab opened -> no REC line, no request in the backend
+App     10:28:22      Suggest tab opened again -> no REC line, no request in the backend
+```
+
+<table><tr><td align="center" valign="top"><a href="images/s3-sofia-cache-suggest.png"><img src="images/s3-sofia-cache-suggest.png" width="300"></a><br><sub><b>Image 152</b>: The Suggest tab the second time it opens, shown from the cache without a new request</sub></td></tr></table>
 
 ---
 
