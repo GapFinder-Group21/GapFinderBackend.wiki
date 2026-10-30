@@ -691,7 +691,7 @@ The database is GapFinderDatabase (file gapfinder.db, version 4). The screens do
 
 The photo of the draft and of the queued tables is not stored in Room. The entities keep the path of the file (photoPath).
 
-<!-- TODO Sofía: explain why you chose Room over DataStore or SharedPreferences (the Room pull request #26 has a comparison table you can reuse in your own words). -->
+<!-- TODO Sofía: explain why you chose Room over DataStore or SharedPreferences (the Room pull request #24 has a comparison table you can reuse in your own words). -->
 
 
 ---
@@ -1136,18 +1136,18 @@ The photo of an Open Table is shown in HangoutDetailPage (HangoutPhoto). Hangout
 | Issue | [front-kotlin #21](https://github.com/GapFinder-Group21/front-kotlin/issues/21) | [Frontend] Pending actions queue (outbox) with WorkManager | | Closed |
 | Issue | [front-kotlin #22](https://github.com/GapFinder-Group21/front-kotlin/issues/22) | [Frontend] Eventual connectivity in the onboarding and Open Table screens | | Closed |
 | Issue | [front-kotlin #23](https://github.com/GapFinder-Group21/front-kotlin/issues/23) | [Frontend] In-memory cache and Open Table photos | | Closed |
-| Issue | [front-kotlin #35](https://github.com/GapFinder-Group21/front-kotlin/issues/35) | [Frontend] Time left of open tables wraps one letter per line | | Open |
-| Issue | [front-kotlin #36](https://github.com/GapFinder-Group21/front-kotlin/issues/36) | [Frontend] Open table drop-off report goes to a wrong endpoint and blocks the outbox | | Open |
-| Issue | [front-kotlin #37](https://github.com/GapFinder-Group21/front-kotlin/issues/37) | [Frontend] Raw exception messages shown to the user | | Open |
-| Issue | [front-kotlin #38](https://github.com/GapFinder-Group21/front-kotlin/issues/38) | [Frontend] Some messages are still in Spanish | | Open |
-| Pull request | [front-kotlin #39](https://github.com/GapFinder-Group21/front-kotlin/pull/39) | Sprint 3 - Sofía Arias: fix the drop-off endpoint of the outbox | Sprint3-SofiaArias-FixDropOffPath-FRONT | Open |
-| Pull request | [front-kotlin #40](https://github.com/GapFinder-Group21/front-kotlin/pull/40) | Sprint 3 - Sofía Arias: show the time left of open tables on one line | Sprint3-SofiaArias-FixTimeLeft-FRONT | Open |
-| Pull request | [front-kotlin #41](https://github.com/GapFinder-Group21/front-kotlin/pull/41) | Sprint 3 - Sofía Arias: readable error messages instead of raw exceptions | Sprint3-SofiaArias-FriendlyErrors-FRONT | Open |
-| Pull request | [front-kotlin #42](https://github.com/GapFinder-Group21/front-kotlin/pull/42) | Sprint 3 - Sofía Arias: show the remaining Spanish messages in English | Sprint3-SofiaArias-EnglishStrings-FRONT | Open |
+| Issue | [front-kotlin #35](https://github.com/GapFinder-Group21/front-kotlin/issues/35) | [Frontend] Time left of open tables wraps one letter per line | | Closed |
+| Issue | [front-kotlin #36](https://github.com/GapFinder-Group21/front-kotlin/issues/36) | [Frontend] Open table drop-off report goes to a wrong endpoint and blocks the outbox | | Closed |
+| Issue | [front-kotlin #37](https://github.com/GapFinder-Group21/front-kotlin/issues/37) | [Frontend] Raw exception messages shown to the user | | Closed |
+| Issue | [front-kotlin #38](https://github.com/GapFinder-Group21/front-kotlin/issues/38) | [Frontend] Some messages are still in Spanish | | Closed |
+| Pull request | [front-kotlin #39](https://github.com/GapFinder-Group21/front-kotlin/pull/39) | Sprint 3 - Sofía Arias: fix the drop-off endpoint of the outbox | Sprint3-SofiaArias-FixDropOffPath-FRONT | Merged |
+| Pull request | [front-kotlin #40](https://github.com/GapFinder-Group21/front-kotlin/pull/40) | Sprint 3 - Sofía Arias: show the time left of open tables on one line | Sprint3-SofiaArias-FixTimeLeft-FRONT | Merged |
+| Pull request | [front-kotlin #41](https://github.com/GapFinder-Group21/front-kotlin/pull/41) | Sprint 3 - Sofía Arias: readable error messages instead of raw exceptions | Sprint3-SofiaArias-FriendlyErrors-FRONT | Merged |
+| Pull request | [front-kotlin #42](https://github.com/GapFinder-Group21/front-kotlin/pull/42) | Sprint 3 - Sofía Arias: show the remaining Spanish messages in English | Sprint3-SofiaArias-EnglishStrings-FRONT | Merged |
 
 The three branches build on each other in this order: Storage, Outbox, EventualConnectivity.
 
-Issues #35 to #38 are problems found while testing the merged features (#25, #26 and Daniela's #32 to #34) in the emulator. Each one is fixed by its own pull request (#39 to #42), reviewed by Daniela.
+Issues #35 to #38 are problems found while testing the merged features (#25, #26 and Daniela's #32 to #34) in the emulator. Each one is fixed by its own pull request (#39 to #42), reviewed and merged by Daniela.
 
 ### 8.2 Sofía Arias: Backend
 
