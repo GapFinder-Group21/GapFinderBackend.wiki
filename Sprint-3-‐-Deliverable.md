@@ -1204,6 +1204,7 @@ Issues #35 to #38 are problems found while testing the merged features (#25, #26
 
 | Type | Number | Title | Branch | State |
 |---|---|---|---|---|
+| Issue | [GapFinderBackend #105](https://github.com/GapFinder-Group21/GapFinderBackend/issues/105) | Sprint3-SofiaArias-BQ2-Type1-Back | Sprint3-SofiaArias-BQ2-type1-BACK | Closed |
 | Pull request | [GapFinderBackend #93](https://github.com/GapFinder-Group21/GapFinderBackend/pull/93) | Sprint3 Sofia - BQ 2 Type 1 (location updates per hour) | Sprint3-SofiaArias-BQ2-type1-BACK | Merged |
 
 ### 8.3 Daniela Martínez: Kotlin frontend
