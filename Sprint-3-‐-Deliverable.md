@@ -46,8 +46,6 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 ### 1.1 All implemented functionalities
 
-<!-- Owner: Sofía Arias -->
-<!-- TODO Sofía: the Flutter and Backend columns keep the Sprint 2 text. Ask each teammate to add their Sprint 3 contributions to those columns. Sofía Morato and Joel Niño already added theirs. -->
 
 | # | Functionality | Description | Flutter app | Backend | Kotlin app |
 |---|---|---|---|---|---|
@@ -77,16 +75,13 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 ## 2. Business Questions
 
-<!-- TODO Sofía: the rows of the other members only have the owner. Each owner fills in the question, type, endpoint, rationale and answer format. -->
-
 | Sprint 1 # | Business Question (implemented version) | Type | Implemented by | Endpoint | Rationale | Answer format |
 |---|---|---|---|---|---|---|
-| 1 | <!-- Owner: Daniela Martínez --> | | Daniela Martínez | | | |
 | 2 | How many location updates per hour does the backend receive from each student while they are inside a campus building? | Type 1 | Sofía Arias | GET /analytics/location-updates/per-hour?since={dateTime}&limit={n} | It is Type 1 because it is about how the app itself works (the telemetry that the app sends), not about the student's behavior or the business. The development team consumes it to tune how often the app reports the location and to find students whose phones send too many updates. | A headline with the median updates per student-hour, plus the average, the maximum and the number of student-hours and students. A column chart with the share of student-hours in each range of updates per hour (1, 2-5, 6-15, 16-30, 31+), with the largest range highlighted. A table with the students that send the most updates (average per hour, maximum per hour, hours inside). |
 | 6 | Which activity does the student choose most often when creating Open Tables, so the app can preselect it the next time they create one? | Type 2 | Joel Niño | GET /analytics/preferred-activity?since={dateTime} and GET /analytics/preferred-activity/user/{userId}?since={dateTime} | A student in a gap has little time, and every step to create an Open Table is a chance to give up. If the wizard already has their favorite activity selected, they create the table with fewer taps, and the answer improves a screen the student already uses (with a small "Tu favorita" label), so it is Type 2. It also tells the team which activity students really prefer. | Dashboard: the most preferred activity, the share of students who always repeat the same one and bars with the top activities. In the app: the preselected activity. |
 | 8 | Which activities are never or rarely chosen when creating Open Tables? | Type 3 | Sofía Morato | GET /analytics/activities/unused?since={dateTime}&limit={n} | Every activity we offer makes the wizard longer, and an activity nobody chooses is a wrong option for the students. This question tells us which activities to keep, change or remove, so the team decides with data and not with guesses. It is a decision for the team and not a change in the app, so it is Type 3. An activity is NEVER if no table used it, RARELY if it is in less than 5 % of the tables (less than 1 of every 20) and OK otherwise. | Dashboard: how many activities are never chosen and which ones, and bars from the least to the most chosen. |
 | 10 | What share of the match requests is rejected in each score range, and in which range are they rejected the most? | Type 3 | Miguel Cabrera | GET /analytics/matches/rejection-by-score?since={dateTime} | The score decides which student we suggest. If many matches of one score range are rejected, that score is not a good sign of a good match, and the team should change how the score is calculated or the minimum score we accept. It is a decision for the team and not a change in the app, so it is Type 3. Only the matches that were already answered (accepted or rejected) count. | Dashboard: a card with the five score ranges (0-50, 50-100, 100-150, 150-200 and 200+), the total, the rejected ones, the rejection percentage and the range with the highest rejection marked. |
-| 14 | <!-- Owner: Nicolás Godoy --> | | Nicolás Godoy | | | |
+| 14 | Which interests have the most students but the fewest Open Tables created for their activities? | Type * | Daniela Martínez | GET /analytics/interests/demand-gap?since={dateTime}&limit={n} | Every student saves their interests and every Open Table saves its activity, and each activity belongs to an interest. If many students share an interest but almost no tables are created for it, there is demand that the app is not covering. The team can use this to suggest or promote activities for those interests. It is a decision for the team and not a change in the app. An interest with no tables in the period comes first, then the ones with the most students per table. | Dashboard: the interest with the highest unmet demand (students and tables), how many interests have no Open Tables at all, and bars with the Open Tables created for each interest. |
 
 **Evidence**
 
@@ -106,31 +101,34 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 <table><tr><td align="center" valign="top"><a href="images/s3-miguel-BQ10.png"><img width="977" height="531" alt="BQ10" src="https://github.com/user-attachments/assets/c23339a9-54a1-4ac0-8b76-77f52880c2cf" /></a><br><sub><b>Image 4</b>: Dashboard, BQ 10 (Type 3): rejection by score range, with the highest one marked</sub></td></tr></table>
 
+**BQ 14: Daniela Martínez**
 
+<table><tr><td align="center" valign="top"><a href="https://github.com/user-attachments/assets/04238c04-6ee4-4a43-b8db-9cbd0b3b953b"><img src="https://github.com/user-attachments/assets/04238c04-6ee4-4a43-b8db-9cbd0b3b953b" width="600" alt="BQ 14 Dashboard"></a><br><sub><b>Image 4b</b>: Dashboard, BQ 14 (Type *): the interest with the highest unmet demand and the Open Tables created for each interest</sub></td></tr></table>
 
 ### 2.1 Changes after feedback
 
-We did not reword our Sprint 1 questions. We removed the ones we could not answer with the data the app saves, and we wrote new ones that use data we already have. That is why the old and the new questions are not related.
+We did not reword our Sprint 1 questions. We removed the ones we could not answer with the data the app saves, and we wrote new ones that use data we already have. Each new question keeps the number of the question it replaces, but the old and the new questions are not related.
 
 **Business questions we removed**
 
 | Sprint 1 # | Question we removed | Type | Why we removed it |
 |---|---|---|---|
-| 1 | Which calendar provider fails to synchronize most often? | Type 1 | We only import the schedule from Google Calendar, so there is no other provider to compare and the question has only one possible answer. |
 | 2 | At which step of institutional email verification do accounts most often fail to complete, and with which error? | Type 1 | The app does not have an institutional email verification flow, so the backend had no data to answer the old question. |
 | 6 | Which parts of the app do students spend the most time in during a gap? | Type 2 | We do not measure the time spent on each screen. To answer it we would have to add timers to every screen, and the answer would not change anything we build. |
 | 8 | Which Gap features do students stop using after their first week? | Type 3 | We do not measure the use of each feature by week, so the data to answer it does not exist. Even with it, "a feature is not used" does not tell us which one to change. |
 | 10 | Which published gaps do students cancel or let expire without acting on them, and what do those gaps have in common? | Type 3 | In the app the students do not publish gaps: the gaps are generated from their class schedule, so there is nothing to cancel or let expire. |
+| 14 | Which campus locations are suggested often but rarely accepted by students with a mobility preference set? | Type * | The app does not save a mobility preference for the students, and it does not record which campus locations it suggests or which ones the students accept, so there is no data to answer it. |
 
 **New business questions**
 
 | Sprint 3 # | Question | Type | Why we chose it | Who |
 |---|---|---|---|---|
-| 1 | Which interests have the most students but the fewest open tables created for their activities? | – | Every student saves their interests and every Open Table saves its activity, so our data can answer it. The answer shows which interests still have no Open Tables, so the team can suggest activities for them. | Daniela Martínez |
 | 2 | How many location updates per hour does the backend receive from each student while they are inside a campus building? | Type 1 | The location updates are data the backend already stores every time the app reports that a student is inside a building. The new question shows how many updates each student really sends per hour, so we can decide if the reporting interval of the app (every 2 minutes with the Open Tables tab open, plus every GPS change) is too frequent for the server and the battery, or too slow to detect building changes. | Sofía Arias |
 | 6 | Which activity does the student choose most often when creating Open Tables, so the app can preselect it the next time they create one? | Type 2 | Every Open Table already saves its activity, so our data can answer it. The app uses the answer right away: the wizard opens with that activity selected and saves the student a step. | Joel Niño |
 | 8 | Which activities are never or rarely chosen when creating Open Tables? | Type 3 | Every Open Table already saves its activity. Every activity we offer makes the wizard longer, and one nobody chooses is a wrong option. The answer tells us which activities to keep, change or remove. | Sofía Morato |
 | 10 | What share of the match requests is rejected in each score range, and in which range are they rejected the most? | Type 3 | The score decides which student we suggest. If many matches of one score range are rejected, that score is not a good sign of a good match, and the team should change how the score is calculated or the minimum score we accept. Only the matches that were already answered (accepted or rejected) count. | Miguel Cabrera |
+| 14 | Which interests have the most students but the fewest Open Tables created for their activities? | Type * | Every student saves their interests and every Open Table saves its activity, so our data can answer it. The answer shows which interests have few or no Open Tables, so the team can suggest activities for them. | Daniela Martínez |
+
 
 ---
 
