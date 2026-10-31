@@ -12,7 +12,11 @@
 8. [Kanban boards, issues and milestones](#8-kanban-boards-issues-and-milestones)
 
 **IMPORTANT**
-For testing de google import function use in register: gapfinder1@gmail.com (password: Gap123456)
+
+To test the Google import functionality, click **"Connect with Google"**. Once the browser opens the Gmail sign-in window, enter the following credentials:
+
+- **Email:** [gapfinder1@gmail.com](mailto:gapfinder1@gmail.com)
+- **Password:** Gap123456
 
 ### Team Responsibilities Overview
 
