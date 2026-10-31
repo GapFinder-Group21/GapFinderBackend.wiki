@@ -422,8 +422,6 @@ The shared base, built by Sofía, is a service that checks the connection for re
 
 #### 3.2.1 Daniela Martínez: network monitor
 
-<!-- Owner: Daniela Martínez -->
-
 NetworkMonitor (foundation/NetworkMonitor.kt) registers a ConnectivityManager.NetworkCallback when the app opens. A network only counts as online when Android marks it with INTERNET and VALIDATED, so a Wi-Fi without internet (for example a captive portal) counts as offline. The monitor keeps the set of validated networks and publishes the state in a StateFlow: online while at least one is left. Connectivity (foundation/NetworkStatus.kt) is the single place where the screens read that state: Connectivity.isOnline() in the code that sends requests, and rememberOnline() in Compose, so a screen redraws by itself when the connection changes. AppStage puts the OfflineBanner on top of every screen.
 
 | Scenario | Screen | Strategy | Behavior without a connection | Evidence |
@@ -688,7 +686,7 @@ On logout we delete what was saved for that user, so the next person on the phon
 
 **Code analysis**
 
-<p><a href="images/s3-miguel-MS1b.png"><img src="images/s3-miguel-MS1b.png" width="850"></a><br><sub><b>Image 92</b>: flutter analyze: no errors and no warnings (only info messages)</sub></p>
+<p><a href="images/s3-analyze.png"><img src="images/s3-analyze.png" width="850"></a><br><sub><b>Image 92</b>: flutter analyze: no errors and no warnings (only info messages)</sub></p>
 
 ### 4.2 Kotlin
 
@@ -931,7 +929,7 @@ Flutter has one main thread that draws the screen, and a long task there freezes
 
 **Code analysis**
 
-<p><a href="images/s3-miguel-MS1b.png"><img src="images/s3-miguel-MS1b.png" width="850"></a><br><sub><b>Image 92</b>: flutter analyze: no errors and no warnings (only info messages) (same image as in Local Storage)</sub></p>
+<p><a href="images/s3-analyze.png"><img src="images/s3-analyze.png" width="850"></a><br><sub><b>Image 92</b>: flutter analyze: no errors and no warnings (only info messages) (same image as in Local Storage)</sub></p>
 
 ### 5.2 Kotlin
 
@@ -945,6 +943,8 @@ The home screen loads the timetable, gaps, notifications and recommendations at 
 | Friends tab: friends list, friend requests and friend gaps | `async` / `awaitAll` | `screens/home/FriendsTab.kt` |
 | Heavy JSON parsing of repository responses | `Dispatchers.Default` (separate from the `Dispatchers.IO` used by `HttpGateway`) | `data/Repositories.kt`, `foundation/JsonKit.kt` |
 | Notification polling every 10 s | Coroutine scoped to `HomeShell`'s lifecycle, cancelled when the screen leaves | `screens/home/HomeShell.kt` |
+
+**Rationale:** The four requests of the home screen do not depend on each other, so loading them one after another would add their times. With `async`/`awaitAll` they run at the same time and the screen waits only for the slowest one. Each load is wrapped in `attempt`, so if one fails (for example the recommendations) the other three still arrive and their tabs show data. The friends tab does the same: it asks for the friends and the requests together, and then for the gaps of every friend at once instead of one friend after another. Reading JSON is work for the processor, so `decodeOffMain` runs it on `Dispatchers.Default` and the main thread stays free to draw the screen without freezing. It is kept apart from `Dispatchers.IO`, which `HttpGateway` uses only to wait for the network, so a long parsing does not take the threads that the requests need. The notification polling (every 10 s) runs in its own coroutine: `repeatOnLifecycle` pauses it while the app is in the background and starts it again when the student comes back, and `LaunchedEffect` cancels it when the student leaves the home screen, so it does not waste battery or network.
 
 ---
 
@@ -1126,7 +1126,7 @@ We cannot wait 1 hour or 30 seconds in the app to see the catalog expire, so the
 
 **Code analysis**
 
-<p><a href="images/s3-miguel-MS1b.png"><img src="images/s3-miguel-MS1b.png" width="850"></a><br><sub><b>Image 92</b>: flutter analyze: no errors and no warnings (only info messages) (same image as in Local Storage)</sub></p>
+<p><a href="images/s3-analyze.png"><img src="images/s3-analyze.png" width="850"></a><br><sub><b>Image 92</b>: flutter analyze: no errors and no warnings (only info messages) (same image as in Local Storage)</sub></p>
 
 ### 6.2 Kotlin
 
