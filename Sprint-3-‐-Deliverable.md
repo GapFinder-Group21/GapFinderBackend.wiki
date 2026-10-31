@@ -35,9 +35,9 @@
 
 These are our editable .drawio files. Each diagram is shown in its section below, with the source page and PNG filename beside it.
 
-| Owner | Editable diagram file |
+| App| Editable diagram file |
 |---|---|
-| Sofía Arias | [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) |
+| Kotlin | [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) |
 | Flutter | [s3-eventual-connectivity-read-path.drawio](images/s3-eventual-connectivity-read-path.drawio), [s3-eventual-connectivity-write-path.drawio](images/s3-eventual-connectivity-write-path.drawio) |
 
 ---
