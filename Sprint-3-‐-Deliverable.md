@@ -923,7 +923,8 @@ Flutter has one main thread that draws the screen, and a long task there freezes
 
 **Future: Read the saved interests**
 
-<p><a href="images/s3-miguel-MM6.png"><img src="images/s3-miguel-MM6.png" width="850"></a><br><sub><b>Image 132</b>: Future in _loadSelection of interests_view_model (look at: a single <code>await</code> reads the saved interests of the user from SQLite, and the function ends when the read ends)</sub></p>
+<p><a href="https://github.com/user-attachments/assets/b6c1610b-3e64-4f30-b3f4-ca6042234ecc"><img src="https://github.com/user-attachments/assets/b6c1610b-3e64-4f30-b3f4-ca6042234ecc" width="850"></a><br><sub><b>Image 132</b>: Future in _loadSelection of interests_view_model (look at: a single <code>await</code> reads the saved interests of the user from SQLite, and the function ends when the read ends)</sub></p>
+
 
 **What the code does:** `_loadSelection()` is a Future that reads from SQLite the interests this student already chose, so the screen can show them selected. It returns at once if there is no user yet or if the student already chose something on this screen, so it never overwrites a new choice. Then one `await` waits for the read (`getAllForUser`) and adds the ids to the selection. If the read fails, the `catch` only writes a log and the screen still opens. We use a simple Future because the read answers once: there are no events over time (that would be a Stream) and nothing heavy to move away from the main thread (that would be an Isolate).
 
