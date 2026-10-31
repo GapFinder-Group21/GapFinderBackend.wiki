@@ -104,7 +104,9 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 **BQ 10: Miguel Cabrera**
 
-<table><tr><td align="center" valign="top"><a href="images/s3-miguel-BQ10.png"><img src="images/s3-miguel-BQ10.png" width="300"></a><br><sub><b>Image 4</b>: Dashboard, BQ 10 (Type 3): rejection by score range, with the highest one marked</sub></td></tr></table>
+<table><tr><td align="center" valign="top"><a href="images/s3-miguel-BQ10.png"><img width="977" height="531" alt="BQ10" src="https://github.com/user-attachments/assets/c23339a9-54a1-4ac0-8b76-77f52880c2cf" /></a><br><sub><b>Image 4</b>: Dashboard, BQ 10 (Type 3): rejection by score range, with the highest one marked</sub></td></tr></table>
+
+
 
 ### 2.1 Changes after feedback
 
