@@ -11,7 +11,7 @@
 7. [Ethics Video](#7-ethics-video)
 8. [Kanban boards, issues and milestones](#8-kanban-boards-issues-and-milestones)
 
-**IMPORANT**
+**IMPORTANT**
 For testing de google import function use in register: gapfinder1@gmail.com (password: Gap123456)
 
 ### Team Responsibilities Overview
