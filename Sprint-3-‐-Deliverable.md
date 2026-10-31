@@ -27,7 +27,7 @@
 - Backend: [GapFinderBackend](https://github.com/GapFinder-Group21/GapFinderBackend)
 - Frontend (Flutter / Dart): [GapFinderFrontEnd-Dart](https://github.com/GapFinder-Group21/GapFinderFrontEnd-Dart)
 - Frontend (Kotlin): [front-kotlin](https://github.com/GapFinder-Group21/front-kotlin)
-- Kanban boards: [Backend board](https://github.com/orgs/GapFinder-Group21/projects/2) · [Dart board](https://github.com/orgs/GapFinder-Group21/projects/4) · [Kotlin board](https://github.com/orgs/GapFinder-Group21/projects/5)
+- Kanban boards: [Backend board](https://github.com/orgs/GapFinder-Group21/projects/8) · [Dart board](https://github.com/orgs/GapFinder-Group21/projects/7) · [Kotlin board](https://github.com/orgs/GapFinder-Group21/projects/5)
 
 ---
 
