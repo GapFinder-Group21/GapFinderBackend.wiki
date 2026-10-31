@@ -19,8 +19,8 @@
 | Sofía Morato | BQ 8 | Flutter | Shared base (connection check and pending actions queue), local storage, eventual connectivity, caching and multi-threading of the schedule, Open Tables and recommendations screens |
 | Miguel Cabrera | BQ 10 | Flutter | Local storage, eventual connectivity, caching and multi-threading of the register, interests, schedule setup, Google import and match found screens |
 | Sofía Arias | BQ 2 | Kotlin | Local storage, pending actions queue, eventual connectivity, caching |
-| Daniela Martínez | BQ 1 | Kotlin | Network monitor, multi-threading |
-| Nicolás Godoy | BQ 14 | Backend | <!-- Owner: Nicolás Godoy --> |
+| Daniela Martínez | BQ 14 | Kotlin | Network monitor, multi-threading |
+
 
 **Repositories**
 
@@ -110,14 +110,27 @@ These are our editable .drawio files. Each diagram is shown in its section below
 
 ### 2.1 Changes after feedback
 
-| Sprint 1 # | Sprint 1 wording | Sprint 3 wording | What changed and why |
+We did not reword our Sprint 1 questions. We removed the ones we could not answer with the data the app saves, and we wrote new ones that use data we already have. That is why the old and the new questions are not related.
+
+**Business questions we removed**
+
+| Sprint 1 # | Question we removed | Type | Why we removed it |
 |---|---|---|---|
-| 2 | At which step of institutional email verification do accounts most often fail to complete, and with which error? | How many location updates per hour does the backend receive from each student while they are inside a campus building? | The app does not have an institutional email verification flow, so the backend had no data to answer the old question. The location updates are data the backend already stores every time the app reports that a student is inside a building. The new question shows how many updates each student really sends per hour, so we can decide if the reporting interval of the app (every 2 minutes with the Open Tables tab open, plus every GPS change) is too frequent for the server and the battery, or too slow to detect building changes. |
-| 1 | <!-- Owner: Daniela Martínez --> | | |
-| 6 | Which parts of the app do students spend the most time in during a gap? | Which activity does the student choose most often when creating Open Tables, so the app can preselect it the next time they create one? | We do not measure the time spent on each screen, but every Open Table already saves its activity. So we chose a question that our data can answer and that the app can use right away. |
-| 8 | Which Gap features do students stop using after their first week? | Which activities are never or rarely chosen when creating Open Tables? | We do not measure the use of each feature by week, but we do save the activity of each Open Table. The new question shows which activities nobody uses, so we can keep, change or remove them. |
-| 10 | | Which share of the match requests is rejected in each score range, and in which range are they rejected the most? | |
-| 14 | <!-- Owner: Nicolás Godoy --> | | |
+| 1 | Which calendar provider fails to synchronize most often? | Type 1 | We only import the schedule from Google Calendar, so there is no other provider to compare and the question has only one possible answer. |
+| 2 | At which step of institutional email verification do accounts most often fail to complete, and with which error? | Type 1 | The app does not have an institutional email verification flow, so the backend had no data to answer the old question. |
+| 6 | Which parts of the app do students spend the most time in during a gap? | Type 2 | We do not measure the time spent on each screen. To answer it we would have to add timers to every screen, and the answer would not change anything we build. |
+| 8 | Which Gap features do students stop using after their first week? | Type 3 | We do not measure the use of each feature by week, so the data to answer it does not exist. Even with it, "a feature is not used" does not tell us which one to change. |
+| 10 | Which published gaps do students cancel or let expire without acting on them, and what do those gaps have in common? | Type 3 | In the app the students do not publish gaps: the gaps are generated from their class schedule, so there is nothing to cancel or let expire. |
+
+**New business questions**
+
+| Sprint 3 # | Question | Type | Why we chose it | Who |
+|---|---|---|---|---|
+| 1 | Which interests have the most students but the fewest open tables created for their activities? | – | Every student saves their interests and every Open Table saves its activity, so our data can answer it. The answer shows which interests still have no Open Tables, so the team can suggest activities for them. | Daniela Martínez |
+| 2 | How many location updates per hour does the backend receive from each student while they are inside a campus building? | Type 1 | The location updates are data the backend already stores every time the app reports that a student is inside a building. The new question shows how many updates each student really sends per hour, so we can decide if the reporting interval of the app (every 2 minutes with the Open Tables tab open, plus every GPS change) is too frequent for the server and the battery, or too slow to detect building changes. | Sofía Arias |
+| 6 | Which activity does the student choose most often when creating Open Tables, so the app can preselect it the next time they create one? | Type 2 | Every Open Table already saves its activity, so our data can answer it. The app uses the answer right away: the wizard opens with that activity selected and saves the student a step. | Joel Niño |
+| 8 | Which activities are never or rarely chosen when creating Open Tables? | Type 3 | Every Open Table already saves its activity. Every activity we offer makes the wizard longer, and one nobody chooses is a wrong option. The answer tells us which activities to keep, change or remove. | Sofía Morato |
+| 10 | What share of the match requests is rejected in each score range, and in which range are they rejected the most? | Type 3 | The score decides which student we suggest. If many matches of one score range are rejected, that score is not a good sign of a good match, and the team should change how the score is calculated or the minimum score we accept. Only the matches that were already answered (accepted or rejected) count. | Miguel Cabrera |
 
 ---
 
