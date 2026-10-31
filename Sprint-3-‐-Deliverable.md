@@ -1168,9 +1168,7 @@ App     10:28:22      Suggest tab opened again -> no REC line, no request in the
 
 ## 7. Ethics Video
 
-<!-- TODO Sofía: add the video link for Sprint 3 -->
-
-**Video link:** TODO
+**Video link:** https://youtu.be/5AW4FSICVgk
 
 ---
 
