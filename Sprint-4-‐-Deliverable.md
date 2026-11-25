@@ -11,7 +11,7 @@ This page documents the Sprint 4 work of **Sofía Arias** (Kotlin app and backen
 5. [Multi-threading (Kotlin)](#5-multi-threading-kotlin)
 6. [Caching (Kotlin)](#6-caching-kotlin)
 7. [Other changes in the Kotlin app](#7-other-changes-in-the-kotlin-app)
-8. [Chat screens (Kotlin)](#8-chat-screens-kotlin)
+8. [Chat with friends (Kotlin)](#8-chat-with-friends-kotlin)
 
 ---
 
@@ -41,6 +41,20 @@ It uses `GET /matches/user/{userId}/history` and `POST /matches/{matchId}/rating
 - **Why:** it checks that the compatibility score really predicts a good meeting. If the high ranges are not better rated, the score calculation has to be adjusted.
 - **Dashboard:** new BQ 16 card with horizontal bars of the average stars per range, the sample size, the highlighted range and an empty state.
 - **Tests:** `AnalyticsServiceRatingByScoreRangeTest` (10 tests).
+
+![BQ 16 card in the analytics dashboard](images/s4-dashboard-bq16-card.png)
+
+The card in the capture shows the empty state of the highlight ("No range to highlight"): with the data of the demo server only one rating exists, and the highlight needs at least 5 ratings in a range.
+
+#### BQ 17 (Type 1) - How long does a chat message take from the tap on Send until the server saves it, when it goes out at once and when it waits in the offline queue? (Daniela Martínez)
+
+- **What is measured:** the Kotlin app measures, for each message, the time from the tap on Send until the server answers that it saved the message. The message has a route: `DIRECT` (it went out at once) or `QUEUED` (it waited in the offline queue because there was no connection or the first try failed). For `QUEUED` messages the app also measures the time since the connection came back (`afterReconnectMs`), so the time the student was offline is not mixed with the time the queue takes to react.
+- **Reporting:** once the server saved the message, the app sends the measure with `POST /chat-delivery-reports/user/{userId}` (body `clientId`, `route`, `elapsedMs`, `afterReconnectMs`, `tappedAt`). The times use the phone clock.
+- **Dashboard:** `GET /analytics/dashboard` has the new field `chatDeliveryTime` (messages, percentage queued, median and p90 per route, and a distribution in 6 ranges: <1 s, 1-3 s, 3-10 s, 10-60 s, 1-10 min, 10+ min).
+
+![BQ 17 card in the analytics dashboard](images/s4-dashboard-bq17-card.png)
+
+The capture has the messages that were sent while testing the chat on the demo server.
 
 ---
 
@@ -141,15 +155,51 @@ The Open Tables tab showed a box that said "Campus Map Placeholder". It was not 
 
 ---
 
-## 8. Chat screens (Kotlin)
+## 8. Chat with friends (Kotlin)
 
-Screens of the chat with friends of the Kotlin app (feature of Daniela Martínez), with the user of the demo account:
+Feature of **Daniela Martínez**. This section describes how the chat works in the Kotlin app, based on its code (`ChatPage.kt`, `ChatRepository`, `ChatCouriers`, `ChatMessageStorage.kt`, `ChatProcessing.kt`).
+
+**How it works.** In the Friends tab, tapping the card of a friend opens the chat with that friend. Messages are loaded with `GET /chats/user/{userId}/with/{friendId}?afterId=` (the backend returns the messages newer than `afterId`, oldest first, at most 50 each time) and sent with `POST /chats/messages` (`receiverId`, `content`, `clientId`). While the chat is open, the screen asks for new messages every 5 seconds, using as `afterId` the highest message id that already arrived, so the messages of the other person show up by themselves. A message has at most 500 characters: the field does not accept more and shows a counter (`n/500`) when less than 50 are left.
+
+Each message has one of three states, shown next to its time: **sent** (green check), **pending** (clock, it is waiting in the queue) and **failed** (warning icon with the reason and a Retry button).
+
+Every message has a `clientId` (a UUID created by the app). The backend saves it with the message, so sending the same message twice never duplicates it.
+
+### Eventual connectivity
+
+| Scenario | Strategy | Behavior |
+|---|---|---|
+| Send with a connection | Direct send | The message is sent at once and shows the green check when the server answers. |
+| Open the chat without a connection | Saved data | Shows the messages saved in Room with the note "No connection · showing saved messages. New ones go out when you're back online". |
+| Send without a connection (or the network fails while sending) | Pending actions queue | The message is saved in Room as PENDING, shown with the clock, and queued (type `chat.send`). A toast says "No connection: your message will be sent when you're back online". |
+| The connection returns | Pending actions queue | WorkManager sends the queued messages in order, even if the app was closed by the system. Then they change to the green check. |
+| The backend answers 409 | Pending actions queue | Counts as sent: the backend already had that `clientId`. |
+| The backend rejects the message (400 invalid message, 422 they are no longer friends) | Pending actions queue | The message is marked FAILED with the reason and a Retry button. Retry sends it again with the same `clientId`. |
+| Open the chat without a connection and nothing saved | Inform | Shows "No connection and no saved messages with {name} yet." |
+
+### Local storage
+
+Room table `chat_messages` (`ChatMessageEntity`, DAO `ChatMessageDao`, in `data/local/ChatMessageStorage.kt`). The primary key is `clientId`, so a message that arrives from the backend replaces its local copy and never appears twice. Columns: `serverId` (null until the message arrives from the backend), `memberId`, `friendId`, `senderId`, `content`, `createdAt`, `status` (SENT, PENDING or FAILED) and `failReason`. The database goes from version 5 to 6 with `Migration(5, 6)`, which only creates the table. The messages that come from the backend are saved in one transaction, and the PENDING and FAILED ones that are not in that batch are not touched. Signing out clears the table.
+
+### Caching
+
+`Caches.chats`: a `TtlCache` with one entry per friend (key `friendId`), at most 10 chats and a time to live of 5 minutes. Reopening a chat shows it at once from memory; the order is memory, Room, network.
+
+### Multi-threading
+
+| Where | Tool | What it does |
+|---|---|---|
+| Loading the chat (`ChatPage.kt`) | `async` | The request to the backend and the read of the saved messages from Room run at the same time. |
+| `processChatPage` / `mergeChat` (`data/ChatProcessing.kt`) | `Dispatchers.Default` | Parses the JSON, merges it with the saved messages, removes duplicates by `clientId` and sorts by date. `mergeChat` is a pure function and has its own tests (`ChatProcessingTest`). |
+| Sending (`send`) | `withContext(NonCancellable)` | The message is saved and queued even if the screen is closed while sending. |
+
+### Screens
 
 | Screen | What it shows |
 |---|---|
 | ![Empty conversation](images/s4-chat-01-empty-conversation.png) | A conversation with no messages yet |
-| ![Conversation online](images/s4-chat-02-conversation-online.png) | Messages sent with a connection (green check) and received |
+| ![Conversation online](images/s4-chat-02-conversation-online.png) | Messages sent with a connection (green check) |
 | ![Incoming message](images/s4-chat-03-incoming-message.png) | A message from the other person that appears by itself |
-| ![Two queued messages](images/s4-chat-04-offline-two-queued-toast.png) | Without a connection: two messages with the clock and the toast "your message will be sent when you're back online" |
-| ![Saved messages](images/s4-chat-05-offline-saved-messages.png) | Without a connection: the saved messages are shown with a note |
+| ![Two queued messages](images/s4-chat-04-offline-two-queued-toast.png) | Without a connection: two messages with the clock and the toast |
+| ![Saved messages](images/s4-chat-05-offline-saved-messages.png) | Without a connection: the saved messages are shown with the note |
 | ![Sent after reconnect](images/s4-chat-06-queued-sent-after-reconnect.png) | The queued message was sent when the connection came back |
