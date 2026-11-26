@@ -18,6 +18,8 @@
 | # | Functionality | Description | Kotlin app |
 |---|---|---|---|
 | 22 | My matches and ratings | Students see the history of all their matches and rate the finished ones with 1 to 5 stars and an optional comment of up to 300 characters. They see the rating the other person gave them only after they have rated too. A match cannot be rated twice. | Sofía Arias (`MyMatchesPage`) |
+| 23 | Chat with friends | Students open a chat with a friend by tapping the friend's card in the Friends tab. They see the conversation, send messages and receive the new ones every 5 seconds. A message written without a connection waits in the pending actions queue and is sent by itself when the connection returns. A message the backend rejects stays in the chat as failed, with the reason and a Retry button. | Daniela Martínez (`ChatPage`) |
+| 24 | Chat delivery time report | After a chat message is saved by the backend, the app reports how long it took from the tap on Send, and whether it went out at once or waited in the queue. It feeds BQ 17. | Daniela Martínez (`ChatDeliveryReport`) |
 
 It uses `GET /matches/user/{userId}/history` and `POST /matches/{matchId}/ratings`, the same endpoints as the Flutter app.
 
@@ -27,7 +29,12 @@ It uses `GET /matches/user/{userId}/history` and `POST /matches/{matchId}/rating
 ![History online](images/s4-mymatches-02-history-online.png)
 ![Rating sheet](images/s4-mymatches-03-rating-sheet.png)
 
----
+#### Daniela Martínez: Chat with friends
+ 
+The chat uses `GET /chats/user/{userId}/with/{friendId}?afterId={id}` (the messages after the last one received, at most 50 per request) and `POST /chats/messages` with `{receiverId, content, clientId}`. A 409 means the backend already had that message, and the app counts it as sent. The delivery time goes to `POST /chat-delivery-reports/user/{userId}` (BQ 17).
+ 
+**New view:** `ChatPage` (`screens/home/ChatPage.kt`), opened by tapping a friend's card in the Friends tab. Before Sprint 4 the Friends tab only listed friends and requests, so the students had to leave the app to agree on a meeting. The view has the friend's name in the header, the messages in time order (mine on one side, the friend's on the other), a text field with a send button, and a status on each of my messages: *Waiting to send* (clock, in the queue), *Retry* (failed, with the reason) or sent. While the chat is open and the app is in the foreground, it asks the backend for the new messages every 5 seconds.
+ 
 
 ## 2. Business Questions
 
