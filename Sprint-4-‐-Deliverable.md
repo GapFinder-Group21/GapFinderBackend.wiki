@@ -10,6 +10,7 @@
 5. [Multi-threading (Kotlin)](#5-multi-threading-kotlin)
 6. [Caching (Kotlin)](#6-caching-kotlin)
 7. [Other changes in the Kotlin app](#7-other-changes-in-the-kotlin-app)
+8. [Micro-optimizations (Kotlin)](#8-micro-optimizations-kotlin)
 
 ---
 
@@ -208,6 +209,20 @@ When a student uploaded an Open Table without a connection, the photo of the tab
 - The photos are downloaded to the disk cache when "Open Tables" and "My Open Tables" load online, even for tables the student has not opened (`prefetchPhotos`).
 - The photo box shows a camera icon when the photo is missing, instead of an empty gap.
 
+**Checked end to end on the emulator (Kotlin app, no connection while creating the table):**
+
+1. The form is filled with the connection off (with the mandatory photo). The app shows "No connection. You can still publish". The draft is restored if the form is closed by mistake.
+2. Publishing saves a `hangout.create` action in `pending_actions` with the path of the photo (a copy kept in `files/hangout_photos`) and shows "No connection: your Open Table will be published when you're back online".
+3. When the connection returns, the action is sent in less than 10 seconds: the table is created with its photo, the action is deleted from the queue and the local copy of the photo is removed.
+4. The photo shows in the table detail. After closing the app, turning the connection off and opening My Open Tables, the saved table shows "Last updated" and its detail still shows the photo, because it comes from the Coil disk cache.
+
+![Form without connection](images/s4-offlinetable-01-form-offline-with-photo.png)
+![Queued toast](images/s4-offlinetable-02-queued-toast.png)
+![Published with its photo](images/s4-offlinetable-03-published-with-photo.png)
+![Photo without connection after restarting the app](images/s4-offlinetable-04-detail-photo-offline-after-restart.png)
+
+What was not checked: the case of a different student seeing that photo on a phone that never had a connection to it (it needs two accounts on two devices). The same disk cache is used there, filled by `prefetchPhotos`.
+
 #### Saved session when the app starts
 
 The app always started on the first screen, so the student had to sign in every time the app was closed. Now `AppStage` starts on Home when there is a saved session (`SessionVault.memberIdNow()`). If the refresh token has expired, `HttpGateway` already wipes the session and goes back to the first screen.
@@ -217,3 +232,46 @@ The app always started on the first screen, so the student had to sign in every 
 The Open Tables tab showed a box that said "Campus Map Placeholder". It was not a real map and it did nothing, so it was removed. The tab goes straight from the header to the list of tables.
 
 ![Open Tables without the map placeholder](images/s4-opentables-without-map.png)
+
+---
+
+## 8. Micro-optimizations (Kotlin)
+
+#### Sofía Arias
+
+**How it was measured.** The numbers below were taken on an Android emulator (Medium Phone API 37, software GPU) with `dumpsys gfxinfo` (frames drawn and janky frames) and `/proc/<pid>/stat` (CPU time), alternating the version before and after, 3 runs each. They are an estimate: the profiler measurement on a real phone (Android Studio Profiler) is still to be added, and a software GPU changes the frame times, so only the differences that are large and repeat in every run are reported.
+
+### 8.1 Compose each Home tab on its first visit (PR #66)
+
+| | |
+|---|---|
+| **Problem** | `HomeShell` composed the five tabs at startup and kept them composed even when hidden. `PairingTab` has `PulseMatchButton`, with two infinite animations (spin and beat), so the app drew a frame on every vsync and used CPU the whole time, even with another tab on screen. |
+| **Change** | Each tab is composed the first time it is selected and kept alive after that (state and scroll are kept). At startup only the visible tab is composed. |
+| **Trade-off** | A tab that was never opened loads its data the first time it is opened. Open Tables, Friends and Match were checked and load correctly. |
+
+| 10 seconds idle on the Schedule tab | Before (3 runs) | After (3 runs) |
+|---|---|---|
+| Frames drawn | 532 / 539 / 542 | 0 / 0 / 0 |
+| CPU time (jiffies of 10 ms) | 470 / 493 / 467 | 6 / 13 / 3 |
+
+The cold start time (`am start -W`) did not change (about 1.1 s in both versions).
+
+### 8.2 Lazy list in Open Tables (PR #64)
+
+| | |
+|---|---|
+| **Problem** | The Open Tables tab put all its cards (shadow, host avatar, photo) in a `Column` with `verticalScroll`, so every open table was composed and laid out at once. |
+| **Change** | `LazyColumn` with `key = table id`: only the visible cards are composed. |
+
+| Scroll of 30 tables (8 swipes up and down) | Before (3 runs) | After (3 runs) |
+|---|---|---|
+| Janky frames | 75.7 % / 68.3 % / 84.2 % | 39.3 % / 47.3 % / 31.4 % |
+
+The initial load of the tab did not change, and the median and the 99th percentile of the frame time did not improve on the emulator, so this one has to be confirmed on a real phone. The 30 tables were fake and only existed in temporary builds used for the measurement.
+
+### 8.3 Candidates that were measured and not submitted
+
+| Candidate | Result |
+|---|---|
+| Pause the location check while the app is in the background | Nothing to gain: Android already freezes the app in the background and the loop did not run (0 checks in 7 minutes before the change). |
+| Open `SessionVault` (encrypted preferences) off the main thread at startup | Cold start identical on the emulator (about 1166 ms before and after), where the Keystore is software. It could matter on a phone with a hardware Keystore, so it was not submitted until it is measured there (issue #60). |
