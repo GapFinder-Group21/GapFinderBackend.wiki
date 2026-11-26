@@ -1,6 +1,5 @@
 # Sprint 4 - Deliverable
 
-This page documents the Sprint 4 work of **Sofía Arias** (Kotlin app and backend). The other team members add their own sections below.
 
 ## Table of Contents
 
