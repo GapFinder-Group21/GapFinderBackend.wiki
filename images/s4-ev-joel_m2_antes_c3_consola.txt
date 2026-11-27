@@ -1,0 +1,370 @@
+﻿--------- beginning of main
+11-23 16:25:08.519 I/flutter (27408): The Dart VM service is listening on http://127.0.0.1:42735/CH2mVSvO4to=/
+11-23 16:25:08.528 I/flutter (27408): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+11-23 16:25:08.735 I/flutter (27408): [PERF][startup] t=0ms main start
+11-23 16:25:08.971 I/flutter (27408): [PERF][startup] t=235ms first frame
+11-23 16:25:09.175 I/flutter (27408): [PERF][tab] t=440ms Schedule created
+11-23 16:25:09.178 I/flutter (27408): [PERF][tab] t=442ms Friends created
+11-23 16:25:09.190 I/flutter (27408): [PERF][tab] t=455ms Match created
+11-23 16:25:09.194 I/flutter (27408): [PERF][tab] t=459ms OpenTables created
+11-23 16:25:09.196 I/flutter (27408): [PERF][tab] t=461ms Recommendations created
+11-23 16:25:09.236 I/flutter (27408): [PERF][images] t=500ms imageCache=0.0MB images=0 live=0 (after Main)
+11-23 16:25:09.363 I/flutter (27408): [PERF][images] t=627ms logo_sin_fondo.png (match button) decoded 1254x1254 = 6.29MB (drawn 80x80)
+11-23 16:25:09.363 I/flutter (27408): [PERF][images] t=628ms logo_sin_fondo.png (bottom bar) decoded 1254x1254 = 6.29MB (drawn 40x40)
+11-23 16:25:09.368 I/flutter (27408): [PERF][tab] t=633ms LocationBanner created
+11-23 16:25:09.368 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:25:09.506 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:25:09.512 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:25:09.513 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:25:09.515 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:25:09.515 I/flutter (27408): DEBUG: [Banner] Location service enabled: true
+11-23 16:25:09.515 I/flutter (27408): DEBUG: [Banner] Requesting current GPS position...
+11-23 16:25:09.725 I/flutter (27408): [PERF][http] t=990ms #1 GET /api/notifications/user/4/unread 200 442ms 0.7KB state=resumed
+11-23 16:25:09.892 I/flutter (27408): [PERF][http] t=1157ms #2 POST /app-sessions/user/4 201 607ms 0.0KB state=resumed
+11-23 16:25:10.094 I/flutter (27408): [PERF][http] t=1359ms #6 GET /gaps/user/4 200 807ms 0.5KB state=resumed
+11-23 16:25:10.103 I/flutter (27408): [PERF][http] t=1368ms #4 GET /gaps/user/4 200 817ms 0.5KB state=resumed
+11-23 16:25:10.106 I/flutter (27408): [PERF][http] t=1371ms #7 GET /recommendations/user/4/open-tables 200 704ms 0.1KB state=resumed
+11-23 16:25:10.107 I/flutter (27408): REC userId=4 status=200 body={"favoriteBuildingId":6,"favoriteBuildingName":"Cafeter├¡a","totalMinutes":108.0,"openTables":[]}
+11-23 16:25:10.109 I/flutter (27408): [PERF][http] t=1374ms #3 GET /class-blocks/user/4 200 824ms 1.6KB state=resumed
+11-23 16:25:10.110 I/flutter (27408): ScheduleViewModel sends the work from isolate: main
+11-23 16:25:10.112 I/flutter (27408): [Cache] Hive: saved last_4 with 0 tables
+11-23 16:25:10.114 I/flutter (27408): processSchedule runs in isolate: _RemoteRunner._remoteExecute
+11-23 16:25:10.190 I/flutter (27408): [Cache] SQLite: saved 13 class_blocks and 6 gaps
+11-23 16:25:10.310 I/flutter (27408): [PERF][http] t=1575ms #5 GET /friendships/user/4/friends 200 1024ms 8.8KB state=resumed
+11-23 16:25:11.045 I/flutter (27408): [PERF][http] t=2310ms #8 GET /open-tables 200 1532ms 175.8KB state=resumed
+11-23 16:25:11.076 I/flutter (27408): [PERF][http] t=2341ms #10 GET /analytics/app-open-delay/user/4 200 949ms 0.5KB state=resumed
+11-23 16:25:11.094 I/flutter (27408): [Cache] SQLite: saved 0 open_tables_cache rows (ALL)
+11-23 16:25:11.136 I/flutter (27408): ­ƒôì [Banner] LOCATION DETECTED: Lat: 4.603011, Long: -74.0646487
+11-23 16:25:11.136 I/flutter (27408): DEBUG: [Banner] Calling updateLocationByCoordinates...
+11-23 16:25:11.233 I/flutter (27408): [PERF][http] t=2497ms #9 GET /matches/user/4 200 1135ms 49.7KB state=resumed
+11-23 16:25:11.239 I/flutter (27408): ­ƒöô [MatchMainScreen] Gap 5643 has no accepted or completed match.
+11-23 16:25:11.239 I/flutter (27408): FALLO modo estudio [LRU modo estudio] hits=0 misses=1 size=0/4 expired=0 evicted=0 removed=0
+11-23 16:25:11.255 I/flutter (27408): FALLO modo estudio [LRU modo estudio] hits=0 misses=2 size=0/4 expired=0 evicted=0 removed=0
+11-23 16:25:11.455 I/flutter (27408): [PERF][http] t=2719ms #11 GET /friendships 200 1142ms 127.7KB state=resumed
+11-23 16:25:11.510 I/flutter (27408): [PERF][http] t=2775ms #12 PUT /nearby-friends/user/4/location?latitude=4.603011&longitude=-74.0646487 200 373ms 0.0KB state=resumed
+11-23 16:25:11.510 I/flutter (27408): DEBUG: [Banner] Nearby friends response count: 0
+11-23 16:25:11.510 I/flutter (27408): DEBUG: [Banner] Locating building from coordinates...
+11-23 16:25:11.755 I/flutter (27408): [PERF][http] t=3019ms #13 GET /users/106 200 274ms 0.3KB state=resumed
+11-23 16:25:11.822 I/flutter (27408): [PERF][http] t=3087ms #14 GET /buildings/locate?latitude=4.603011&longitude=-74.0646487 200 311ms 0.0KB state=resumed
+11-23 16:25:11.824 I/flutter (27408): [PERF][location] t=3089ms tick gps=2308ms http=2 state=resumed
+11-23 16:25:11.824 I/flutter (27408): DEBUG: [Banner] Located building name: ML
+11-23 16:25:11.837 I/flutter (27408): [Cache] SharedPreferences: saved last_building_name=ML
+11-23 16:25:12.086 I/flutter (27408): [PERF][http] t=3350ms #15 GET /users/199 200 330ms 0.3KB state=resumed
+11-23 16:25:12.097 I/flutter (27408): [PERF][http] t=3362ms #16 GET /buildings 200 260ms 0.6KB state=resumed
+11-23 16:25:12.430 I/flutter (27408): [PERF][http] t=3695ms #17 GET /users/144 200 343ms 0.3KB state=resumed
+11-23 16:25:12.697 I/flutter (27408): [PERF][http] t=3962ms #18 GET /users/137 200 265ms 0.3KB state=resumed
+11-23 16:25:13.271 I/flutter (27408): [PERF][http] t=4535ms #24 GET /gaps/user/57 200 569ms 0.5KB state=resumed
+11-23 16:25:13.272 I/flutter (27408): [PERF][http] t=4537ms #22 GET /gaps/user/58 200 571ms 0.3KB state=resumed
+11-23 16:25:13.273 I/flutter (27408): [PERF][http] t=4538ms #21 GET /gaps/user/146 200 572ms 0.2KB state=resumed
+11-23 16:25:13.274 I/flutter (27408): [PERF][http] t=4539ms #19 GET /gaps/user/94 200 574ms 0.5KB state=resumed
+11-23 16:25:13.275 I/flutter (27408): [PERF][http] t=4540ms #27 GET /gaps/user/53 200 572ms 0.5KB state=resumed
+11-23 16:25:13.277 I/flutter (27408): [PERF][http] t=4542ms #20 GET /gaps/user/92 200 576ms 0.8KB state=resumed
+11-23 16:25:13.279 I/flutter (27408): [PERF][http] t=4544ms #23 GET /gaps/user/111 200 577ms 0.6KB state=resumed
+11-23 16:25:13.281 I/flutter (27408): [PERF][http] t=4546ms #25 GET /gaps/user/72 200 579ms 0.5KB state=resumed
+11-23 16:25:13.282 I/flutter (27408): [PERF][http] t=4547ms #26 GET /gaps/user/83 200 579ms 0.5KB state=resumed
+11-23 16:25:13.283 I/flutter (27408): [PERF][http] t=4548ms #28 GET /gaps/user/47 200 580ms 0.3KB state=resumed
+11-23 16:25:13.285 I/flutter (27408): [PERF][http] t=4549ms #29 GET /gaps/user/9 200 581ms 0.4KB state=resumed
+11-23 16:25:13.285 I/flutter (27408): [PERF][http] t=4550ms #34 GET /gaps/user/39 200 582ms 0.5KB state=resumed
+11-23 16:25:13.286 I/flutter (27408): [PERF][http] t=4551ms #37 GET /gaps/user/2 200 582ms 0.4KB state=resumed
+11-23 16:25:13.299 I/flutter (27408): [PERF][http] t=4564ms #35 GET /gaps/user/52 200 595ms 0.3KB state=resumed
+11-23 16:25:13.301 I/flutter (27408): [PERF][http] t=4566ms #31 GET /gaps/user/133 200 598ms 0.2KB state=resumed
+11-23 16:25:13.316 I/flutter (27408): [PERF][http] t=4581ms #33 GET /gaps/user/109 200 612ms 0.3KB state=resumed
+11-23 16:25:13.418 I/flutter (27408): [PERF][http] t=4683ms #32 GET /gaps/user/107 200 714ms 0.5KB state=resumed
+11-23 16:25:13.424 I/flutter (27408): [PERF][http] t=4689ms #30 GET /gaps/user/80 200 721ms 0.2KB state=resumed
+11-23 16:25:13.431 I/flutter (27408): [PERF][http] t=4696ms #36 GET /gaps/user/169 200 727ms 0.2KB state=resumed
+11-23 16:25:13.432 I/flutter (27408): [PERF][http] t=4697ms #46 GET /gaps/user/143 200 726ms 0.6KB state=resumed
+11-23 16:25:13.435 I/flutter (27408): [PERF][http] t=4699ms #38 GET /gaps/user/87 200 730ms 0.4KB state=resumed
+11-23 16:25:13.436 I/flutter (27408): [PERF][http] t=4701ms #43 GET /gaps/user/61 200 730ms 0.2KB state=resumed
+11-23 16:25:13.437 I/flutter (27408): [PERF][http] t=4702ms #42 GET /gaps/user/21 200 732ms 0.6KB state=resumed
+11-23 16:25:13.438 I/flutter (27408): [PERF][http] t=4703ms #45 GET /gaps/user/78 200 732ms 0.3KB state=resumed
+11-23 16:25:13.440 I/flutter (27408): [PERF][http] t=4704ms #39 GET /gaps/user/155 200 735ms 0.5KB state=resumed
+11-23 16:25:13.441 I/flutter (27408): [PERF][http] t=4706ms #47 GET /gaps/user/19 200 735ms 0.4KB state=resumed
+11-23 16:25:13.442 I/flutter (27408): [PERF][http] t=4707ms #41 GET /gaps/user/178 200 737ms 0.6KB state=resumed
+11-23 16:25:13.443 I/flutter (27408): [PERF][http] t=4708ms #40 GET /gaps/user/108 200 738ms 0.5KB state=resumed
+11-23 16:25:13.445 I/flutter (27408): [PERF][http] t=4709ms #44 GET /gaps/user/68 200 739ms 0.5KB state=resumed
+11-23 16:25:14.122 I/flutter (27408): [PERF][lifecycle] t=5387ms inactive
+11-23 16:25:16.056 I/flutter (27408): DEBUG: GPS Status changed to: ServiceStatus.enabled
+11-23 16:25:16.057 I/flutter (27408): DEBUG: [Banner] GPS Status changed to: ServiceStatus.enabled
+11-23 16:25:16.057 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:25:16.074 I/flutter (27408): DEBUG: GPS Status changed to: ServiceStatus.disabled
+11-23 16:25:16.074 I/flutter (27408): DEBUG: [Banner] GPS Status changed to: ServiceStatus.disabled
+11-23 16:25:16.075 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:25:16.123 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:25:16.128 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:25:16.129 I/flutter (27408): DEBUG: [Banner] Location service enabled: true
+11-23 16:25:16.129 I/flutter (27408): DEBUG: [Banner] Requesting current GPS position...
+11-23 16:25:16.142 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: OFF
+11-23 16:25:16.142 I/flutter (27408): DEBUG: [Banner] Location service enabled: false
+11-23 16:25:16.143 I/flutter (27408): DEBUG: [Banner] Location is disabled or permissions denied.
+11-23 16:25:16.157 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: OFF
+11-23 16:25:16.951 I/flutter (27408): DEBUG: GPS Status changed to: ServiceStatus.enabled
+11-23 16:25:16.961 I/flutter (27408): DEBUG: [Banner] GPS Status changed to: ServiceStatus.enabled
+11-23 16:25:16.974 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:25:17.091 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:25:17.094 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:25:17.095 I/flutter (27408): DEBUG: [Banner] Location service enabled: true
+11-23 16:25:17.101 I/flutter (27408): DEBUG: [Banner] Requesting current GPS position...
+11-23 16:25:17.118 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:25:17.164 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:25:18.466 I/flutter (27408): [PERF][lifecycle] t=9731ms resumed
+11-23 16:25:18.534 I/flutter (27408): [PERF][http] t=9799ms #48 GET /open-tables 200 1361ms 175.8KB state=resumed
+11-23 16:25:18.562 I/flutter (27408): [Cache] SQLite: saved 0 open_tables_cache rows (ALL)
+11-23 16:25:18.876 I/flutter (27408): ­ƒôì [Banner] LOCATION DETECTED: Lat: 4.6030015, Long: -74.0646545
+11-23 16:25:18.876 I/flutter (27408): DEBUG: [Banner] Calling updateLocationByCoordinates...
+11-23 16:25:18.892 I/flutter (27408): ­ƒôì [Banner] LOCATION DETECTED: Lat: 4.6030015, Long: -74.0646545
+11-23 16:25:18.893 I/flutter (27408): DEBUG: [Banner] Calling updateLocationByCoordinates...
+11-23 16:25:18.972 I/flutter (27408): [PERF][startup] t=10236ms summary 10s: requests=50 (completed=48 pending=2) bytes=555.6KB tabs=5 (Schedule,Friends,Match,OpenTables,Recommendations)
+11-23 16:25:19.119 I/flutter (27408): [PERF][http] t=10384ms #49 PUT /nearby-friends/user/4/location?latitude=4.6030015&longitude=-74.0646545 200 242ms 0.0KB state=resumed
+11-23 16:25:19.119 I/flutter (27408): DEBUG: [Banner] Nearby friends response count: 0
+11-23 16:25:19.119 I/flutter (27408): DEBUG: [Banner] Locating building from coordinates...
+11-23 16:25:19.184 I/flutter (27408): [PERF][http] t=10449ms #50 PUT /nearby-friends/user/4/location?latitude=4.6030015&longitude=-74.0646545 200 291ms 0.0KB state=resumed
+11-23 16:25:19.184 I/flutter (27408): DEBUG: [Banner] Nearby friends response count: 0
+11-23 16:25:19.184 I/flutter (27408): DEBUG: [Banner] Locating building from coordinates...
+11-23 16:25:19.433 I/flutter (27408): [PERF][http] t=10698ms #51 GET /buildings/locate?latitude=4.6030015&longitude=-74.0646545 200 313ms 0.0KB state=resumed
+11-23 16:25:19.433 I/flutter (27408): [PERF][location] t=10698ms tick gps=2331ms http=2 state=resumed
+11-23 16:25:19.433 I/flutter (27408): DEBUG: [Banner] Located building name: ML
+11-23 16:25:19.442 I/flutter (27408): [Cache] SharedPreferences: saved last_building_name=ML
+11-23 16:25:19.512 I/flutter (27408): [PERF][http] t=10777ms #52 GET /api/notifications/user/4/unread 200 336ms 0.7KB state=resumed
+11-23 16:25:19.532 I/flutter (27408): [PERF][http] t=10797ms #53 GET /buildings/locate?latitude=4.6030015&longitude=-74.0646545 200 347ms 0.0KB state=resumed
+11-23 16:25:19.532 I/flutter (27408): [PERF][location] t=10797ms tick gps=3403ms http=2 state=resumed
+11-23 16:25:19.532 I/flutter (27408): DEBUG: [Banner] Located building name: ML
+11-23 16:25:19.538 I/flutter (27408): [Cache] SharedPreferences: saved last_building_name=ML
+11-23 16:25:20.907 I/flutter (27408): [PERF][http] t=12172ms #54 GET /friendships/user/4/friends 200 321ms 8.8KB state=resumed
+11-23 16:25:21.530 I/flutter (27408): [PERF][http] t=12795ms #55 GET /friendships 200 621ms 127.7KB state=resumed
+11-23 16:25:21.868 I/flutter (27408): [PERF][http] t=13133ms #56 GET /users/106 200 313ms 0.3KB state=resumed
+11-23 16:25:22.112 I/flutter (27408): [PERF][http] t=13376ms #57 GET /users/199 200 241ms 0.3KB state=resumed
+11-23 16:25:22.413 I/flutter (27408): [PERF][http] t=13677ms #58 GET /users/144 200 299ms 0.3KB state=resumed
+11-23 16:25:22.732 I/flutter (27408): [PERF][http] t=13996ms #59 GET /users/137 200 318ms 0.3KB state=resumed
+11-23 16:25:23.257 I/flutter (27408): [PERF][http] t=14522ms #61 GET /gaps/user/92 200 521ms 0.8KB state=resumed
+11-23 16:25:23.284 I/flutter (27408): [PERF][http] t=14548ms #63 GET /gaps/user/58 200 547ms 0.3KB state=resumed
+11-23 16:25:23.284 I/flutter (27408): [PERF][http] t=14549ms #62 GET /gaps/user/146 200 548ms 0.2KB state=resumed
+11-23 16:25:23.287 I/flutter (27408): [PERF][http] t=14552ms #60 GET /gaps/user/94 200 551ms 0.5KB state=resumed
+11-23 16:25:23.294 I/flutter (27408): [PERF][http] t=14559ms #65 GET /gaps/user/57 200 558ms 0.5KB state=resumed
+11-23 16:25:23.295 I/flutter (27408): [PERF][http] t=14560ms #64 GET /gaps/user/111 200 559ms 0.6KB state=resumed
+11-23 16:25:23.296 I/flutter (27408): [PERF][http] t=14561ms #66 GET /gaps/user/72 200 559ms 0.5KB state=resumed
+11-23 16:25:23.297 I/flutter (27408): [PERF][http] t=14562ms #73 GET /gaps/user/107 200 559ms 0.5KB state=resumed
+11-23 16:25:23.298 I/flutter (27408): [PERF][http] t=14562ms #67 GET /gaps/user/83 200 561ms 0.5KB state=resumed
+11-23 16:25:23.310 I/flutter (27408): [PERF][http] t=14574ms #75 GET /gaps/user/39 200 572ms 0.5KB state=resumed
+11-23 16:25:23.310 I/flutter (27408): [PERF][http] t=14575ms #71 GET /gaps/user/80 200 573ms 0.2KB state=resumed
+11-23 16:25:23.311 I/flutter (27408): [PERF][http] t=14576ms #70 GET /gaps/user/9 200 574ms 0.4KB state=resumed
+11-23 16:25:23.312 I/flutter (27408): [PERF][http] t=14577ms #74 GET /gaps/user/109 200 575ms 0.3KB state=resumed
+11-23 16:25:23.313 I/flutter (27408): [PERF][http] t=14578ms #68 GET /gaps/user/53 200 576ms 0.5KB state=resumed
+11-23 16:25:23.314 I/flutter (27408): [PERF][http] t=14579ms #76 GET /gaps/user/52 200 576ms 0.3KB state=resumed
+11-23 16:25:23.315 I/flutter (27408): [PERF][http] t=14580ms #69 GET /gaps/user/47 200 578ms 0.3KB state=resumed
+11-23 16:25:23.339 I/flutter (27408): [PERF][http] t=14604ms #78 GET /gaps/user/2 200 601ms 0.4KB state=resumed
+11-23 16:25:23.340 I/flutter (27408): [PERF][http] t=14605ms #77 GET /gaps/user/169 200 602ms 0.2KB state=resumed
+11-23 16:25:23.341 I/flutter (27408): [PERF][http] t=14606ms #72 GET /gaps/user/133 200 604ms 0.2KB state=resumed
+11-23 16:25:23.396 I/flutter (27408): [PERF][http] t=14660ms #80 GET /gaps/user/155 200 657ms 0.5KB state=resumed
+11-23 16:25:23.403 I/flutter (27408): [PERF][http] t=14668ms #82 GET /gaps/user/178 200 664ms 0.6KB state=resumed
+11-23 16:25:23.411 I/flutter (27408): [PERF][http] t=14675ms #81 GET /gaps/user/108 200 672ms 0.5KB state=resumed
+11-23 16:25:23.412 I/flutter (27408): [PERF][http] t=14677ms #86 GET /gaps/user/78 200 673ms 0.3KB state=resumed
+11-23 16:25:23.414 I/flutter (27408): [PERF][http] t=14679ms #88 GET /gaps/user/19 200 675ms 0.4KB state=resumed
+11-23 16:25:23.419 I/flutter (27408): [PERF][http] t=14684ms #85 GET /gaps/user/68 200 680ms 0.5KB state=resumed
+11-23 16:25:23.420 I/flutter (27408): [PERF][http] t=14685ms #79 GET /gaps/user/87 200 682ms 0.4KB state=resumed
+11-23 16:25:23.423 I/flutter (27408): [PERF][http] t=14688ms #84 GET /gaps/user/61 200 684ms 0.2KB state=resumed
+11-23 16:25:23.424 I/flutter (27408): [PERF][http] t=14689ms #83 GET /gaps/user/21 200 686ms 0.6KB state=resumed
+11-23 16:25:23.439 I/flutter (27408): [PERF][http] t=14704ms #87 GET /gaps/user/143 200 700ms 0.6KB state=resumed
+11-23 16:25:26.476 I/flutter (27408): MISS chat 9 [LRU chats] hits=0 misses=1 size=0/10 expired=0 evicted=0 removed=0
+11-23 16:25:26.480 I/flutter (27408): [PERF][chat] t=17744ms poll afterId=0 state=resumed
+11-23 16:25:26.724 I/flutter (27408): [PERF][http] t=17989ms #89 GET /chats/user/4/with/9?afterId=0 200 244ms 0.0KB state=resumed
+11-23 16:25:29.571 I/flutter (27408): [PERF][http] t=20836ms #90 GET /api/notifications/user/4/unread 200 390ms 0.7KB state=resumed
+11-23 16:25:31.726 I/flutter (27408): [PERF][chat] t=22990ms poll afterId=0 state=resumed
+11-23 16:25:32.167 I/flutter (27408): [PERF][http] t=23432ms #91 GET /chats/user/4/with/9?afterId=0 200 441ms 0.0KB state=resumed
+11-23 16:25:36.726 I/flutter (27408): [PERF][chat] t=27990ms poll afterId=0 state=resumed
+11-23 16:25:37.101 I/flutter (27408): [PERF][http] t=28366ms #92 GET /chats/user/4/with/9?afterId=0 200 374ms 0.0KB state=resumed
+11-23 16:25:39.472 I/flutter (27408): [PERF][http] t=30736ms #93 GET /api/notifications/user/4/unread 200 291ms 0.7KB state=resumed
+11-23 16:25:41.726 I/flutter (27408): [PERF][chat] t=32990ms poll afterId=0 state=resumed
+11-23 16:25:42.130 I/flutter (27408): [PERF][http] t=33395ms #94 GET /chats/user/4/with/9?afterId=0 200 404ms 0.0KB state=resumed
+11-23 16:25:46.725 I/flutter (27408): [PERF][chat] t=37990ms poll afterId=0 state=resumed
+11-23 16:25:47.079 I/flutter (27408): [PERF][http] t=38344ms #95 GET /chats/user/4/with/9?afterId=0 200 353ms 0.0KB state=resumed
+11-23 16:25:49.477 I/flutter (27408): [PERF][http] t=40742ms #96 GET /api/notifications/user/4/unread 200 298ms 0.7KB state=resumed
+11-23 16:25:51.725 I/flutter (27408): [PERF][chat] t=42990ms poll afterId=0 state=resumed
+11-23 16:25:52.119 I/flutter (27408): [PERF][http] t=43384ms #97 GET /chats/user/4/with/9?afterId=0 200 392ms 0.0KB state=resumed
+11-23 16:25:56.725 I/flutter (27408): [PERF][chat] t=47990ms poll afterId=0 state=resumed
+11-23 16:25:57.132 I/flutter (27408): [PERF][http] t=48396ms #98 GET /chats/user/4/with/9?afterId=0 200 406ms 0.0KB state=resumed
+11-23 16:25:59.616 I/flutter (27408): [PERF][http] t=50881ms #99 GET /api/notifications/user/4/unread 200 436ms 0.7KB state=resumed
+11-23 16:26:01.725 I/flutter (27408): [PERF][chat] t=52990ms poll afterId=0 state=resumed
+11-23 16:26:02.212 I/flutter (27408): [PERF][http] t=53476ms #100 GET /chats/user/4/with/9?afterId=0 200 485ms 0.0KB state=resumed
+11-23 16:26:06.726 I/flutter (27408): [PERF][chat] t=57990ms poll afterId=0 state=resumed
+11-23 16:26:07.108 I/flutter (27408): [PERF][http] t=58373ms #101 GET /chats/user/4/with/9?afterId=0 200 382ms 0.0KB state=resumed
+11-23 16:26:08.960 I/flutter (27408): [PERF][sensor] t=60224ms lux events last 60s=0 state=resumed
+11-23 16:26:09.603 I/flutter (27408): [PERF][http] t=60868ms #102 GET /api/notifications/user/4/unread 200 423ms 0.7KB state=resumed
+11-23 16:26:11.726 I/flutter (27408): [PERF][chat] t=62990ms poll afterId=0 state=resumed
+11-23 16:26:12.016 I/flutter (27408): [PERF][http] t=63281ms #103 GET /chats/user/4/with/9?afterId=0 200 289ms 0.0KB state=resumed
+11-23 16:26:13.610 I/flutter (27408): [PERF][lifecycle] t=64875ms inactive
+11-23 16:26:13.978 I/flutter (27408): [PERF][lifecycle] t=65243ms hidden
+11-23 16:26:13.978 I/flutter (27408): [PERF][lifecycle] t=65243ms paused
+11-23 16:26:16.726 I/flutter (27408): [PERF][chat] t=67990ms poll afterId=0 state=paused
+11-23 16:26:17.051 I/flutter (27408): [PERF][http] t=68315ms #104 GET /chats/user/4/with/9?afterId=0 200 324ms 0.0KB state=paused
+11-23 16:26:21.726 I/flutter (27408): [PERF][chat] t=72990ms poll afterId=0 state=paused
+11-23 16:26:22.114 I/flutter (27408): [PERF][http] t=73378ms #105 GET /chats/user/4/with/9?afterId=0 200 387ms 0.0KB state=paused
+11-23 16:26:26.726 I/flutter (27408): [PERF][chat] t=77990ms poll afterId=0 state=paused
+11-23 16:26:27.116 I/flutter (27408): [PERF][http] t=78381ms #106 GET /chats/user/4/with/9?afterId=0 200 389ms 0.0KB state=paused
+11-23 16:26:31.725 I/flutter (27408): [PERF][chat] t=82990ms poll afterId=0 state=paused
+11-23 16:26:32.112 I/flutter (27408): [PERF][http] t=83377ms #107 GET /chats/user/4/with/9?afterId=0 200 386ms 0.0KB state=paused
+11-23 16:26:36.725 I/flutter (27408): [PERF][chat] t=87990ms poll afterId=0 state=paused
+11-23 16:26:37.012 I/flutter (27408): [PERF][http] t=88276ms #108 GET /chats/user/4/with/9?afterId=0 200 285ms 0.0KB state=paused
+11-23 16:26:41.726 I/flutter (27408): [PERF][chat] t=92990ms poll afterId=0 state=paused
+11-23 16:26:42.079 I/flutter (27408): [PERF][http] t=93343ms #109 GET /chats/user/4/with/9?afterId=0 200 352ms 0.0KB state=paused
+11-23 16:26:46.726 I/flutter (27408): [PERF][chat] t=97991ms poll afterId=0 state=paused
+11-23 16:26:47.092 I/flutter (27408): [PERF][http] t=98357ms #110 GET /chats/user/4/with/9?afterId=0 200 365ms 0.0KB state=paused
+11-23 16:26:51.726 I/flutter (27408): [PERF][chat] t=102990ms poll afterId=0 state=paused
+11-23 16:26:52.034 I/flutter (27408): [PERF][http] t=103299ms #111 GET /chats/user/4/with/9?afterId=0 200 307ms 0.0KB state=paused
+11-23 16:26:56.726 I/flutter (27408): [PERF][chat] t=107990ms poll afterId=0 state=paused
+11-23 16:26:57.134 I/flutter (27408): [PERF][http] t=108399ms #112 GET /chats/user/4/with/9?afterId=0 200 407ms 0.0KB state=paused
+11-23 16:27:01.726 I/flutter (27408): [PERF][chat] t=112990ms poll afterId=0 state=paused
+11-23 16:27:02.078 I/flutter (27408): [PERF][http] t=113343ms #113 GET /chats/user/4/with/9?afterId=0 200 351ms 0.0KB state=paused
+11-23 16:27:06.726 I/flutter (27408): [PERF][chat] t=117991ms poll afterId=0 state=paused
+11-23 16:27:07.044 I/flutter (27408): [PERF][http] t=118309ms #114 GET /chats/user/4/with/9?afterId=0 200 317ms 0.0KB state=paused
+11-23 16:27:08.960 I/flutter (27408): [PERF][sensor] t=120224ms lux events last 60s=0 state=paused
+11-23 16:27:09.371 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:27:09.426 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:27:09.432 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:27:09.433 I/flutter (27408): DEBUG: [Banner] Location service enabled: true
+11-23 16:27:09.433 I/flutter (27408): DEBUG: [Banner] Requesting current GPS position...
+11-23 16:27:11.726 I/flutter (27408): [PERF][chat] t=122990ms poll afterId=0 state=paused
+11-23 16:27:12.039 I/flutter (27408): [PERF][http] t=123304ms #115 GET /chats/user/4/with/9?afterId=0 200 312ms 0.0KB state=paused
+11-23 16:27:16.726 I/flutter (27408): [PERF][chat] t=127990ms poll afterId=0 state=paused
+11-23 16:27:17.045 I/flutter (27408): [PERF][http] t=128309ms #116 GET /chats/user/4/with/9?afterId=0 200 318ms 0.0KB state=paused
+11-23 16:27:19.437 I/flutter (27408): ÔØî [Banner] GPS error: TimeoutException after 0:00:10.000000: Future not completed
+11-23 16:27:21.726 I/flutter (27408): [PERF][chat] t=132990ms poll afterId=0 state=paused
+11-23 16:27:22.014 I/flutter (27408): [PERF][http] t=133279ms #117 GET /chats/user/4/with/9?afterId=0 200 287ms 0.0KB state=paused
+11-23 16:27:26.726 I/flutter (27408): [PERF][chat] t=137990ms poll afterId=0 state=paused
+11-23 16:27:27.112 I/flutter (27408): [PERF][http] t=138377ms #118 GET /chats/user/4/with/9?afterId=0 200 385ms 0.0KB state=paused
+11-23 16:27:31.726 I/flutter (27408): [PERF][chat] t=142990ms poll afterId=0 state=paused
+11-23 16:27:32.114 I/flutter (27408): [PERF][http] t=143379ms #119 GET /chats/user/4/with/9?afterId=0 200 387ms 0.0KB state=paused
+11-23 16:27:36.726 I/flutter (27408): [PERF][chat] t=147990ms poll afterId=0 state=paused
+11-23 16:27:37.114 I/flutter (27408): [PERF][http] t=148379ms #120 GET /chats/user/4/with/9?afterId=0 200 387ms 0.0KB state=paused
+11-23 16:27:41.726 I/flutter (27408): [PERF][chat] t=152990ms poll afterId=0 state=paused
+11-23 16:27:42.092 I/flutter (27408): [PERF][http] t=153356ms #121 GET /chats/user/4/with/9?afterId=0 200 364ms 0.0KB state=paused
+11-23 16:27:46.726 I/flutter (27408): [PERF][chat] t=157990ms poll afterId=0 state=paused
+11-23 16:27:47.129 I/flutter (27408): [PERF][http] t=158394ms #122 GET /chats/user/4/with/9?afterId=0 200 403ms 0.0KB state=paused
+11-23 16:27:51.726 I/flutter (27408): [PERF][chat] t=162990ms poll afterId=0 state=paused
+11-23 16:27:52.079 I/flutter (27408): [PERF][http] t=163344ms #123 GET /chats/user/4/with/9?afterId=0 200 352ms 0.0KB state=paused
+11-23 16:27:56.726 I/flutter (27408): [PERF][chat] t=167990ms poll afterId=0 state=paused
+11-23 16:27:57.130 I/flutter (27408): [PERF][http] t=168395ms #124 GET /chats/user/4/with/9?afterId=0 200 403ms 0.0KB state=paused
+11-23 16:28:01.726 I/flutter (27408): [PERF][chat] t=172990ms poll afterId=0 state=paused
+11-23 16:28:02.133 I/flutter (27408): [PERF][http] t=173397ms #125 GET /chats/user/4/with/9?afterId=0 200 406ms 0.0KB state=paused
+11-23 16:28:06.726 I/flutter (27408): [PERF][chat] t=177990ms poll afterId=0 state=paused
+11-23 16:28:07.009 I/flutter (27408): [PERF][http] t=178274ms #126 GET /chats/user/4/with/9?afterId=0 200 282ms 0.0KB state=paused
+11-23 16:28:08.960 I/flutter (27408): [PERF][sensor] t=180224ms lux events last 60s=0 state=paused
+11-23 16:28:11.726 I/flutter (27408): [PERF][chat] t=182990ms poll afterId=0 state=paused
+11-23 16:28:12.057 I/flutter (27408): [PERF][http] t=183321ms #127 GET /chats/user/4/with/9?afterId=0 200 330ms 0.0KB state=paused
+11-23 16:28:16.726 I/flutter (27408): [PERF][chat] t=187990ms poll afterId=0 state=paused
+11-23 16:28:17.712 I/flutter (27408): [PERF][http] t=188977ms #128 GET /chats/user/4/with/9?afterId=0 200 985ms 0.0KB state=paused
+11-23 16:28:21.726 I/flutter (27408): [PERF][chat] t=192990ms poll afterId=0 state=paused
+11-23 16:28:22.045 I/flutter (27408): [PERF][http] t=193310ms #129 GET /chats/user/4/with/9?afterId=0 200 318ms 0.0KB state=paused
+11-23 16:28:26.726 I/flutter (27408): [PERF][chat] t=197990ms poll afterId=0 state=paused
+11-23 16:28:27.110 I/flutter (27408): [PERF][http] t=198375ms #130 GET /chats/user/4/with/9?afterId=0 200 383ms 0.0KB state=paused
+11-23 16:28:31.726 I/flutter (27408): [PERF][chat] t=202990ms poll afterId=0 state=paused
+11-23 16:28:32.026 I/flutter (27408): [PERF][http] t=203290ms #131 GET /chats/user/4/with/9?afterId=0 200 299ms 0.0KB state=paused
+11-23 16:28:36.726 I/flutter (27408): [PERF][chat] t=207990ms poll afterId=0 state=paused
+11-23 16:28:37.096 I/flutter (27408): [PERF][http] t=208361ms #132 GET /chats/user/4/with/9?afterId=0 200 369ms 0.0KB state=paused
+11-23 16:28:41.726 I/flutter (27408): [PERF][chat] t=212991ms poll afterId=0 state=paused
+11-23 16:28:42.099 I/flutter (27408): [PERF][http] t=213364ms #133 GET /chats/user/4/with/9?afterId=0 200 372ms 0.0KB state=paused
+11-23 16:28:46.726 I/flutter (27408): [PERF][chat] t=217990ms poll afterId=0 state=paused
+11-23 16:28:47.090 I/flutter (27408): [PERF][http] t=218354ms #134 GET /chats/user/4/with/9?afterId=0 200 363ms 0.0KB state=paused
+11-23 16:28:51.726 I/flutter (27408): [PERF][chat] t=222990ms poll afterId=0 state=paused
+11-23 16:28:52.092 I/flutter (27408): [PERF][http] t=223357ms #135 GET /chats/user/4/with/9?afterId=0 200 365ms 0.0KB state=paused
+11-23 16:28:56.726 I/flutter (27408): [PERF][chat] t=227990ms poll afterId=0 state=paused
+11-23 16:28:57.155 I/flutter (27408): [PERF][http] t=228420ms #136 GET /chats/user/4/with/9?afterId=0 200 429ms 0.0KB state=paused
+11-23 16:29:01.726 I/flutter (27408): [PERF][chat] t=232990ms poll afterId=0 state=paused
+11-23 16:29:02.054 I/flutter (27408): [PERF][http] t=233319ms #137 GET /chats/user/4/with/9?afterId=0 200 327ms 0.0KB state=paused
+11-23 16:29:06.726 I/flutter (27408): [PERF][chat] t=237990ms poll afterId=0 state=paused
+11-23 16:29:07.041 I/flutter (27408): [PERF][http] t=238305ms #138 GET /chats/user/4/with/9?afterId=0 200 314ms 0.0KB state=paused
+11-23 16:29:08.960 I/flutter (27408): [PERF][sensor] t=240225ms lux events last 60s=0 state=paused
+11-23 16:29:09.371 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:29:09.417 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:29:09.421 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:29:09.422 I/flutter (27408): DEBUG: [Banner] Location service enabled: true
+11-23 16:29:09.422 I/flutter (27408): DEBUG: [Banner] Requesting current GPS position...
+11-23 16:29:11.726 I/flutter (27408): [PERF][chat] t=242990ms poll afterId=0 state=paused
+11-23 16:29:12.073 I/flutter (27408): [PERF][http] t=243338ms #139 GET /chats/user/4/with/9?afterId=0 200 346ms 0.0KB state=paused
+11-23 16:29:16.726 I/flutter (27408): [PERF][chat] t=247990ms poll afterId=0 state=paused
+11-23 16:29:17.061 I/flutter (27408): [PERF][http] t=248326ms #140 GET /chats/user/4/with/9?afterId=0 200 334ms 0.0KB state=paused
+11-23 16:29:19.426 I/flutter (27408): ÔØî [Banner] GPS error: TimeoutException after 0:00:10.000000: Future not completed
+11-23 16:29:21.726 I/flutter (27408): [PERF][chat] t=252990ms poll afterId=0 state=paused
+11-23 16:29:22.113 I/flutter (27408): [PERF][http] t=253377ms #141 GET /chats/user/4/with/9?afterId=0 200 386ms 0.0KB state=paused
+11-23 16:29:26.726 I/flutter (27408): [PERF][chat] t=257991ms poll afterId=0 state=paused
+11-23 16:29:27.112 I/flutter (27408): [PERF][http] t=258377ms #142 GET /chats/user/4/with/9?afterId=0 200 385ms 0.0KB state=paused
+11-23 16:29:31.726 I/flutter (27408): [PERF][chat] t=262990ms poll afterId=0 state=paused
+11-23 16:29:32.115 I/flutter (27408): [PERF][http] t=263379ms #143 GET /chats/user/4/with/9?afterId=0 200 388ms 0.0KB state=paused
+11-23 16:29:36.725 I/flutter (27408): [PERF][chat] t=267990ms poll afterId=0 state=paused
+11-23 16:29:37.112 I/flutter (27408): [PERF][http] t=268377ms #144 GET /chats/user/4/with/9?afterId=0 200 386ms 0.0KB state=paused
+11-23 16:29:41.725 I/flutter (27408): [PERF][chat] t=272990ms poll afterId=0 state=paused
+11-23 16:29:42.012 I/flutter (27408): [PERF][http] t=273277ms #145 GET /chats/user/4/with/9?afterId=0 200 286ms 0.0KB state=paused
+11-23 16:29:46.725 I/flutter (27408): [PERF][chat] t=277990ms poll afterId=0 state=paused
+11-23 16:29:47.092 I/flutter (27408): [PERF][http] t=278356ms #146 GET /chats/user/4/with/9?afterId=0 200 366ms 0.0KB state=paused
+11-23 16:29:51.725 I/flutter (27408): [PERF][chat] t=282990ms poll afterId=0 state=paused
+11-23 16:29:52.166 I/flutter (27408): [PERF][http] t=283431ms #147 GET /chats/user/4/with/9?afterId=0 200 440ms 0.0KB state=paused
+11-23 16:29:56.725 I/flutter (27408): [PERF][chat] t=287990ms poll afterId=0 state=paused
+11-23 16:29:57.127 I/flutter (27408): [PERF][http] t=288392ms #148 GET /chats/user/4/with/9?afterId=0 200 401ms 0.0KB state=paused
+11-23 16:30:01.725 I/flutter (27408): [PERF][chat] t=292990ms poll afterId=0 state=paused
+11-23 16:30:02.094 I/flutter (27408): [PERF][http] t=293358ms #149 GET /chats/user/4/with/9?afterId=0 200 368ms 0.0KB state=paused
+11-23 16:30:06.725 I/flutter (27408): [PERF][chat] t=297990ms poll afterId=0 state=paused
+11-23 16:30:07.091 I/flutter (27408): [PERF][http] t=298356ms #150 GET /chats/user/4/with/9?afterId=0 200 365ms 0.0KB state=paused
+11-23 16:30:08.960 I/flutter (27408): [PERF][sensor] t=300224ms lux events last 60s=0 state=paused
+11-23 16:30:11.725 I/flutter (27408): [PERF][chat] t=302990ms poll afterId=0 state=paused
+11-23 16:30:12.093 I/flutter (27408): [PERF][http] t=303358ms #151 GET /chats/user/4/with/9?afterId=0 200 368ms 0.0KB state=paused
+11-23 16:30:16.725 I/flutter (27408): [PERF][chat] t=307990ms poll afterId=0 state=paused
+11-23 16:30:17.067 I/flutter (27408): [PERF][http] t=308332ms #152 GET /chats/user/4/with/9?afterId=0 200 341ms 0.0KB state=paused
+11-23 16:30:21.725 I/flutter (27408): [PERF][chat] t=312990ms poll afterId=0 state=paused
+11-23 16:30:22.057 I/flutter (27408): [PERF][http] t=313322ms #153 GET /chats/user/4/with/9?afterId=0 200 331ms 0.0KB state=paused
+11-23 16:30:26.725 I/flutter (27408): [PERF][chat] t=317990ms poll afterId=0 state=paused
+11-23 16:30:27.052 I/flutter (27408): [PERF][http] t=318316ms #154 GET /chats/user/4/with/9?afterId=0 200 326ms 0.0KB state=paused
+11-23 16:30:31.725 I/flutter (27408): [PERF][chat] t=322990ms poll afterId=0 state=paused
+11-23 16:30:32.024 I/flutter (27408): [PERF][http] t=323289ms #155 GET /chats/user/4/with/9?afterId=0 200 298ms 0.0KB state=paused
+11-23 16:30:36.725 I/flutter (27408): [PERF][chat] t=327990ms poll afterId=0 state=paused
+11-23 16:30:37.059 I/flutter (27408): [PERF][http] t=328324ms #156 GET /chats/user/4/with/9?afterId=0 200 333ms 0.0KB state=paused
+11-23 16:30:41.725 I/flutter (27408): [PERF][chat] t=332990ms poll afterId=0 state=paused
+11-23 16:30:42.019 I/flutter (27408): [PERF][http] t=333284ms #157 GET /chats/user/4/with/9?afterId=0 200 293ms 0.0KB state=paused
+11-23 16:30:46.725 I/flutter (27408): [PERF][chat] t=337990ms poll afterId=0 state=paused
+11-23 16:30:47.139 I/flutter (27408): [PERF][http] t=338404ms #158 GET /chats/user/4/with/9?afterId=0 200 413ms 0.0KB state=paused
+11-23 16:30:51.725 I/flutter (27408): [PERF][chat] t=342990ms poll afterId=0 state=paused
+11-23 16:30:52.115 I/flutter (27408): [PERF][http] t=343379ms #159 GET /chats/user/4/with/9?afterId=0 200 389ms 0.0KB state=paused
+11-23 16:30:56.725 I/flutter (27408): [PERF][chat] t=347990ms poll afterId=0 state=paused
+11-23 16:30:57.181 I/flutter (27408): [PERF][http] t=348446ms #160 GET /chats/user/4/with/9?afterId=0 200 455ms 0.0KB state=paused
+11-23 16:31:01.725 I/flutter (27408): [PERF][chat] t=352990ms poll afterId=0 state=paused
+11-23 16:31:02.170 I/flutter (27408): [PERF][http] t=353435ms #161 GET /chats/user/4/with/9?afterId=0 200 444ms 0.0KB state=paused
+11-23 16:31:06.725 I/flutter (27408): [PERF][chat] t=357990ms poll afterId=0 state=paused
+11-23 16:31:07.103 I/flutter (27408): [PERF][http] t=358368ms #162 GET /chats/user/4/with/9?afterId=0 200 377ms 0.0KB state=paused
+11-23 16:31:08.960 I/flutter (27408): [PERF][sensor] t=360225ms lux events last 60s=0 state=paused
+11-23 16:31:09.371 I/flutter (27408): DEBUG: [Banner] Starting location update for userId=4...
+11-23 16:31:09.407 I/flutter (27408): DEBUG: [LocationService] GPS Sensor Switch is: ON
+11-23 16:31:09.410 I/flutter (27408): DEBUG: [LocationService] App Permission is: LocationPermission.whileInUse
+11-23 16:31:09.410 I/flutter (27408): DEBUG: [Banner] Location service enabled: true
+11-23 16:31:09.411 I/flutter (27408): DEBUG: [Banner] Requesting current GPS position...
+11-23 16:31:11.725 I/flutter (27408): [PERF][chat] t=362990ms poll afterId=0 state=paused
+11-23 16:31:12.134 I/flutter (27408): [PERF][http] t=363399ms #163 GET /chats/user/4/with/9?afterId=0 200 408ms 0.0KB state=paused
+11-23 16:31:14.423 I/flutter (27408): [PERF][lifecycle] t=365688ms hidden
+11-23 16:31:14.423 I/flutter (27408): [PERF][lifecycle] t=365688ms inactive
+11-23 16:31:14.511 I/flutter (27408): ­ƒôì [Banner] LOCATION DETECTED: Lat: 4.6030015, Long: -74.0646545
+11-23 16:31:14.511 I/flutter (27408): DEBUG: [Banner] Calling updateLocationByCoordinates...
+11-23 16:31:14.554 I/flutter (27408): [PERF][lifecycle] t=365818ms resumed
+11-23 16:31:14.554 I/flutter (27408): [PERF][background] t=365819ms 300s in background: http=61 gpsReads=0 chatPolls=60 luxEvents=0
+11-23 16:31:15.338 I/flutter (27408): [PERF][http] t=366603ms #164 PUT /nearby-friends/user/4/location?latitude=4.6030015&longitude=-74.0646545 200 827ms 0.0KB state=resumed
+11-23 16:31:15.339 I/flutter (27408): DEBUG: [Banner] Nearby friends response count: 0
+11-23 16:31:15.339 I/flutter (27408): DEBUG: [Banner] Locating building from coordinates...
+11-23 16:31:15.689 I/flutter (27408): [PERF][http] t=366954ms #166 POST /app-sessions/user/4 201 1108ms 0.0KB state=resumed
+11-23 16:31:15.693 I/flutter (27408): [PERF][http] t=366958ms #167 GET /analytics/app-open-delay/user/4 200 1107ms 0.5KB state=resumed
+11-23 16:31:15.698 I/flutter (27408): [PERF][http] t=366963ms #165 GET /api/notifications/user/4/unread 200 1118ms 0.7KB state=resumed
+11-23 16:31:15.875 I/flutter (27408): [PERF][http] t=367139ms #168 GET /buildings/locate?latitude=4.6030015&longitude=-74.0646545 200 535ms 0.0KB state=resumed
+11-23 16:31:15.876 I/flutter (27408): [PERF][location] t=367140ms tick gps=6464ms http=2 state=resumed
+11-23 16:31:15.876 I/flutter (27408): DEBUG: [Banner] Located building name: ML
+11-23 16:31:15.890 I/flutter (27408): [Cache] SharedPreferences: saved last_building_name=ML
+11-23 16:31:16.725 I/flutter (27408): [PERF][chat] t=367990ms poll afterId=0 state=resumed
+11-23 16:31:17.079 I/flutter (27408): [PERF][http] t=368343ms #169 GET /chats/user/4/with/9?afterId=0 200 353ms 0.0KB state=resumed
+11-23 16:31:21.725 I/flutter (27408): [PERF][chat] t=372990ms poll afterId=0 state=resumed
+11-23 16:31:22.003 I/flutter (27408): [PERF][http] t=373268ms #170 GET /chats/user/4/with/9?afterId=0 200 277ms 0.0KB state=resumed
+11-23 16:31:24.901 I/flutter (27408): [PERF][http] t=376165ms #171 GET /api/notifications/user/4/unread 200 342ms 0.7KB state=resumed
+11-23 16:31:26.725 I/flutter (27408): [PERF][chat] t=377990ms poll afterId=0 state=resumed
+11-23 16:31:27.270 I/flutter (27408): [PERF][http] t=378535ms #172 GET /chats/user/4/with/9?afterId=0 200 544ms 0.0KB state=resumed
+11-23 16:31:31.725 I/flutter (27408): [PERF][chat] t=382990ms poll afterId=0 state=resumed
+11-23 16:31:32.067 I/flutter (27408): [PERF][http] t=383332ms #173 GET /chats/user/4/with/9?afterId=0 200 341ms 0.0KB state=resumed
+11-23 16:31:35.039 I/flutter (27408): [PERF][http] t=386303ms #174 GET /api/notifications/user/4/unread 200 476ms 0.7KB state=resumed
+11-23 16:31:36.726 I/flutter (27408): [PERF][chat] t=387990ms poll afterId=0 state=resumed
+11-23 16:31:37.066 I/flutter (27408): [PERF][http] t=388331ms #175 GET /chats/user/4/with/9?afterId=0 200 339ms 0.0KB state=resumed
+11-23 16:31:41.725 I/flutter (27408): [PERF][chat] t=392990ms poll afterId=0 state=resumed
+11-23 16:31:42.176 I/flutter (27408): [PERF][http] t=393441ms #176 GET /chats/user/4/with/9?afterId=0 200 450ms 0.0KB state=resumed
+11-23 16:31:44.951 I/flutter (27408): [PERF][http] t=396216ms #177 GET /api/notifications/user/4/unread 200 389ms 0.7KB state=resumed
+11-23 16:31:46.725 I/flutter (27408): [PERF][chat] t=397990ms poll afterId=0 state=resumed

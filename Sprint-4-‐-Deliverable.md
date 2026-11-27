@@ -183,6 +183,8 @@ Sprint 1 questions 1 (about calendar providers) and 9 (about visibility options)
 
 **BQ 14 (Joel Niño)**
 
+<table><tr><td align="center" valign="top"><a href="images/s4-joel-BQ14.png"><img src="images/s4-joel-BQ14.png" width="600"></a><br><sub><b>Image 7</b>. Dashboard, BQ 14 (Type 3). Finished tables that nobody joined, 88.9 % with photo and 20.3 % without photo</sub></td></tr></table>
+
 **BQ 15 (Miguel Cabrera)**
 
 **BQ 16 (Sofía Arias)**
@@ -358,6 +360,8 @@ In the Flutter app, Image 10 was taken on the real test phone and the captures m
 
 #### 4.1.2 Chat with a friend (Joel Niño)
 
+<table><tr><td align="center" valign="top"><a href="images/s4-joel-friends-guide.png"><img src="images/s4-joel-friends-guide.png" width="300"></a><br><sub><b>Image 13</b>. Friends with the guide text "Toca la card de un amigo para abrir su chat" and the chat icon on each card (emulator)</sub></td><td align="center" valign="top"><a href="images/s4-joel-chat.png"><img src="images/s4-joel-chat.png" width="300"></a><br><sub><b>Image 14</b>. Chat with a friend, with the time of each bubble and ✓ when the message reached the server (emulator)</sub></td></tr></table>
+
 #### 4.1.3 Study mode (Miguel Cabrera)
 
 #### 4.1.4 My matches in the Kotlin app (Sofía Arias)
@@ -401,6 +405,21 @@ My matches keeps the whole history of the student and lets them rate each finish
 **Value for the app.** For the student, every meeting has a clear close, there is a history of the people they met and the average they received shows how others see their meetings. For the app, the ratings are the first direct opinion about the quality of the matches. BQ 13 turns them into a decision about the matching algorithm, and they are what the premium tier of the Sprint 1 revenue model needs to show that the matches are good. Showing the rating of the other student only after rating keeps the ratings honest, because nobody rates just to answer the other one.
 
 #### 4.2.2 Chat with friends (Joel Niño)
+
+The chat lets two friends talk inside the app, next to their gaps, to agree on where and when to meet.
+
+| What the student does | What the app and the backend do |
+|---|---|
+| Opens a chat | The student taps the card of a friend in Friends. The chat shows the conversation with the time and the state of each bubble. |
+| Sends a message | A message has up to 500 characters and cannot be empty. It can only go to a friend whose request was accepted, and any other case gets a 422. Each message has a `clientId` made on the phone, and the backend keeps it unique per sender, so a retry gets a 409 and is never saved twice. |
+| Reads the new messages | While the chat is open and online, the app asks every 5 seconds only for the messages after the last one it has (`afterId`), with at most 50 per answer, so every request is small. |
+| A message is refused | The bubble shows ⚠ with the reason and a Retry button, which sends it again with the same `clientId`. |
+
+It is a simple chat on purpose, with no read receipts, no list of conversations and no websockets. Its design is the same as the chat of the Kotlin app (GapFinderFrontEnd-Dart PR #98), so both apps look alike.
+
+**Why we chose it.** Friends and the nearby friends alert already told a student who was free and close, but to agree on the place and the time they had to move to WhatsApp, and a plan could be lost in that step. In Sprint 1 we promised to coordinate without chaotic group chats. A chat with one friend is the smallest piece that closes that step, so we left out groups, read receipts and the list of conversations, and spent the time on making it work without a connection.
+
+**Value for the app.** The student stays in the app from the moment they see that a friend is free until they meet, so more plans start and end inside GapFinder. The chat only works between friends whose request was accepted, so it does not open a door to messages from strangers, which keeps the trust in the app. The time a message takes to reach the server is the data of BQ 17 of the Kotlin subgroup, and the same chat exists in the Kotlin app.
 
 #### 4.2.3 Study mode (Miguel Cabrera)
 
@@ -578,6 +597,16 @@ On the emulator, with more steps of the same flow
 
 ##### Flutter app (Joel Niño)
 
+| What is cached | Key | Maximum entries | Expiry policy | Cleared when |
+|---|---|---|---|---|
+| Messages of a chat | friend id | 10 | `SlidingExpiry` of 5 minutes (every read starts the time again) | Logout |
+
+**Why it fits the chat.** A student moves between Friends and the chats of a few friends, and opening a chat again has to feel instant, like in any messaging app. With the cache the conversation shows at once without reading SQLite or the network. The sliding time is what fits a conversation. A chat that is being read stays in memory as long as it is used, and one that nobody read for 5 minutes is dropped. A fixed time would remove a chat in the middle of a conversation. Showing the saved entry first has no risk of old messages. While the chat is open the polling and every message sent update the same entry, and when the chat opens again the app shows the entry at once and then asks the server only for the messages after the last one it has. A student talks with a few friends at a time, so 10 chats are enough and the memory stays small. The cache only fills when the chat has messages.
+
+The first time the chat is opened it is not in memory (`MISS`) and it is loaded from SQLite and the server. The second time it is in the cache (`HIT`, hits=1, size=1/10) and it shows without loading again.
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-chat_1_caching.png"><img src="images/s4-fn-chat_1_caching.png" width="700"></a><br><sub><b>Image 40</b>. Console of the chat with MISS and then HIT for the chat 58 (size 1/10)</sub></td></tr></table>
+
 ##### Kotlin app (Daniela Martínez)
 
 | What is cached | Repository | Cache key | Time to live | Maximum entries | Cleared when |
@@ -591,6 +620,18 @@ The order to look for the data is memory, then Room and then the network. When a
 #### 4.5.2 Local storage
 
 ##### Flutter app (Joel Niño)
+
+| What is saved | Storage | File |
+|---|---|---|
+| Messages of each chat with their state (sent, pending, failed) | SQLite, table `chat_messages (client_id, server_id, user_id, friend_id, sender_id, content, created_at, status)` | `lib/data/local/joel/chat_message_dao.dart`, `joel_database_module.dart` |
+
+**Why SQLite for the chat.** A chat is a list that grows one message at a time and is always read in order. Each message also changes on its own, because it goes from pending to sent or to failed, so the table is updated row by row by its `client_id`. When an answer of the server brings many messages, they are saved in a batch inside one transaction, which is one write instead of many and never leaves a chat half saved. The `status` column is what lets a pending message survive when the app closes, so after opening the app again the bubble still shows the clock until the queue sends it. The columns `user_id` and `friend_id` keep each conversation and each account apart.
+
+The capture of the chat was taken with the app opened again without internet, and the saved messages are still there.
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-chat_6_local_storage_codigo.png"><img src="images/s4-fn-chat_6_local_storage_codigo.png" width="450"></a><br><sub><b>Image 41</b>. ChatMessageDao with the table chat_messages, saved with db.transaction and batch.insert (ConflictAlgorithm.replace)</sub></td><td align="center" valign="top"><a href="images/s4-fn-chat_3_local_storage.png"><img src="images/s4-fn-chat_3_local_storage.png" width="300"></a><br><sub><b>Image 42</b>. The chat opened again in airplane mode with the messages saved in SQLite</sub></td></tr></table>
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-local_storage_base_de_datos.png"><img src="images/s4-fn-local_storage_base_de_datos.png" width="450"></a><br><sub><b>Image 43</b>. The one SQLite database of the app, gapfinder.db. AppDatabase is a singleton and each module adds its tables when the database opens (openDatabase with onOpen createModuleTables)</sub></td></tr></table>
 
 ##### Kotlin app (Daniela Martínez)
 
@@ -608,6 +649,19 @@ The key is `clientId`, the UUID that the app creates for each message. The same 
 #### 4.5.3 Multi-threading
 
 ##### Flutter app (Joel Niño)
+
+| Tool | Where | What it does |
+|---|---|---|
+| **Isolate** (`compute`) | `mergeChatMessages` in `lib/viewmodels/friends/chat_processing.dart` | It parses the JSON of the new messages, joins them with the saved ones, removes the repeated ones by `clientId` and sorts them |
+| **Future with handlers** (`then`, `catchError` and `whenComplete`) | Sending a message in `ChatViewModel` | The message is sent without waiting, and each handler sets the state of the bubble |
+
+**Why an isolate in the chat.** The merge runs every time the chat opens and on every poll that brings messages, which can be every 5 seconds. That is exactly while the student is typing, so the UI thread has to stay free for the keyboard and the text field. Joining two lists, removing the repeated messages and sorting them is CPU work that does not wait for anything, so it goes to another isolate with `compute`. `mergeChatMessages` is a top level function that only receives simple data (maps and JSON text), because an isolate does not share memory with the app.
+
+**Why a Future with handlers to send.** In a chat the student sends several messages in a row and should never wait for one to send the next. The send is not awaited, so the bubble shows at once. Each result has its own handler. `then` marks the bubble as sent, `catchError` decides between the queue (no network, clock) and failed (the backend refused it, ⚠ with the reason), and `whenComplete` refreshes the screen.
+
+The timers of the chat (the polling) run on the same thread as the UI, so we do not present them as multi-threading.
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-chat_2_multithreading.png"><img src="images/s4-fn-chat_2_multithreading.png" width="450"></a><br><sub><b>Image 44</b>. ChatViewModel with the comment MULTITHREADING JOEL and compute(mergeChatMessages, payload)</sub></td></tr></table>
 
 ##### Kotlin app (Daniela Martínez)
 
@@ -627,6 +681,35 @@ The key is `clientId`, the UUID that the app creates for each message. The same 
 #### 4.5.4 Eventual connectivity
 
 ##### Flutter app (Joel Niño)
+
+| Strategy | Where | Why it fits the chat |
+|---|---|---|
+| **Network falling back to cache** | Messages of a chat | The student needs to read the conversation even without a connection, for example to check where they agreed to meet. |
+| **Cached on network response** | Every message the backend sends | The saved chat always has the last messages the student saw. |
+| **Pending actions queue** (ours) | Send a message | A message written without a connection must not be lost. It waits in the queue with the key `chat_message:<userId>:<clientId>`, so many messages wait in order and each one is sent once. The `clientId` is made on the phone, so a retry is safe and the backend answers 409 to a repeated one. |
+| **Optimistic action** (ours) | The new bubble | The bubble shows at once with a clock, like in any messaging app, and changes to ✓ when it reaches the server. |
+| **Paused check** (ours) | Polling of the chat | Asking every 5 seconds without a connection would only fail and spend battery, so the polling stops and starts again when the connection returns. |
+| **Generic fallback** | Nothing saved | A chat with nothing saved says so with the name of the friend. |
+
+| Scenario | Screen | Strategy | What happens without a connection | Evidence |
+|---|---|---|---|---|
+| Open a chat | Chat | **Network falling back to cache** | The messages saved in SQLite are shown with the banner "No connection · showing saved messages. New ones go out when you're back online". | Image 45, Image 48 |
+| Open a chat with nothing saved | Chat | **Generic fallback** | The screen says "No connection and no saved messages with <name> yet." | |
+| Send a message | Chat | **Pending actions queue** | The message gets a `clientId`, is saved in SQLite as pending, the bubble shows a clock and the action goes to the queue. A message says "No connection: your message will be sent when you're back online". | Image 46, Image 48 |
+| The connection returns | Chat | **Pending actions queue** | The queue sends the message and the bubble changes to sent (✓). | Image 47, Image 49 |
+| The backend refuses a message | Chat | **Pending actions queue** | The bubble changes to failed (⚠) and shows the reason with a Retry button. | |
+| The same message arrives twice | None | **Pending actions queue** | The backend answers 409 for a repeated `clientId`, which counts as sent, so the message is never stored twice. | |
+| New messages while the chat is open | Chat | **Paused check** | The app asks for the messages after the last one it has every 5 seconds, only while the chat is open and online. Without a connection it stops, and it starts again when the connection returns. | |
+
+**Evidence**
+
+On the test phone
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-chat_3_local_storage.png"><img src="images/s4-fn-chat_3_local_storage.png" width="300"></a><br><sub><b>Image 45</b>. The chat opened again in airplane mode. The banner says there is no connection and the three saved messages are still there with ✓</sub></td><td align="center" valign="top"><a href="images/s4-fn-chat_4_eventual_pendiente.png"><img src="images/s4-fn-chat_4_eventual_pendiente.png" width="300"></a><br><sub><b>Image 46</b>. Two messages sent in airplane mode ("Prueba" and "Jajajajaja") with the clock (pending) and "No connection: your message will be sent when you’re back online"</sub></td><td align="center" valign="top"><a href="images/s4-fn-chat_5_eventual_enviado.png"><img src="images/s4-fn-chat_5_eventual_enviado.png" width="300"></a><br><sub><b>Image 47</b>. The Wi Fi came back and the same two messages were sent by themselves, so the clock changed to ✓</sub></td></tr></table>
+
+On the emulator, with more steps of the same flow
+
+<table><tr><td align="center" valign="top"><a href="images/s4-joel-EC1.png"><img src="images/s4-joel-EC1.png" width="300"></a><br><sub><b>Image 48</b>. Chat without connection, with the banner, the two saved messages and the new one with the clock (pending) (emulator)</sub></td><td align="center" valign="top"><a href="images/s4-joel-EC2.png"><img src="images/s4-joel-EC2.png" width="300"></a><br><sub><b>Image 49</b>. The connection came back and "Te escribo sin internet" was sent by itself, so it shows ✓ (emulator)</sub></td></tr></table>
 
 ##### Kotlin app (Daniela Martínez)
 
@@ -689,6 +772,85 @@ The micro-optimizations of the Kotlin app are in section 5.7, with their own way
 
 ### 5.4 Joel Niño, pause the background work when the app is hidden
 
+**From the course.** Topic 12 asks to *use the lifecycle methods well to avoid memory and energy leaks*. It is the example of the class, a location listener that is not released when the app goes to the background and keeps spending battery.
+
+**The problem.** Three things kept working with the app hidden.
+
+| File | What kept running |
+|---|---|
+| `current_location_view_model.dart` | A timer every 2 minutes that reads the GPS with high accuracy and sends 2 requests |
+| `chat_view_model.dart` | The chat asks the server for new messages every 5 seconds |
+| `theme_controller.dart` | The light sensor stays on all the time |
+
+**The change.** The three classes listen to the lifecycle of the app (`AppLifecycleListener`). When the app goes to `paused` or `hidden`, they stop the timer, the polling and the sensor. When it comes back (`resumed`), they start again and update at once, so the student sees the same as before. The chat also does not restart the polling if the network comes back while the app is hidden. (GapFinderFrontEnd-Dart PR #95)
+
+```dart
+// current_location_view_model.dart
+// Micro-optimización (lifecycle): the 2 min timer and the GPS listener stop while the app is in the background
+void handleAppLifecycle(AppLifecycleState state) {
+  if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+    if (_inBackground) return;
+    _inBackground = true;
+    _timer?.cancel();
+    _timer = null;
+    // Cancelled, not paused: a paused broadcast stream would replay the buffered events on resume
+    _serviceStatusSubscription?.cancel();
+    _serviceStatusSubscription = null;
+  } else if (state == AppLifecycleState.resumed && _inBackground) {
+    _inBackground = false;
+    _listenToLocationChanges();
+    _startTimer();
+    updateLocation(); // the banner is up to date at once
+  }
+}
+```
+
+```dart
+// chat_view_model.dart
+// Micro-optimización (lifecycle): the 5 s polling stops while the app is in the background
+void handleAppLifecycle(AppLifecycleState state) {
+  if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+    _inBackground = true;
+    _stopPolling();
+  } else if (state == AppLifecycleState.resumed && _inBackground) {
+    _inBackground = false;
+    if (!_isOffline) {
+      fetchNew(); // new messages at once
+      _startPolling();
+    }
+  }
+}
+```
+
+The light sensor follows the same idea in `theme_controller.dart`. The subscription is cancelled in the background and created again on resume, and the current mode does not change.
+
+**How we measured.** With the session of Mateo we opened Open Tables (so the location runs) and the chat with a friend (so the polling runs). In DevTools we cleared Network and filtered Logging by `PERF`, pressed **Home** and waited 5 minutes without touching the phone. When the app comes back, it prints `[PERF][background]` with what it did while it was hidden, which is the requests that went out (`http`), the GPS reads, the chat polls and the light sensor events.
+
+**Results**
+
+| Metric (≈ 5 min hidden) | c1 | c2 | c3 | Average |
+|---|---|---|---|---|
+| Time in the background, before | 309 s | 304 s | 300 s | 304 s |
+| Time in the background, after | 303 s | 302 s | 307 s | 304 s |
+| `http`, before | 61 | 60 | 61 | **60.7** |
+| `http`, after | 0 | 0 | 0 | **0** |
+| `chatPolls`, before | 61 | 60 | 60 | **60.3** |
+| `chatPolls`, after | 0 | 0 | 0 | **0** |
+| `gpsReads`, before and after | 0 and 0 | 0 and 0 | 0 and 0 | 0 and 0 |
+| `luxEvents`, before and after | 0 and 0 | 0 and 0 | 0 and 0 | 0 and 0 |
+
+`gpsReads` and `luxEvents` were 0 also before the change. In those 5 minutes Android delayed the 2 minute location timer and the light did not change, so the sensor sent no events. The difference shows in `http` and `chatPolls`. Before the change the console had 61, 61 and 60 `[PERF][http]` lines and 61, 60 and 60 `[PERF][chat] poll` lines with `state=paused`, and after the change it had 0 in every run. When the app comes back after the change, it makes 1 chat poll and 1 location update and then the normal polling starts again.
+
+The full lines of the 3 runs are in [before](images/s4-joel-m2-before-logs.txt) and [after](images/s4-joel-m2-after-logs.txt).
+
+<table><tr><td align="center" valign="top"><a href="images/s4-joel-m2-before-logging.png"><img src="images/s4-joel-m2-before-logging.png" width="450"></a><br><sub><b>Image 64</b>. Before, Logging with 309 s in the background, http=61 and chatPolls=61</sub></td><td align="center" valign="top"><a href="images/s4-joel-m2-after-logging.png"><img src="images/s4-joel-m2-after-logging.png" width="450"></a><br><sub><b>Image 65</b>. After, Logging with 303 s in the background, http=0 and chatPolls=0</sub></td></tr></table>
+
+<table><tr><td align="center" valign="top"><a href="images/s4-joel-m2-before-network.png"><img src="images/s4-joel-m2-before-network.png" width="450"></a><br><sub><b>Image 66</b>. Before, Network with the chat asked every 5 s and the notifications every 10 s while the app is hidden</sub></td><td align="center" valign="top"><a href="images/s4-joel-m2-after-network.png"><img src="images/s4-joel-m2-after-network.png" width="450"></a><br><sub><b>Image 67</b>. After, Network with no request between 14:30:55 and 14:36:01 (the app was hidden), and everything starts again when it comes back</sub></td></tr></table>
+
+In the third run after the change some rows answered 403 right when the app came back, followed by `POST /auth/refresh` (200). The session token expired after more than 5 minutes in the background and the app renewed it by itself. It does not change the background count, which is 0.
+
+**Conclusion.** With the app hidden there are no more requests or chat polls. That is about 61 requests and 60 polls fewer every 5 minutes, which saves data, battery and work of the server. When the student comes back, the screens are updated at once.
+
 ### 5.5 Sofía Morato, logos at the size they are drawn
 
 **From the course.** Topic 10 asks to *reduce the size of the APK*, and topic 11 to *remove resources that are not used or weigh too much (bitmaps)*. It is also a case of memory bloat, because one part of the app uses much more memory than it needs.
@@ -750,6 +912,31 @@ The APK numbers of both sides are also in [APK size before and after](images/s4-
 ### 5.6 All the evidence of the measurements
 
 These are all the files of the before and the after of the three micro-optimizations, run by run (c1, c2 and c3). The tables above use the average of these runs. Each run has its console with every `[PERF]` line and its DevTools captures. Click a title to open it.
+
+<details>
+<summary><b>Micro-optimization 2 (Joel Niño), pause the background work when the app is hidden</b></summary>
+
+**Before**
+
+| Run | Logging | Network | Console |
+|---|---|---|---|
+| c1 | <a href="images/s4-ev-joel_m2_antes_c1_logging.png"><img src="images/s4-ev-joel_m2_antes_c1_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_antes_c1_network.png"><img src="images/s4-ev-joel_m2_antes_c1_network.png" width="230"></a> | [c1 console](images/s4-ev-joel_m2_antes_c1_consola.txt) |
+| c2 | <a href="images/s4-ev-joel_m2_antes_c2_logging.png"><img src="images/s4-ev-joel_m2_antes_c2_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_antes_c2_network.png"><img src="images/s4-ev-joel_m2_antes_c2_network.png" width="230"></a> | [c2 console](images/s4-ev-joel_m2_antes_c2_consola.txt) |
+| c3 | <a href="images/s4-ev-joel_m2_antes_c3_logging.png"><img src="images/s4-ev-joel_m2_antes_c3_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_antes_c3_network.png"><img src="images/s4-ev-joel_m2_antes_c3_network.png" width="230"></a> | [c3 console](images/s4-ev-joel_m2_antes_c3_consola.txt) |
+
+Summary of the 3 runs in [the log summary](images/s4-ev-joel_m2_antes_resumen_logs.txt).
+
+**After**
+
+| Run | Logging | Network | Console |
+|---|---|---|---|
+| c1 | <a href="images/s4-ev-joel_m2_despues_c1_logging.png"><img src="images/s4-ev-joel_m2_despues_c1_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_despues_c1_network.png"><img src="images/s4-ev-joel_m2_despues_c1_network.png" width="230"></a> | [c1 console](images/s4-ev-joel_m2_despues_c1_consola.txt) |
+| c2 | <a href="images/s4-ev-joel_m2_despues_c2_logging.png"><img src="images/s4-ev-joel_m2_despues_c2_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_despues_c2_network.png"><img src="images/s4-ev-joel_m2_despues_c2_network.png" width="230"></a> | [c2 console](images/s4-ev-joel_m2_despues_c2_consola.txt) |
+| c3 | <a href="images/s4-ev-joel_m2_despues_c3_logging.png"><img src="images/s4-ev-joel_m2_despues_c3_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_despues_c3_network.png"><img src="images/s4-ev-joel_m2_despues_c3_network.png" width="230"></a> | [c3 console](images/s4-ev-joel_m2_despues_c3_consola.txt) |
+
+Summary of the 3 runs in [the log summary](images/s4-ev-joel_m2_despues_resumen_logs.txt).
+
+</details>
 
 <details>
 <summary><b>Micro-optimization 3 (Sofía Morato), logos at the size they are drawn</b></summary>

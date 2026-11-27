@@ -1,0 +1,36 @@
+joel_m2_despues_c1_consola.txt: 11-24 14:30:57.424 I/flutter ( 6348): [PERF][lifecycle] t=62101ms inactive
+joel_m2_despues_c1_consola.txt: 11-24 14:30:57.833 I/flutter ( 6348): [PERF][lifecycle] t=62509ms hidden
+joel_m2_despues_c1_consola.txt: 11-24 14:30:57.834 I/flutter ( 6348): [PERF][lifecycle] t=62510ms paused
+joel_m2_despues_c1_consola.txt: 11-24 14:31:55.529 I/flutter ( 6348): [PERF][sensor] t=120205ms lux events last 60s=0 state=paused
+joel_m2_despues_c1_consola.txt: 11-24 14:32:55.529 I/flutter ( 6348): [PERF][sensor] t=180205ms lux events last 60s=0 state=paused
+joel_m2_despues_c1_consola.txt: 11-24 14:33:55.529 I/flutter ( 6348): [PERF][sensor] t=240205ms lux events last 60s=0 state=paused
+joel_m2_despues_c1_consola.txt: 11-24 14:34:55.540 I/flutter ( 6348): [PERF][sensor] t=300214ms lux events last 60s=0 state=paused
+joel_m2_despues_c1_consola.txt: 11-24 14:35:55.529 I/flutter ( 6348): [PERF][sensor] t=360205ms lux events last 60s=0 state=paused
+joel_m2_despues_c1_consola.txt: 11-24 14:36:01.002 I/flutter ( 6348): [PERF][lifecycle] t=365678ms hidden
+joel_m2_despues_c1_consola.txt: 11-24 14:36:01.002 I/flutter ( 6348): [PERF][lifecycle] t=365678ms inactive
+joel_m2_despues_c1_consola.txt: 11-24 14:36:01.130 I/flutter ( 6348): [PERF][lifecycle] t=365806ms resumed
+joel_m2_despues_c1_consola.txt: 11-24 14:36:01.130 I/flutter ( 6348): [PERF][background] t=365806ms 303s in background: http=0 gpsReads=0 chatPolls=0 luxEvents=0
+joel_m2_despues_c2_consola.txt: 11-24 14:39:43.889 I/flutter ( 8468): [PERF][lifecycle] t=40460ms inactive
+joel_m2_despues_c2_consola.txt: 11-24 14:39:44.270 I/flutter ( 8468): [PERF][lifecycle] t=40841ms hidden
+joel_m2_despues_c2_consola.txt: 11-24 14:39:44.271 I/flutter ( 8468): [PERF][lifecycle] t=40842ms paused
+joel_m2_despues_c2_consola.txt: 11-24 14:40:03.640 I/flutter ( 8468): [PERF][sensor] t=60211ms lux events last 60s=0 state=paused
+joel_m2_despues_c2_consola.txt: 11-24 14:41:03.640 I/flutter ( 8468): [PERF][sensor] t=120211ms lux events last 60s=0 state=paused
+joel_m2_despues_c2_consola.txt: 11-24 14:42:03.640 I/flutter ( 8468): [PERF][sensor] t=180211ms lux events last 60s=0 state=paused
+joel_m2_despues_c2_consola.txt: 11-24 14:43:03.640 I/flutter ( 8468): [PERF][sensor] t=240211ms lux events last 60s=0 state=paused
+joel_m2_despues_c2_consola.txt: 11-24 14:44:03.640 I/flutter ( 8468): [PERF][sensor] t=300211ms lux events last 60s=0 state=paused
+joel_m2_despues_c2_consola.txt: 11-24 14:44:46.574 I/flutter ( 8468): [PERF][lifecycle] t=343145ms hidden
+joel_m2_despues_c2_consola.txt: 11-24 14:44:46.574 I/flutter ( 8468): [PERF][lifecycle] t=343146ms inactive
+joel_m2_despues_c2_consola.txt: 11-24 14:44:46.661 I/flutter ( 8468): [PERF][lifecycle] t=343232ms resumed
+joel_m2_despues_c2_consola.txt: 11-24 14:44:46.661 I/flutter ( 8468): [PERF][background] t=343232ms 302s in background: http=0 gpsReads=0 chatPolls=0 luxEvents=0
+joel_m2_despues_c3_consola.txt: 11-24 14:48:36.396 I/flutter (11075): [PERF][lifecycle] t=52154ms inactive
+joel_m2_despues_c3_consola.txt: 11-24 14:48:36.783 I/flutter (11075): [PERF][lifecycle] t=52541ms hidden
+joel_m2_despues_c3_consola.txt: 11-24 14:48:36.784 I/flutter (11075): [PERF][lifecycle] t=52542ms paused
+joel_m2_despues_c3_consola.txt: 11-24 14:48:44.453 I/flutter (11075): [PERF][sensor] t=60211ms lux events last 60s=0 state=paused
+joel_m2_despues_c3_consola.txt: 11-24 14:49:44.454 I/flutter (11075): [PERF][sensor] t=120211ms lux events last 60s=0 state=paused
+joel_m2_despues_c3_consola.txt: 11-24 14:50:44.454 I/flutter (11075): [PERF][sensor] t=180212ms lux events last 60s=0 state=paused
+joel_m2_despues_c3_consola.txt: 11-24 14:51:44.454 I/flutter (11075): [PERF][sensor] t=240211ms lux events last 60s=0 state=paused
+joel_m2_despues_c3_consola.txt: 11-24 14:52:44.454 I/flutter (11075): [PERF][sensor] t=300211ms lux events last 60s=0 state=paused
+joel_m2_despues_c3_consola.txt: 11-24 14:53:43.945 I/flutter (11075): [PERF][lifecycle] t=359703ms hidden
+joel_m2_despues_c3_consola.txt: 11-24 14:53:43.946 I/flutter (11075): [PERF][lifecycle] t=359703ms inactive
+joel_m2_despues_c3_consola.txt: 11-24 14:53:44.036 I/flutter (11075): [PERF][lifecycle] t=359794ms resumed
+joel_m2_despues_c3_consola.txt: 11-24 14:53:44.036 I/flutter (11075): [PERF][background] t=359794ms 307s in background: http=0 gpsReads=0 chatPolls=0 luxEvents=0

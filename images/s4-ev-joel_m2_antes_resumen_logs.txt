@@ -1,0 +1,406 @@
+﻿joel_m2_antes_c1_consola.txt: 11-23 15:43:46.523 I/flutter (13165): [PERF][lifecycle] t=37170ms inactive
+joel_m2_antes_c1_consola.txt: 11-23 15:43:50.314 I/flutter (13165): [PERF][lifecycle] t=40961ms resumed
+joel_m2_antes_c1_consola.txt: 11-23 15:45:03.713 I/flutter (13165): [PERF][lifecycle] t=114359ms inactive
+joel_m2_antes_c1_consola.txt: 11-23 15:45:04.086 I/flutter (13165): [PERF][lifecycle] t=114733ms hidden
+joel_m2_antes_c1_consola.txt: 11-23 15:45:04.087 I/flutter (13165): [PERF][lifecycle] t=114733ms paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:08.562 I/flutter (13165): [PERF][chat] t=119208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:08.995 I/flutter (13165): [PERF][http] t=119642ms #151 GET /chats/user/4/with/94?afterId=0 200 433ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:09.568 I/flutter (13165): [PERF][sensor] t=120214ms lux events last 60s=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:13.562 I/flutter (13165): [PERF][chat] t=124208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:13.939 I/flutter (13165): [PERF][http] t=124586ms #152 GET /chats/user/4/with/94?afterId=0 200 376ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:18.562 I/flutter (13165): [PERF][chat] t=129208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:18.962 I/flutter (13165): [PERF][http] t=129608ms #153 GET /chats/user/4/with/94?afterId=0 200 399ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:23.562 I/flutter (13165): [PERF][chat] t=134208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:23.943 I/flutter (13165): [PERF][http] t=134590ms #154 GET /chats/user/4/with/94?afterId=0 200 380ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:28.562 I/flutter (13165): [PERF][chat] t=139208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:30.503 I/flutter (13165): [PERF][http] t=141150ms #155 GET /chats/user/4/with/94?afterId=0 200 1940ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:33.562 I/flutter (13165): [PERF][chat] t=144208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:33.924 I/flutter (13165): [PERF][http] t=144571ms #156 GET /chats/user/4/with/94?afterId=0 200 361ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:38.562 I/flutter (13165): [PERF][chat] t=149208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:38.940 I/flutter (13165): [PERF][http] t=149587ms #157 GET /chats/user/4/with/94?afterId=0 200 377ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:43.563 I/flutter (13165): [PERF][chat] t=154210ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:43.955 I/flutter (13165): [PERF][http] t=154601ms #158 GET /chats/user/4/with/94?afterId=0 200 390ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:48.561 I/flutter (13165): [PERF][chat] t=159208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:48.879 I/flutter (13165): [PERF][http] t=159525ms #159 GET /chats/user/4/with/94?afterId=0 200 316ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:53.562 I/flutter (13165): [PERF][chat] t=164208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:53.923 I/flutter (13165): [PERF][http] t=164570ms #160 GET /chats/user/4/with/94?afterId=0 200 360ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:58.562 I/flutter (13165): [PERF][chat] t=169209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:45:58.919 I/flutter (13165): [PERF][http] t=169566ms #161 GET /chats/user/4/with/94?afterId=0 200 356ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:03.562 I/flutter (13165): [PERF][chat] t=174208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:03.918 I/flutter (13165): [PERF][http] t=174565ms #162 GET /chats/user/4/with/94?afterId=0 200 356ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:08.562 I/flutter (13165): [PERF][chat] t=179209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:08.996 I/flutter (13165): [PERF][http] t=179642ms #163 GET /chats/user/4/with/94?afterId=0 200 432ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:09.568 I/flutter (13165): [PERF][sensor] t=180214ms lux events last 60s=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:13.562 I/flutter (13165): [PERF][chat] t=184208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:13.945 I/flutter (13165): [PERF][http] t=184591ms #164 GET /chats/user/4/with/94?afterId=0 200 382ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:18.562 I/flutter (13165): [PERF][chat] t=189208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:19.069 I/flutter (13165): [PERF][http] t=189716ms #165 GET /chats/user/4/with/94?afterId=0 200 506ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:23.562 I/flutter (13165): [PERF][chat] t=194209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:23.950 I/flutter (13165): [PERF][http] t=194596ms #166 GET /chats/user/4/with/94?afterId=0 200 386ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:28.564 I/flutter (13165): [PERF][chat] t=199210ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:29.000 I/flutter (13165): [PERF][http] t=199647ms #167 GET /chats/user/4/with/94?afterId=0 200 435ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:33.562 I/flutter (13165): [PERF][chat] t=204208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:33.928 I/flutter (13165): [PERF][http] t=204575ms #168 GET /chats/user/4/with/94?afterId=0 200 366ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:38.562 I/flutter (13165): [PERF][chat] t=209209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:38.975 I/flutter (13165): [PERF][http] t=209622ms #169 GET /chats/user/4/with/94?afterId=0 200 412ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:43.562 I/flutter (13165): [PERF][chat] t=214209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:43.916 I/flutter (13165): [PERF][http] t=214562ms #170 GET /chats/user/4/with/94?afterId=0 200 352ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:48.562 I/flutter (13165): [PERF][chat] t=219208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:48.975 I/flutter (13165): [PERF][http] t=219622ms #171 GET /chats/user/4/with/94?afterId=0 200 413ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:53.562 I/flutter (13165): [PERF][chat] t=224208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:53.887 I/flutter (13165): [PERF][http] t=224534ms #172 GET /chats/user/4/with/94?afterId=0 200 324ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:58.562 I/flutter (13165): [PERF][chat] t=229208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:46:58.880 I/flutter (13165): [PERF][http] t=229526ms #173 GET /chats/user/4/with/94?afterId=0 200 317ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:03.563 I/flutter (13165): [PERF][chat] t=234209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:03.903 I/flutter (13165): [PERF][http] t=234550ms #174 GET /chats/user/4/with/94?afterId=0 200 339ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:08.562 I/flutter (13165): [PERF][chat] t=239208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:08.987 I/flutter (13165): [PERF][http] t=239633ms #175 GET /chats/user/4/with/94?afterId=0 200 424ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:09.568 I/flutter (13165): [PERF][sensor] t=240214ms lux events last 60s=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:13.561 I/flutter (13165): [PERF][chat] t=244208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:13.949 I/flutter (13165): [PERF][http] t=244596ms #176 GET /chats/user/4/with/94?afterId=0 200 386ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:18.562 I/flutter (13165): [PERF][chat] t=249208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:18.945 I/flutter (13165): [PERF][http] t=249592ms #177 GET /chats/user/4/with/94?afterId=0 200 383ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:23.562 I/flutter (13165): [PERF][chat] t=254209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:23.887 I/flutter (13165): [PERF][http] t=254534ms #178 GET /chats/user/4/with/94?afterId=0 200 323ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:28.564 I/flutter (13165): [PERF][chat] t=259210ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:28.946 I/flutter (13165): [PERF][http] t=259593ms #179 GET /chats/user/4/with/94?afterId=0 200 382ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:33.562 I/flutter (13165): [PERF][chat] t=264209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:33.946 I/flutter (13165): [PERF][http] t=264593ms #180 GET /chats/user/4/with/94?afterId=0 200 383ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:38.562 I/flutter (13165): [PERF][chat] t=269208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:38.981 I/flutter (13165): [PERF][http] t=269628ms #181 GET /chats/user/4/with/94?afterId=0 200 418ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:43.562 I/flutter (13165): [PERF][chat] t=274208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:43.925 I/flutter (13165): [PERF][http] t=274572ms #182 GET /chats/user/4/with/94?afterId=0 200 362ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:48.561 I/flutter (13165): [PERF][chat] t=279208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:48.924 I/flutter (13165): [PERF][http] t=279570ms #183 GET /chats/user/4/with/94?afterId=0 200 361ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:53.561 I/flutter (13165): [PERF][chat] t=284208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:53.910 I/flutter (13165): [PERF][http] t=284557ms #184 GET /chats/user/4/with/94?afterId=0 200 347ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:58.562 I/flutter (13165): [PERF][chat] t=289208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:47:58.901 I/flutter (13165): [PERF][http] t=289547ms #185 GET /chats/user/4/with/94?afterId=0 200 338ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:03.562 I/flutter (13165): [PERF][chat] t=294208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:03.897 I/flutter (13165): [PERF][http] t=294544ms #186 GET /chats/user/4/with/94?afterId=0 200 334ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:08.562 I/flutter (13165): [PERF][chat] t=299208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:08.888 I/flutter (13165): [PERF][http] t=299534ms #187 GET /chats/user/4/with/94?afterId=0 200 325ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:09.568 I/flutter (13165): [PERF][sensor] t=300214ms lux events last 60s=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:13.562 I/flutter (13165): [PERF][chat] t=304208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:13.946 I/flutter (13165): [PERF][http] t=304593ms #188 GET /chats/user/4/with/94?afterId=0 200 383ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:18.562 I/flutter (13165): [PERF][chat] t=309208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:18.947 I/flutter (13165): [PERF][http] t=309594ms #189 GET /chats/user/4/with/94?afterId=0 200 384ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:23.562 I/flutter (13165): [PERF][chat] t=314209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:23.864 I/flutter (13165): [PERF][http] t=314511ms #190 GET /chats/user/4/with/94?afterId=0 200 301ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:28.562 I/flutter (13165): [PERF][chat] t=319208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:28.929 I/flutter (13165): [PERF][http] t=319576ms #191 GET /chats/user/4/with/94?afterId=0 200 366ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:33.562 I/flutter (13165): [PERF][chat] t=324209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:33.951 I/flutter (13165): [PERF][http] t=324598ms #192 GET /chats/user/4/with/94?afterId=0 200 388ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:38.562 I/flutter (13165): [PERF][chat] t=329208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:39.003 I/flutter (13165): [PERF][http] t=329650ms #193 GET /chats/user/4/with/94?afterId=0 200 441ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:43.562 I/flutter (13165): [PERF][chat] t=334208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:43.999 I/flutter (13165): [PERF][http] t=334646ms #194 GET /chats/user/4/with/94?afterId=0 200 436ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:48.561 I/flutter (13165): [PERF][chat] t=339208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:49.023 I/flutter (13165): [PERF][http] t=339670ms #195 GET /chats/user/4/with/94?afterId=0 200 460ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:53.562 I/flutter (13165): [PERF][chat] t=344209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:53.979 I/flutter (13165): [PERF][http] t=344626ms #196 GET /chats/user/4/with/94?afterId=0 200 416ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:58.562 I/flutter (13165): [PERF][chat] t=349208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:48:58.880 I/flutter (13165): [PERF][http] t=349527ms #197 GET /chats/user/4/with/94?afterId=0 200 317ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:03.562 I/flutter (13165): [PERF][chat] t=354208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:03.910 I/flutter (13165): [PERF][http] t=354556ms #198 GET /chats/user/4/with/94?afterId=0 200 346ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:08.562 I/flutter (13165): [PERF][chat] t=359208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:08.950 I/flutter (13165): [PERF][http] t=359597ms #199 GET /chats/user/4/with/94?afterId=0 200 387ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:09.568 I/flutter (13165): [PERF][sensor] t=360214ms lux events last 60s=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:13.562 I/flutter (13165): [PERF][chat] t=364208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:13.879 I/flutter (13165): [PERF][http] t=364526ms #200 GET /chats/user/4/with/94?afterId=0 200 316ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:18.562 I/flutter (13165): [PERF][chat] t=369208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:18.945 I/flutter (13165): [PERF][http] t=369592ms #201 GET /chats/user/4/with/94?afterId=0 200 382ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:23.562 I/flutter (13165): [PERF][chat] t=374208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:23.947 I/flutter (13165): [PERF][http] t=374594ms #202 GET /chats/user/4/with/94?afterId=0 200 384ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:28.562 I/flutter (13165): [PERF][chat] t=379208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:28.956 I/flutter (13165): [PERF][http] t=379603ms #203 GET /chats/user/4/with/94?afterId=0 200 393ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:33.562 I/flutter (13165): [PERF][chat] t=384208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:33.937 I/flutter (13165): [PERF][http] t=384583ms #204 GET /chats/user/4/with/94?afterId=0 200 373ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:38.562 I/flutter (13165): [PERF][chat] t=389208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:38.938 I/flutter (13165): [PERF][http] t=389585ms #205 GET /chats/user/4/with/94?afterId=0 200 375ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:43.562 I/flutter (13165): [PERF][chat] t=394209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:43.976 I/flutter (13165): [PERF][http] t=394622ms #206 GET /chats/user/4/with/94?afterId=0 200 412ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:48.562 I/flutter (13165): [PERF][chat] t=399208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:48.922 I/flutter (13165): [PERF][http] t=399569ms #207 GET /chats/user/4/with/94?afterId=0 200 359ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:53.562 I/flutter (13165): [PERF][chat] t=404208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:54.000 I/flutter (13165): [PERF][http] t=404647ms #208 GET /chats/user/4/with/94?afterId=0 200 437ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:58.562 I/flutter (13165): [PERF][chat] t=409208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:49:58.969 I/flutter (13165): [PERF][http] t=409615ms #209 GET /chats/user/4/with/94?afterId=0 200 406ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:50:03.562 I/flutter (13165): [PERF][chat] t=414209ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:50:03.883 I/flutter (13165): [PERF][http] t=414530ms #210 GET /chats/user/4/with/94?afterId=0 200 319ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:50:08.562 I/flutter (13165): [PERF][chat] t=419208ms poll afterId=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:50:08.909 I/flutter (13165): [PERF][http] t=419556ms #211 GET /chats/user/4/with/94?afterId=0 200 346ms 0.0KB state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:50:09.567 I/flutter (13165): [PERF][sensor] t=420214ms lux events last 60s=0 state=paused
+joel_m2_antes_c1_consola.txt: 11-23 15:50:12.994 I/flutter (13165): [PERF][lifecycle] t=423641ms hidden
+joel_m2_antes_c1_consola.txt: 11-23 15:50:12.995 I/flutter (13165): [PERF][lifecycle] t=423641ms inactive
+joel_m2_antes_c1_consola.txt: 11-23 15:50:13.089 I/flutter (13165): [PERF][lifecycle] t=423736ms resumed
+joel_m2_antes_c1_consola.txt: 11-23 15:50:13.089 I/flutter (13165): [PERF][background] t=423736ms 309s in background: http=61 gpsReads=0 chatPolls=61 luxEvents=0
+joel_m2_antes_c2_consola.txt: 11-23 15:55:01.320 I/flutter (17030): [PERF][lifecycle] t=41088ms inactive
+joel_m2_antes_c2_consola.txt: 11-23 15:55:06.107 I/flutter (17030): [PERF][lifecycle] t=45875ms resumed
+joel_m2_antes_c2_consola.txt: 11-23 15:55:52.368 I/flutter (17030): [PERF][lifecycle] t=92136ms inactive
+joel_m2_antes_c2_consola.txt: 11-23 15:55:52.746 I/flutter (17030): [PERF][lifecycle] t=92514ms hidden
+joel_m2_antes_c2_consola.txt: 11-23 15:55:52.746 I/flutter (17030): [PERF][lifecycle] t=92514ms paused
+joel_m2_antes_c2_consola.txt: 11-23 15:55:52.791 I/flutter (17030): [PERF][http] t=92559ms #110 GET /chats/user/4/with/94?afterId=0 200 391ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:55:57.401 I/flutter (17030): [PERF][chat] t=97169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:55:57.806 I/flutter (17030): [PERF][http] t=97574ms #111 GET /chats/user/4/with/94?afterId=0 200 404ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:02.400 I/flutter (17030): [PERF][chat] t=102168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:02.774 I/flutter (17030): [PERF][http] t=102542ms #112 GET /chats/user/4/with/94?afterId=0 200 372ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:07.401 I/flutter (17030): [PERF][chat] t=107169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:07.746 I/flutter (17030): [PERF][http] t=107514ms #113 GET /chats/user/4/with/94?afterId=0 200 344ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:12.401 I/flutter (17030): [PERF][chat] t=112168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:12.746 I/flutter (17030): [PERF][http] t=112514ms #114 GET /chats/user/4/with/94?afterId=0 200 344ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:17.401 I/flutter (17030): [PERF][chat] t=117169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:17.747 I/flutter (17030): [PERF][http] t=117515ms #115 GET /chats/user/4/with/94?afterId=0 200 345ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:20.437 I/flutter (17030): [PERF][sensor] t=120204ms lux events last 60s=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:22.401 I/flutter (17030): [PERF][chat] t=122168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:22.813 I/flutter (17030): [PERF][http] t=122581ms #116 GET /chats/user/4/with/94?afterId=0 200 411ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:27.401 I/flutter (17030): [PERF][chat] t=127168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:27.736 I/flutter (17030): [PERF][http] t=127504ms #117 GET /chats/user/4/with/94?afterId=0 200 334ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:32.401 I/flutter (17030): [PERF][chat] t=132168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:32.805 I/flutter (17030): [PERF][http] t=132573ms #118 GET /chats/user/4/with/94?afterId=0 200 403ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:37.401 I/flutter (17030): [PERF][chat] t=137169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:37.854 I/flutter (17030): [PERF][http] t=137622ms #119 GET /chats/user/4/with/94?afterId=0 200 452ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:42.401 I/flutter (17030): [PERF][chat] t=142168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:42.791 I/flutter (17030): [PERF][http] t=142559ms #120 GET /chats/user/4/with/94?afterId=0 200 389ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:47.401 I/flutter (17030): [PERF][chat] t=147169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:47.779 I/flutter (17030): [PERF][http] t=147547ms #121 GET /chats/user/4/with/94?afterId=0 200 377ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:52.401 I/flutter (17030): [PERF][chat] t=152168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:52.869 I/flutter (17030): [PERF][http] t=152637ms #122 GET /chats/user/4/with/94?afterId=0 200 467ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:57.401 I/flutter (17030): [PERF][chat] t=157168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:56:57.783 I/flutter (17030): [PERF][http] t=157551ms #123 GET /chats/user/4/with/94?afterId=0 200 381ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:02.401 I/flutter (17030): [PERF][chat] t=162169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:02.761 I/flutter (17030): [PERF][http] t=162529ms #124 GET /chats/user/4/with/94?afterId=0 200 359ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:07.401 I/flutter (17030): [PERF][chat] t=167169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:07.741 I/flutter (17030): [PERF][http] t=167509ms #125 GET /chats/user/4/with/94?afterId=0 200 339ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:12.401 I/flutter (17030): [PERF][chat] t=172169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:12.795 I/flutter (17030): [PERF][http] t=172563ms #126 GET /chats/user/4/with/94?afterId=0 200 393ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:17.401 I/flutter (17030): [PERF][chat] t=177169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:17.786 I/flutter (17030): [PERF][http] t=177554ms #127 GET /chats/user/4/with/94?afterId=0 200 383ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:20.437 I/flutter (17030): [PERF][sensor] t=180205ms lux events last 60s=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:22.401 I/flutter (17030): [PERF][chat] t=182168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:22.743 I/flutter (17030): [PERF][http] t=182511ms #128 GET /chats/user/4/with/94?afterId=0 200 341ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:27.401 I/flutter (17030): [PERF][chat] t=187169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:27.805 I/flutter (17030): [PERF][http] t=187573ms #129 GET /chats/user/4/with/94?afterId=0 200 402ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:32.401 I/flutter (17030): [PERF][chat] t=192169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:32.722 I/flutter (17030): [PERF][http] t=192490ms #130 GET /chats/user/4/with/94?afterId=0 200 320ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:37.401 I/flutter (17030): [PERF][chat] t=197169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:37.814 I/flutter (17030): [PERF][http] t=197582ms #131 GET /chats/user/4/with/94?afterId=0 200 412ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:42.401 I/flutter (17030): [PERF][chat] t=202169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:42.887 I/flutter (17030): [PERF][http] t=202655ms #132 GET /chats/user/4/with/94?afterId=0 200 485ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:47.401 I/flutter (17030): [PERF][chat] t=207168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:47.781 I/flutter (17030): [PERF][http] t=207549ms #133 GET /chats/user/4/with/94?afterId=0 200 379ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:52.401 I/flutter (17030): [PERF][chat] t=212169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:52.780 I/flutter (17030): [PERF][http] t=212548ms #134 GET /chats/user/4/with/94?afterId=0 200 378ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:57.401 I/flutter (17030): [PERF][chat] t=217169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:57:57.975 I/flutter (17030): [PERF][http] t=217743ms #135 GET /chats/user/4/with/94?afterId=0 200 573ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:02.401 I/flutter (17030): [PERF][chat] t=222168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:02.760 I/flutter (17030): [PERF][http] t=222528ms #136 GET /chats/user/4/with/94?afterId=0 200 358ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:07.401 I/flutter (17030): [PERF][chat] t=227169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:07.810 I/flutter (17030): [PERF][http] t=227578ms #137 GET /chats/user/4/with/94?afterId=0 200 408ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:12.401 I/flutter (17030): [PERF][chat] t=232168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:13.527 I/flutter (17030): [PERF][http] t=233295ms #138 GET /chats/user/4/with/94?afterId=0 200 1125ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:17.401 I/flutter (17030): [PERF][chat] t=237168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:17.731 I/flutter (17030): [PERF][http] t=237499ms #139 GET /chats/user/4/with/94?afterId=0 200 329ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:20.436 I/flutter (17030): [PERF][sensor] t=240204ms lux events last 60s=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:22.401 I/flutter (17030): [PERF][chat] t=242168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:22.732 I/flutter (17030): [PERF][http] t=242500ms #140 GET /chats/user/4/with/94?afterId=0 200 330ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:27.400 I/flutter (17030): [PERF][chat] t=247168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:27.804 I/flutter (17030): [PERF][http] t=247572ms #141 GET /chats/user/4/with/94?afterId=0 200 402ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:32.400 I/flutter (17030): [PERF][chat] t=252168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:32.804 I/flutter (17030): [PERF][http] t=252572ms #142 GET /chats/user/4/with/94?afterId=0 200 402ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:37.401 I/flutter (17030): [PERF][chat] t=257168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:37.804 I/flutter (17030): [PERF][http] t=257572ms #143 GET /chats/user/4/with/94?afterId=0 200 402ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:42.401 I/flutter (17030): [PERF][chat] t=262169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:42.806 I/flutter (17030): [PERF][http] t=262574ms #144 GET /chats/user/4/with/94?afterId=0 200 404ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:47.401 I/flutter (17030): [PERF][chat] t=267169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:47.802 I/flutter (17030): [PERF][http] t=267570ms #145 GET /chats/user/4/with/94?afterId=0 200 400ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:52.401 I/flutter (17030): [PERF][chat] t=272169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:52.835 I/flutter (17030): [PERF][http] t=272603ms #146 GET /chats/user/4/with/94?afterId=0 200 433ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:57.401 I/flutter (17030): [PERF][chat] t=277169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:58:57.781 I/flutter (17030): [PERF][http] t=277549ms #147 GET /chats/user/4/with/94?afterId=0 200 379ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:02.401 I/flutter (17030): [PERF][chat] t=282169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:02.830 I/flutter (17030): [PERF][http] t=282598ms #148 GET /chats/user/4/with/94?afterId=0 200 428ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:07.403 I/flutter (17030): [PERF][chat] t=287170ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:07.749 I/flutter (17030): [PERF][http] t=287517ms #149 GET /chats/user/4/with/94?afterId=0 200 346ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:12.400 I/flutter (17030): [PERF][chat] t=292168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:12.797 I/flutter (17030): [PERF][http] t=292565ms #150 GET /chats/user/4/with/94?afterId=0 200 395ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:17.401 I/flutter (17030): [PERF][chat] t=297168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:17.745 I/flutter (17030): [PERF][http] t=297513ms #151 GET /chats/user/4/with/94?afterId=0 200 343ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:20.437 I/flutter (17030): [PERF][sensor] t=300205ms lux events last 60s=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:22.401 I/flutter (17030): [PERF][chat] t=302168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:22.727 I/flutter (17030): [PERF][http] t=302495ms #152 GET /chats/user/4/with/94?afterId=0 200 325ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:27.401 I/flutter (17030): [PERF][chat] t=307169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:28.903 I/flutter (17030): [PERF][http] t=308671ms #153 GET /chats/user/4/with/94?afterId=0 200 1501ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:32.401 I/flutter (17030): [PERF][chat] t=312169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:32.806 I/flutter (17030): [PERF][http] t=312574ms #154 GET /chats/user/4/with/94?afterId=0 200 404ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:37.401 I/flutter (17030): [PERF][chat] t=317169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:37.771 I/flutter (17030): [PERF][http] t=317539ms #155 GET /chats/user/4/with/94?afterId=0 200 369ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:42.401 I/flutter (17030): [PERF][chat] t=322169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:42.747 I/flutter (17030): [PERF][http] t=322514ms #156 GET /chats/user/4/with/94?afterId=0 200 344ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:47.401 I/flutter (17030): [PERF][chat] t=327169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:47.795 I/flutter (17030): [PERF][http] t=327563ms #157 GET /chats/user/4/with/94?afterId=0 200 393ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:52.400 I/flutter (17030): [PERF][chat] t=332168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:52.797 I/flutter (17030): [PERF][http] t=332565ms #158 GET /chats/user/4/with/94?afterId=0 200 395ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:57.401 I/flutter (17030): [PERF][chat] t=337169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 15:59:57.805 I/flutter (17030): [PERF][http] t=337573ms #159 GET /chats/user/4/with/94?afterId=0 200 403ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:02.401 I/flutter (17030): [PERF][chat] t=342169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:02.778 I/flutter (17030): [PERF][http] t=342546ms #160 GET /chats/user/4/with/94?afterId=0 200 376ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:07.400 I/flutter (17030): [PERF][chat] t=347168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:07.777 I/flutter (17030): [PERF][http] t=347545ms #161 GET /chats/user/4/with/94?afterId=0 200 376ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:12.401 I/flutter (17030): [PERF][chat] t=352168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:12.759 I/flutter (17030): [PERF][http] t=352527ms #162 GET /chats/user/4/with/94?afterId=0 200 358ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:17.401 I/flutter (17030): [PERF][chat] t=357168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:17.733 I/flutter (17030): [PERF][http] t=357501ms #163 GET /chats/user/4/with/94?afterId=0 200 331ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:20.437 I/flutter (17030): [PERF][sensor] t=360204ms lux events last 60s=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:22.401 I/flutter (17030): [PERF][chat] t=362168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:22.773 I/flutter (17030): [PERF][http] t=362541ms #164 GET /chats/user/4/with/94?afterId=0 200 371ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:27.401 I/flutter (17030): [PERF][chat] t=367169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:27.778 I/flutter (17030): [PERF][http] t=367545ms #165 GET /chats/user/4/with/94?afterId=0 200 375ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:32.401 I/flutter (17030): [PERF][chat] t=372168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:32.943 I/flutter (17030): [PERF][http] t=372710ms #166 GET /chats/user/4/with/94?afterId=0 200 541ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:37.401 I/flutter (17030): [PERF][chat] t=377169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:37.861 I/flutter (17030): [PERF][http] t=377629ms #167 GET /chats/user/4/with/94?afterId=0 200 459ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:42.401 I/flutter (17030): [PERF][chat] t=382169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:42.763 I/flutter (17030): [PERF][http] t=382531ms #168 GET /chats/user/4/with/94?afterId=0 200 361ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:47.401 I/flutter (17030): [PERF][chat] t=387169ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:47.890 I/flutter (17030): [PERF][http] t=387658ms #169 GET /chats/user/4/with/94?afterId=0 200 488ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:52.401 I/flutter (17030): [PERF][chat] t=392168ms poll afterId=0 state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:52.800 I/flutter (17030): [PERF][http] t=392568ms #170 GET /chats/user/4/with/94?afterId=0 200 398ms 0.0KB state=paused
+joel_m2_antes_c2_consola.txt: 11-23 16:00:57.058 I/flutter (17030): [PERF][lifecycle] t=396826ms hidden
+joel_m2_antes_c2_consola.txt: 11-23 16:00:57.059 I/flutter (17030): [PERF][lifecycle] t=396827ms inactive
+joel_m2_antes_c2_consola.txt: 11-23 16:00:57.147 I/flutter (17030): [PERF][lifecycle] t=396915ms resumed
+joel_m2_antes_c2_consola.txt: 11-23 16:00:57.147 I/flutter (17030): [PERF][background] t=396915ms 304s in background: http=60 gpsReads=0 chatPolls=60 luxEvents=0
+joel_m2_antes_c3_consola.txt: 11-23 16:25:14.122 I/flutter (27408): [PERF][lifecycle] t=5387ms inactive
+joel_m2_antes_c3_consola.txt: 11-23 16:25:18.466 I/flutter (27408): [PERF][lifecycle] t=9731ms resumed
+joel_m2_antes_c3_consola.txt: 11-23 16:26:13.610 I/flutter (27408): [PERF][lifecycle] t=64875ms inactive
+joel_m2_antes_c3_consola.txt: 11-23 16:26:13.978 I/flutter (27408): [PERF][lifecycle] t=65243ms hidden
+joel_m2_antes_c3_consola.txt: 11-23 16:26:13.978 I/flutter (27408): [PERF][lifecycle] t=65243ms paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:16.726 I/flutter (27408): [PERF][chat] t=67990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:17.051 I/flutter (27408): [PERF][http] t=68315ms #104 GET /chats/user/4/with/9?afterId=0 200 324ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:21.726 I/flutter (27408): [PERF][chat] t=72990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:22.114 I/flutter (27408): [PERF][http] t=73378ms #105 GET /chats/user/4/with/9?afterId=0 200 387ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:26.726 I/flutter (27408): [PERF][chat] t=77990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:27.116 I/flutter (27408): [PERF][http] t=78381ms #106 GET /chats/user/4/with/9?afterId=0 200 389ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:31.725 I/flutter (27408): [PERF][chat] t=82990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:32.112 I/flutter (27408): [PERF][http] t=83377ms #107 GET /chats/user/4/with/9?afterId=0 200 386ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:36.725 I/flutter (27408): [PERF][chat] t=87990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:37.012 I/flutter (27408): [PERF][http] t=88276ms #108 GET /chats/user/4/with/9?afterId=0 200 285ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:41.726 I/flutter (27408): [PERF][chat] t=92990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:42.079 I/flutter (27408): [PERF][http] t=93343ms #109 GET /chats/user/4/with/9?afterId=0 200 352ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:46.726 I/flutter (27408): [PERF][chat] t=97991ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:47.092 I/flutter (27408): [PERF][http] t=98357ms #110 GET /chats/user/4/with/9?afterId=0 200 365ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:51.726 I/flutter (27408): [PERF][chat] t=102990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:52.034 I/flutter (27408): [PERF][http] t=103299ms #111 GET /chats/user/4/with/9?afterId=0 200 307ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:56.726 I/flutter (27408): [PERF][chat] t=107990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:26:57.134 I/flutter (27408): [PERF][http] t=108399ms #112 GET /chats/user/4/with/9?afterId=0 200 407ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:01.726 I/flutter (27408): [PERF][chat] t=112990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:02.078 I/flutter (27408): [PERF][http] t=113343ms #113 GET /chats/user/4/with/9?afterId=0 200 351ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:06.726 I/flutter (27408): [PERF][chat] t=117991ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:07.044 I/flutter (27408): [PERF][http] t=118309ms #114 GET /chats/user/4/with/9?afterId=0 200 317ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:08.960 I/flutter (27408): [PERF][sensor] t=120224ms lux events last 60s=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:11.726 I/flutter (27408): [PERF][chat] t=122990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:12.039 I/flutter (27408): [PERF][http] t=123304ms #115 GET /chats/user/4/with/9?afterId=0 200 312ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:16.726 I/flutter (27408): [PERF][chat] t=127990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:17.045 I/flutter (27408): [PERF][http] t=128309ms #116 GET /chats/user/4/with/9?afterId=0 200 318ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:21.726 I/flutter (27408): [PERF][chat] t=132990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:22.014 I/flutter (27408): [PERF][http] t=133279ms #117 GET /chats/user/4/with/9?afterId=0 200 287ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:26.726 I/flutter (27408): [PERF][chat] t=137990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:27.112 I/flutter (27408): [PERF][http] t=138377ms #118 GET /chats/user/4/with/9?afterId=0 200 385ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:31.726 I/flutter (27408): [PERF][chat] t=142990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:32.114 I/flutter (27408): [PERF][http] t=143379ms #119 GET /chats/user/4/with/9?afterId=0 200 387ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:36.726 I/flutter (27408): [PERF][chat] t=147990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:37.114 I/flutter (27408): [PERF][http] t=148379ms #120 GET /chats/user/4/with/9?afterId=0 200 387ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:41.726 I/flutter (27408): [PERF][chat] t=152990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:42.092 I/flutter (27408): [PERF][http] t=153356ms #121 GET /chats/user/4/with/9?afterId=0 200 364ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:46.726 I/flutter (27408): [PERF][chat] t=157990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:47.129 I/flutter (27408): [PERF][http] t=158394ms #122 GET /chats/user/4/with/9?afterId=0 200 403ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:51.726 I/flutter (27408): [PERF][chat] t=162990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:52.079 I/flutter (27408): [PERF][http] t=163344ms #123 GET /chats/user/4/with/9?afterId=0 200 352ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:56.726 I/flutter (27408): [PERF][chat] t=167990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:27:57.130 I/flutter (27408): [PERF][http] t=168395ms #124 GET /chats/user/4/with/9?afterId=0 200 403ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:01.726 I/flutter (27408): [PERF][chat] t=172990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:02.133 I/flutter (27408): [PERF][http] t=173397ms #125 GET /chats/user/4/with/9?afterId=0 200 406ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:06.726 I/flutter (27408): [PERF][chat] t=177990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:07.009 I/flutter (27408): [PERF][http] t=178274ms #126 GET /chats/user/4/with/9?afterId=0 200 282ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:08.960 I/flutter (27408): [PERF][sensor] t=180224ms lux events last 60s=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:11.726 I/flutter (27408): [PERF][chat] t=182990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:12.057 I/flutter (27408): [PERF][http] t=183321ms #127 GET /chats/user/4/with/9?afterId=0 200 330ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:16.726 I/flutter (27408): [PERF][chat] t=187990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:17.712 I/flutter (27408): [PERF][http] t=188977ms #128 GET /chats/user/4/with/9?afterId=0 200 985ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:21.726 I/flutter (27408): [PERF][chat] t=192990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:22.045 I/flutter (27408): [PERF][http] t=193310ms #129 GET /chats/user/4/with/9?afterId=0 200 318ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:26.726 I/flutter (27408): [PERF][chat] t=197990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:27.110 I/flutter (27408): [PERF][http] t=198375ms #130 GET /chats/user/4/with/9?afterId=0 200 383ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:31.726 I/flutter (27408): [PERF][chat] t=202990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:32.026 I/flutter (27408): [PERF][http] t=203290ms #131 GET /chats/user/4/with/9?afterId=0 200 299ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:36.726 I/flutter (27408): [PERF][chat] t=207990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:37.096 I/flutter (27408): [PERF][http] t=208361ms #132 GET /chats/user/4/with/9?afterId=0 200 369ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:41.726 I/flutter (27408): [PERF][chat] t=212991ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:42.099 I/flutter (27408): [PERF][http] t=213364ms #133 GET /chats/user/4/with/9?afterId=0 200 372ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:46.726 I/flutter (27408): [PERF][chat] t=217990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:47.090 I/flutter (27408): [PERF][http] t=218354ms #134 GET /chats/user/4/with/9?afterId=0 200 363ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:51.726 I/flutter (27408): [PERF][chat] t=222990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:52.092 I/flutter (27408): [PERF][http] t=223357ms #135 GET /chats/user/4/with/9?afterId=0 200 365ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:56.726 I/flutter (27408): [PERF][chat] t=227990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:28:57.155 I/flutter (27408): [PERF][http] t=228420ms #136 GET /chats/user/4/with/9?afterId=0 200 429ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:01.726 I/flutter (27408): [PERF][chat] t=232990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:02.054 I/flutter (27408): [PERF][http] t=233319ms #137 GET /chats/user/4/with/9?afterId=0 200 327ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:06.726 I/flutter (27408): [PERF][chat] t=237990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:07.041 I/flutter (27408): [PERF][http] t=238305ms #138 GET /chats/user/4/with/9?afterId=0 200 314ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:08.960 I/flutter (27408): [PERF][sensor] t=240225ms lux events last 60s=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:11.726 I/flutter (27408): [PERF][chat] t=242990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:12.073 I/flutter (27408): [PERF][http] t=243338ms #139 GET /chats/user/4/with/9?afterId=0 200 346ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:16.726 I/flutter (27408): [PERF][chat] t=247990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:17.061 I/flutter (27408): [PERF][http] t=248326ms #140 GET /chats/user/4/with/9?afterId=0 200 334ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:21.726 I/flutter (27408): [PERF][chat] t=252990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:22.113 I/flutter (27408): [PERF][http] t=253377ms #141 GET /chats/user/4/with/9?afterId=0 200 386ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:26.726 I/flutter (27408): [PERF][chat] t=257991ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:27.112 I/flutter (27408): [PERF][http] t=258377ms #142 GET /chats/user/4/with/9?afterId=0 200 385ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:31.726 I/flutter (27408): [PERF][chat] t=262990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:32.115 I/flutter (27408): [PERF][http] t=263379ms #143 GET /chats/user/4/with/9?afterId=0 200 388ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:36.725 I/flutter (27408): [PERF][chat] t=267990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:37.112 I/flutter (27408): [PERF][http] t=268377ms #144 GET /chats/user/4/with/9?afterId=0 200 386ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:41.725 I/flutter (27408): [PERF][chat] t=272990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:42.012 I/flutter (27408): [PERF][http] t=273277ms #145 GET /chats/user/4/with/9?afterId=0 200 286ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:46.725 I/flutter (27408): [PERF][chat] t=277990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:47.092 I/flutter (27408): [PERF][http] t=278356ms #146 GET /chats/user/4/with/9?afterId=0 200 366ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:51.725 I/flutter (27408): [PERF][chat] t=282990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:52.166 I/flutter (27408): [PERF][http] t=283431ms #147 GET /chats/user/4/with/9?afterId=0 200 440ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:56.725 I/flutter (27408): [PERF][chat] t=287990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:29:57.127 I/flutter (27408): [PERF][http] t=288392ms #148 GET /chats/user/4/with/9?afterId=0 200 401ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:01.725 I/flutter (27408): [PERF][chat] t=292990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:02.094 I/flutter (27408): [PERF][http] t=293358ms #149 GET /chats/user/4/with/9?afterId=0 200 368ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:06.725 I/flutter (27408): [PERF][chat] t=297990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:07.091 I/flutter (27408): [PERF][http] t=298356ms #150 GET /chats/user/4/with/9?afterId=0 200 365ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:08.960 I/flutter (27408): [PERF][sensor] t=300224ms lux events last 60s=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:11.725 I/flutter (27408): [PERF][chat] t=302990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:12.093 I/flutter (27408): [PERF][http] t=303358ms #151 GET /chats/user/4/with/9?afterId=0 200 368ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:16.725 I/flutter (27408): [PERF][chat] t=307990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:17.067 I/flutter (27408): [PERF][http] t=308332ms #152 GET /chats/user/4/with/9?afterId=0 200 341ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:21.725 I/flutter (27408): [PERF][chat] t=312990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:22.057 I/flutter (27408): [PERF][http] t=313322ms #153 GET /chats/user/4/with/9?afterId=0 200 331ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:26.725 I/flutter (27408): [PERF][chat] t=317990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:27.052 I/flutter (27408): [PERF][http] t=318316ms #154 GET /chats/user/4/with/9?afterId=0 200 326ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:31.725 I/flutter (27408): [PERF][chat] t=322990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:32.024 I/flutter (27408): [PERF][http] t=323289ms #155 GET /chats/user/4/with/9?afterId=0 200 298ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:36.725 I/flutter (27408): [PERF][chat] t=327990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:37.059 I/flutter (27408): [PERF][http] t=328324ms #156 GET /chats/user/4/with/9?afterId=0 200 333ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:41.725 I/flutter (27408): [PERF][chat] t=332990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:42.019 I/flutter (27408): [PERF][http] t=333284ms #157 GET /chats/user/4/with/9?afterId=0 200 293ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:46.725 I/flutter (27408): [PERF][chat] t=337990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:47.139 I/flutter (27408): [PERF][http] t=338404ms #158 GET /chats/user/4/with/9?afterId=0 200 413ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:51.725 I/flutter (27408): [PERF][chat] t=342990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:52.115 I/flutter (27408): [PERF][http] t=343379ms #159 GET /chats/user/4/with/9?afterId=0 200 389ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:56.725 I/flutter (27408): [PERF][chat] t=347990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:30:57.181 I/flutter (27408): [PERF][http] t=348446ms #160 GET /chats/user/4/with/9?afterId=0 200 455ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:01.725 I/flutter (27408): [PERF][chat] t=352990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:02.170 I/flutter (27408): [PERF][http] t=353435ms #161 GET /chats/user/4/with/9?afterId=0 200 444ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:06.725 I/flutter (27408): [PERF][chat] t=357990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:07.103 I/flutter (27408): [PERF][http] t=358368ms #162 GET /chats/user/4/with/9?afterId=0 200 377ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:08.960 I/flutter (27408): [PERF][sensor] t=360225ms lux events last 60s=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:11.725 I/flutter (27408): [PERF][chat] t=362990ms poll afterId=0 state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:12.134 I/flutter (27408): [PERF][http] t=363399ms #163 GET /chats/user/4/with/9?afterId=0 200 408ms 0.0KB state=paused
+joel_m2_antes_c3_consola.txt: 11-23 16:31:14.423 I/flutter (27408): [PERF][lifecycle] t=365688ms hidden
+joel_m2_antes_c3_consola.txt: 11-23 16:31:14.423 I/flutter (27408): [PERF][lifecycle] t=365688ms inactive
+joel_m2_antes_c3_consola.txt: 11-23 16:31:14.554 I/flutter (27408): [PERF][lifecycle] t=365818ms resumed
+joel_m2_antes_c3_consola.txt: 11-23 16:31:14.554 I/flutter (27408): [PERF][background] t=365819ms 300s in background: http=61 gpsReads=0 chatPolls=60 luxEvents=0
