@@ -1,0 +1,15 @@
+APK size analysis (flutter build apk --release --analyze-size --target-platform android-arm64)
+
+Before: see s4-sofia-m3-before-appsize.png (DevTools App Size)
+  assets/flutter_assets/assets/images: 1.1 MB
+    logo_gap_finder.png: 769.9 KB
+    logo_sin_fondo.png: 372.4 KB
+
+After (despues/micro3-sofia/sofia_m3_despues_apk_analisis.json)
+  assets/flutter_assets/assets/images: 90220 bytes (88.1 KB)
+    logo_gap_finder.png: 66077 bytes (64.5 KB)
+    logo_sin_fondo.png: 24143 bytes (23.6 KB)
+
+Files on disk (assets/images)
+  logo_gap_finder.png: 788414 bytes before, 66077 bytes after (1254x1254 px -> 330x330 px)
+  logo_sin_fondo.png: 381340 bytes before, 24143 bytes after (1254x1254 px -> 240x240 px)

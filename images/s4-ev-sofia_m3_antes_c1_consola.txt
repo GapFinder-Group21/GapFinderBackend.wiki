@@ -1,0 +1,101 @@
+﻿--------- beginning of main
+11-23 14:27:54.735 I/flutter (28246): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+11-23 14:27:54.744 I/flutter (28246): The Dart VM service is listening on http://127.0.0.1:33835/w7m28D13ZuQ=/
+11-23 14:27:54.942 I/flutter (28246): [PERF][startup] t=0ms main start
+11-23 14:27:55.223 I/flutter (28246): [PERF][startup] t=281ms first frame
+11-23 14:27:55.408 I/flutter (28246): [PERF][images] t=466ms imageCache=0.0MB images=0 live=0 (after Welcome)
+11-23 14:27:55.519 I/flutter (28246): [PERF][images] t=577ms logo_gap_finder.png decoded 1254x1254 = 6.29MB (drawn 110x110)
+11-23 14:28:05.224 I/flutter (28246): [PERF][startup] t=10282ms summary 10s: requests=0 (completed=0 pending=0) bytes=0.0KB tabs=0 ()
+11-23 14:28:55.199 I/flutter (28246): [PERF][sensor] t=60257ms lux events last 60s=0 state=resumed
+11-23 14:29:55.199 I/flutter (28246): [PERF][sensor] t=120257ms lux events last 60s=0 state=resumed
+11-23 14:30:21.635 I/flutter (28246): [PERF][tab] t=146693ms Schedule created
+11-23 14:30:21.643 I/flutter (28246): [PERF][tab] t=146702ms Friends created
+11-23 14:30:21.648 I/flutter (28246): [PERF][tab] t=146706ms Match created
+11-23 14:30:21.650 I/flutter (28246): [PERF][tab] t=146709ms OpenTables created
+11-23 14:30:21.652 I/flutter (28246): [PERF][tab] t=146710ms Recommendations created
+11-23 14:30:21.685 I/flutter (28246): [PERF][images] t=146744ms imageCache=6.3MB images=1 live=1 (after Main)
+11-23 14:30:21.765 I/flutter (28246): [PERF][images] t=146823ms logo_sin_fondo.png (match button) decoded 1254x1254 = 6.29MB (drawn 80x80)
+11-23 14:30:21.765 I/flutter (28246): [PERF][images] t=146824ms logo_sin_fondo.png (bottom bar) decoded 1254x1254 = 6.29MB (drawn 40x40)
+11-23 14:30:21.790 I/flutter (28246): [PERF][tab] t=146848ms LocationBanner created
+11-23 14:30:21.790 I/flutter (28246): DEBUG: [Banner] Starting location update for userId=4...
+11-23 14:30:21.931 I/flutter (28246): DEBUG: [LocationService] GPS Sensor Switch is: OFF
+11-23 14:30:21.940 I/flutter (28246): DEBUG: [LocationService] GPS Sensor Switch is: OFF
+11-23 14:30:21.940 I/flutter (28246): DEBUG: [Banner] Location service enabled: false
+11-23 14:30:21.940 I/flutter (28246): DEBUG: [Banner] Location is disabled or permissions denied.
+11-23 14:30:22.138 I/flutter (28246): [PERF][http] t=147196ms #1 GET /users/4 200 529ms 0.3KB state=resumed
+11-23 14:30:22.159 I/flutter (28246): [PERF][http] t=147217ms #2 GET /api/notifications/user/4/unread 200 379ms 0.7KB state=resumed
+11-23 14:30:22.229 I/flutter (28246): [PERF][http] t=147287ms #3 POST /app-sessions/user/4 201 447ms 0.0KB state=resumed
+11-23 14:30:22.327 I/flutter (28246): [PERF][http] t=147385ms #6 GET /gaps/user/4 200 543ms 0.5KB state=resumed
+11-23 14:30:22.347 I/flutter (28246): [PERF][http] t=147406ms #7 GET /recommendations/user/4/open-tables 200 489ms 0.1KB state=resumed
+11-23 14:30:22.348 I/flutter (28246): REC userId=4 status=200 body={"favoriteBuildingId":6,"favoriteBuildingName":"Cafeter├¡a","totalMinutes":108.0,"openTables":[]}
+11-23 14:30:22.349 I/flutter (28246): [Cache] Hive: saved last_4 with 0 tables
+11-23 14:30:22.404 I/flutter (28246): [PERF][http] t=147462ms #4 POST /gaps/user/4/generate-week 201 621ms 0.5KB state=resumed
+11-23 14:30:22.492 I/flutter (28246): [PERF][http] t=147550ms #5 GET /friendships/user/4/friends 200 708ms 8.8KB state=resumed
+11-23 14:30:22.819 I/flutter (28246): [PERF][http] t=147877ms #10 GET /gaps/user/4 200 403ms 0.5KB state=resumed
+11-23 14:30:22.826 I/flutter (28246): [PERF][http] t=147884ms #9 GET /class-blocks/user/4 200 411ms 1.6KB state=resumed
+11-23 14:30:22.827 I/flutter (28246): ScheduleViewModel sends the work from isolate: main
+11-23 14:30:22.866 I/flutter (28246): [Cache] SQLite: saved 13 class_blocks and 6 gaps
+11-23 14:30:22.881 I/flutter (28246): processSchedule runs in isolate: _RemoteRunner._remoteExecute
+11-23 14:30:23.016 I/flutter (28246): [PERF][http] t=148074ms #8 GET /matches/user/4 200 687ms 49.7KB state=resumed
+11-23 14:30:23.024 I/flutter (28246): ­ƒöô [MatchMainScreen] Gap 5643 has no accepted or completed match.
+11-23 14:30:23.025 I/flutter (28246): FALLO modo estudio [LRU modo estudio] hits=0 misses=1 size=0/4 expired=0 evicted=0 removed=0
+11-23 14:30:23.047 I/flutter (28246): FALLO modo estudio [LRU modo estudio] hits=0 misses=2 size=0/4 expired=0 evicted=0 removed=0
+11-23 14:30:23.337 I/flutter (28246): [PERF][http] t=148395ms #12 GET /analytics/app-open-delay/user/4 200 420ms 0.5KB state=resumed
+11-23 14:30:23.494 I/flutter (28246): [PERF][http] t=148552ms #11 GET /friendships 200 1000ms 127.7KB state=resumed
+11-23 14:30:23.827 I/flutter (28246): [PERF][http] t=148885ms #13 GET /users/106 200 307ms 0.3KB state=resumed
+11-23 14:30:24.179 I/flutter (28246): [PERF][http] t=149237ms #14 GET /users/199 200 351ms 0.3KB state=resumed
+11-23 14:30:24.638 I/flutter (28246): [PERF][http] t=149696ms #15 GET /users/144 200 457ms 0.3KB state=resumed
+11-23 14:30:25.011 I/flutter (28246): [PERF][http] t=150069ms #16 GET /users/137 200 372ms 0.3KB state=resumed
+11-23 14:30:25.647 I/flutter (28246): [PERF][http] t=150705ms #18 GET /gaps/user/92 200 630ms 0.8KB state=resumed
+11-23 14:30:25.650 I/flutter (28246): [PERF][http] t=150708ms #27 GET /gaps/user/9 200 631ms 0.4KB state=resumed
+11-23 14:30:25.651 I/flutter (28246): [PERF][http] t=150709ms #20 GET /gaps/user/58 200 634ms 0.3KB state=resumed
+11-23 14:30:25.698 I/flutter (28246): [PERF][http] t=150756ms #25 GET /gaps/user/53 200 679ms 0.5KB state=resumed
+11-23 14:30:25.764 I/flutter (28246): [PERF][http] t=150822ms #22 GET /gaps/user/57 200 746ms 0.5KB state=resumed
+11-23 14:30:25.800 I/flutter (28246): [PERF][http] t=150858ms #19 GET /gaps/user/146 200 783ms 0.2KB state=resumed
+11-23 14:30:25.804 I/flutter (28246): [PERF][http] t=150862ms #26 GET /gaps/user/47 200 785ms 0.3KB state=resumed
+11-23 14:30:25.807 I/flutter (28246): [PERF][http] t=150865ms #29 GET /gaps/user/133 200 787ms 0.2KB state=resumed
+11-23 14:30:25.817 I/flutter (28246): [PERF][http] t=150875ms #21 GET /gaps/user/111 200 799ms 0.6KB state=resumed
+11-23 14:30:25.827 I/flutter (28246): [PERF][http] t=150885ms #35 GET /gaps/user/2 200 806ms 0.4KB state=resumed
+11-23 14:30:25.833 I/flutter (28246): [PERF][http] t=150891ms #33 GET /gaps/user/52 200 813ms 0.3KB state=resumed
+11-23 14:30:25.835 I/flutter (28246): [PERF][http] t=150893ms #31 GET /gaps/user/109 200 815ms 0.3KB state=resumed
+11-23 14:30:25.837 I/flutter (28246): [PERF][http] t=150895ms #32 GET /gaps/user/39 200 817ms 0.5KB state=resumed
+11-23 14:30:25.881 I/flutter (28246): [PERF][http] t=150939ms #24 GET /gaps/user/83 200 863ms 0.5KB state=resumed
+11-23 14:30:25.887 I/flutter (28246): [PERF][http] t=150945ms #28 GET /gaps/user/80 200 868ms 0.2KB state=resumed
+11-23 14:30:25.889 I/flutter (28246): [PERF][http] t=150947ms #37 GET /gaps/user/155 200 868ms 0.5KB state=resumed
+11-23 14:30:25.892 I/flutter (28246): [PERF][http] t=150950ms #38 GET /gaps/user/108 200 870ms 0.5KB state=resumed
+11-23 14:30:25.894 I/flutter (28246): [PERF][http] t=150952ms #43 GET /gaps/user/78 200 871ms 0.3KB state=resumed
+11-23 14:30:25.901 I/flutter (28246): [PERF][http] t=150959ms #44 GET /gaps/user/143 200 878ms 0.6KB state=resumed
+11-23 14:30:25.903 I/flutter (28246): [PERF][http] t=150961ms #40 GET /gaps/user/21 200 881ms 0.6KB state=resumed
+11-23 14:30:25.905 I/flutter (28246): [PERF][http] t=150963ms #41 GET /gaps/user/61 200 883ms 0.2KB state=resumed
+11-23 14:30:25.909 I/flutter (28246): [PERF][http] t=150967ms #23 GET /gaps/user/72 200 891ms 0.5KB state=resumed
+11-23 14:30:25.917 I/flutter (28246): [PERF][http] t=150975ms #30 GET /gaps/user/107 200 897ms 0.5KB state=resumed
+11-23 14:30:25.918 I/flutter (28246): [PERF][http] t=150976ms #36 GET /gaps/user/87 200 897ms 0.4KB state=resumed
+11-23 14:30:25.922 I/flutter (28246): [PERF][http] t=150980ms #34 GET /gaps/user/169 200 901ms 0.2KB state=resumed
+11-23 14:30:25.924 I/flutter (28246): [PERF][http] t=150982ms #39 GET /gaps/user/178 200 902ms 0.6KB state=resumed
+11-23 14:30:25.926 I/flutter (28246): [PERF][http] t=150984ms #45 GET /gaps/user/19 200 902ms 0.4KB state=resumed
+11-23 14:30:25.927 I/flutter (28246): [PERF][http] t=150985ms #17 GET /gaps/user/94 200 911ms 0.5KB state=resumed
+11-23 14:30:25.929 I/flutter (28246): [PERF][http] t=150987ms #42 GET /gaps/user/68 200 906ms 0.5KB state=resumed
+11-23 14:30:31.965 I/flutter (28246): [PERF][http] t=157023ms #46 GET /api/notifications/user/4/unread 200 324ms 0.7KB state=resumed
+11-23 14:30:41.973 I/flutter (28246): [PERF][http] t=167030ms #47 GET /api/notifications/user/4/unread 200 331ms 0.7KB state=resumed
+11-23 14:30:52.046 I/flutter (28246): [PERF][http] t=177104ms #48 GET /api/notifications/user/4/unread 200 406ms 0.7KB state=resumed
+11-23 14:30:55.198 I/flutter (28246): [PERF][sensor] t=180256ms lux events last 60s=0 state=resumed
+11-23 14:31:02.121 I/flutter (28246): [PERF][http] t=187179ms #49 GET /api/notifications/user/4/unread 200 480ms 0.7KB state=resumed
+11-23 14:31:12.033 I/flutter (28246): [PERF][http] t=197091ms #50 GET /api/notifications/user/4/unread 200 391ms 0.7KB state=resumed
+11-23 14:31:22.041 I/flutter (28246): [PERF][http] t=207099ms #51 GET /api/notifications/user/4/unread 200 401ms 0.7KB state=resumed
+11-23 14:31:32.042 I/flutter (28246): [PERF][http] t=217100ms #52 GET /api/notifications/user/4/unread 200 403ms 0.7KB state=resumed
+11-23 14:31:41.988 I/flutter (28246): [PERF][http] t=227046ms #53 GET /api/notifications/user/4/unread 200 347ms 0.7KB state=resumed
+11-23 14:31:52.019 I/flutter (28246): [PERF][http] t=237077ms #54 GET /api/notifications/user/4/unread 200 380ms 0.7KB state=resumed
+11-23 14:31:55.198 I/flutter (28246): [PERF][sensor] t=240256ms lux events last 60s=0 state=resumed
+11-23 14:32:01.682 I/flutter (28246): [PERF][images] t=246740ms imageCache=14.0MB images=6 live=5 (after Match)
+11-23 14:32:02.103 I/flutter (28246): [PERF][http] t=247161ms #55 GET /api/notifications/user/4/unread 200 466ms 0.7KB state=resumed
+11-23 14:32:02.130 I/flutter (28246): [PERF][http] t=247188ms #56 GET /gaps/user/4 200 455ms 0.5KB state=resumed
+11-23 14:32:02.762 I/flutter (28246): [PERF][http] t=247820ms #57 GET /matches/user/4 200 631ms 49.7KB state=resumed
+11-23 14:32:02.776 I/flutter (28246): ­ƒöô [MatchMainScreen] Gap 5643 has no accepted or completed match.
+11-23 14:32:02.776 I/flutter (28246): ACIERTO modo estudio [LRU modo estudio] hits=1 misses=2 size=1/4 expired=0 evicted=0 removed=0
+11-23 14:32:12.076 I/flutter (28246): [PERF][http] t=257134ms #58 GET /api/notifications/user/4/unread 200 437ms 0.7KB state=resumed
+11-23 14:32:21.796 I/flutter (28246): DEBUG: [Banner] Starting location update for userId=4...
+11-23 14:32:21.811 I/flutter (28246): DEBUG: [LocationService] GPS Sensor Switch is: OFF
+11-23 14:32:21.811 I/flutter (28246): DEBUG: [Banner] Location service enabled: false
+11-23 14:32:21.811 I/flutter (28246): DEBUG: [Banner] Location is disabled or permissions denied.
+11-23 14:32:22.022 I/flutter (28246): [PERF][http] t=267080ms #59 GET /api/notifications/user/4/unread 200 377ms 0.7KB state=resumed
+11-23 14:32:32.042 I/flutter (28246): [PERF][http] t=277100ms #60 GET /api/notifications/user/4/unread 200 402ms 0.7KB state=resumed

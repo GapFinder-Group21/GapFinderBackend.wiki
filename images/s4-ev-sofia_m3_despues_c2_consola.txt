@@ -1,0 +1,40 @@
+﻿--------- beginning of main
+11-24 12:42:32.055 I/flutter (23769): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+11-24 12:42:32.057 I/flutter (23769): The Dart VM service is listening on http://127.0.0.1:33637/vclmLmtZSWM=/
+11-24 12:42:32.220 I/flutter (23769): [PERF][startup] t=0ms main start
+11-24 12:42:32.427 I/flutter (23769): [PERF][startup] t=207ms first frame
+11-24 12:42:32.584 I/flutter (23769): [PERF][images] t=364ms imageCache=0.0MB images=0 live=0 (after Welcome)
+11-24 12:42:32.671 I/flutter (23769): [PERF][images] t=451ms logo_gap_finder.png decoded 206x206 = 0.17MB (drawn 110x110)
+11-24 12:42:42.429 I/flutter (23769): [PERF][startup] t=10209ms summary 10s: requests=0 (completed=0 pending=0) bytes=0.0KB tabs=0 ()
+11-24 12:43:32.415 I/flutter (23769): [PERF][sensor] t=60194ms lux events last 60s=0 state=resumed
+11-24 12:44:09.392 I/flutter (23769): [PERF][tab] t=97172ms Schedule created
+11-24 12:44:09.406 I/flutter (23769): [PERF][images] t=97186ms imageCache=0.2MB images=1 live=1 (after Main)
+11-24 12:44:09.428 I/flutter (23769): [PERF][images] t=97208ms logo_sin_fondo.png (bottom bar) decoded 75x75 = 0.02MB (drawn 40x40)
+11-24 12:44:09.760 I/flutter (23769): [PERF][http] t=97540ms #1 GET /users/4 200 399ms 0.3KB state=resumed
+11-24 12:44:09.841 I/flutter (23769): [PERF][http] t=97621ms #2 GET /api/notifications/user/4/unread 200 399ms 0.7KB state=resumed
+11-24 12:44:09.864 I/flutter (23769): [PERF][http] t=97644ms #3 POST /app-sessions/user/4 201 421ms 0.0KB state=resumed
+11-24 12:44:09.865 I/flutter (23769): [PERF][http] t=97645ms #4 POST /gaps/user/4/generate-week 201 421ms 0.5KB state=resumed
+11-24 12:44:10.175 I/flutter (23769): [PERF][http] t=97955ms #6 GET /gaps/user/4 200 300ms 0.5KB state=resumed
+11-24 12:44:10.180 I/flutter (23769): [PERF][http] t=97960ms #5 GET /class-blocks/user/4 200 305ms 1.6KB state=resumed
+11-24 12:44:10.181 I/flutter (23769): ScheduleViewModel sends the work from isolate: main
+11-24 12:44:10.214 I/flutter (23769): [Cache] SQLite: saved 13 class_blocks and 6 gaps
+11-24 12:44:10.338 I/flutter (23769): processSchedule runs in isolate: _RemoteRunner._remoteExecute
+11-24 12:44:10.715 I/flutter (23769): [PERF][http] t=98494ms #7 GET /analytics/app-open-delay/user/4 200 341ms 0.5KB state=resumed
+11-24 12:44:19.691 I/flutter (23769): [PERF][http] t=107471ms #8 GET /api/notifications/user/4/unread 200 291ms 0.7KB state=resumed
+11-24 12:44:29.710 I/flutter (23769): [PERF][http] t=117489ms #9 GET /api/notifications/user/4/unread 200 310ms 0.7KB state=resumed
+11-24 12:44:32.414 I/flutter (23769): [PERF][sensor] t=120194ms lux events last 60s=0 state=resumed
+11-24 12:44:39.691 I/flutter (23769): [PERF][http] t=127471ms #10 GET /api/notifications/user/4/unread 200 292ms 0.7KB state=resumed
+11-24 12:44:49.716 I/flutter (23769): [PERF][http] t=137496ms #11 GET /api/notifications/user/4/unread 200 319ms 0.7KB state=resumed
+11-24 12:44:52.949 I/flutter (23769): [PERF][tab] t=140729ms Match created
+11-24 12:44:52.968 I/flutter (23769): [PERF][images] t=140748ms imageCache=0.2MB images=2 live=2 (after Match)
+11-24 12:44:52.983 I/flutter (23769): [PERF][images] t=140763ms logo_sin_fondo.png (match button) decoded 150x150 = 0.09MB (drawn 80x80)
+11-24 12:44:53.246 I/flutter (23769): [PERF][http] t=141026ms #12 GET /gaps/user/4 200 274ms 0.5KB state=resumed
+11-24 12:44:53.743 I/flutter (23769): [PERF][http] t=141523ms #13 GET /matches/user/4 200 495ms 49.7KB state=resumed
+11-24 12:44:53.752 I/flutter (23769): ­ƒöô [MatchMainScreen] Gap 5645 has no accepted or completed match.
+11-24 12:44:53.752 I/flutter (23769): FALLO modo estudio [LRU modo estudio] hits=0 misses=1 size=0/4 expired=0 evicted=0 removed=0
+11-24 12:44:53.768 I/flutter (23769): FALLO modo estudio [LRU modo estudio] hits=0 misses=2 size=0/4 expired=0 evicted=0 removed=0
+11-24 12:44:59.700 I/flutter (23769): [PERF][http] t=147480ms #14 GET /api/notifications/user/4/unread 200 299ms 0.7KB state=resumed
+11-24 12:45:09.725 I/flutter (23769): [PERF][http] t=157505ms #15 GET /api/notifications/user/4/unread 200 324ms 0.7KB state=resumed
+11-24 12:45:19.704 I/flutter (23769): [PERF][http] t=167484ms #16 GET /api/notifications/user/4/unread 200 300ms 0.7KB state=resumed
+11-24 12:45:29.711 I/flutter (23769): [PERF][http] t=177490ms #17 GET /api/notifications/user/4/unread 200 307ms 0.7KB state=resumed
+11-24 12:45:32.417 I/flutter (23769): [PERF][sensor] t=180196ms lux events last 60s=0 state=resumed
