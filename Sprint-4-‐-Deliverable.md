@@ -1161,7 +1161,7 @@ App Size of the APK in [the App Size capture](images/s4-ev-sofia_m3_despues_apps
 
 #### 5.7.1 Sofía Arias
 
-**How it was measured.** The numbers below were taken on an Android emulator (Medium Phone API 37, software GPU) with `dumpsys gfxinfo` (frames drawn and janky frames) and `/proc/<pid>/stat` (CPU time), alternating the version before and after, 3 runs each. They are an estimate, because the profiler measurement on a real phone (Android Studio Profiler) is still to be added, and a software GPU changes the frame times, so only the differences that are large and repeat in every run are reported.
+**How it was measured.** The numbers below were taken on an Android emulator (Medium Phone API 37, software GPU) with `dumpsys gfxinfo` (frames drawn and janky frames) and `/proc/<pid>/stat` (CPU time), alternating the version before and after, 3 runs each. Sofía Arias did not have access to a physical Android phone, so the Android Studio Profiler on a real device could not be used and these numbers are an estimate, not a measurement on a phone. A software GPU changes the frame times, so only the differences that are large and repeat in every run are reported, and they are not compared with the ones of the Flutter app.
 
 **Micro-optimization 1. Compose each Home tab on its first visit (PR #66)**
 
@@ -1189,7 +1189,7 @@ The cold start time (`am start -W`) did not change (about 1.1 s in both versions
 |---|---|---|
 | Janky frames | 75.7 % / 68.3 % / 84.2 % | 39.3 % / 47.3 % / 31.4 % |
 
-The initial load of the tab did not change, and the median and the 99th percentile of the frame time did not improve on the emulator, so this one has to be confirmed on a real phone. The 30 tables were fake and only existed in temporary builds used for the measurement.
+The initial load of the tab did not change, and the median and the 99th percentile of the frame time did not improve on the emulator, so only the drop in janky frames can be claimed for this change. The 30 tables were fake and only existed in temporary builds used for the measurement.
 
 **Candidates that were measured and not submitted**
 
@@ -1198,7 +1198,7 @@ The initial load of the tab did not change, and the median and the 99th percenti
 | Pause the location check while the app is in the background | Nothing to gain, because Android already freezes the app in the background and the loop did not run (0 checks in 7 minutes before the change). |
 | Open `SessionVault` (encrypted preferences) off the main thread at startup | Cold start identical on the emulator (about 1166 ms before and after), where the Keystore is software. It could matter on a phone with a hardware Keystore, so it was not submitted until it is measured there (issue #60). |
 
-The pull requests #66 and #64 of the Kotlin repository are still open.
+The pull requests #66 and #64 of the Kotlin repository are merged into `main`.
 
 #### 5.7.2 Daniela Martínez
 
