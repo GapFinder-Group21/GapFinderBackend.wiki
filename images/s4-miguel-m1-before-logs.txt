@@ -1,0 +1,21 @@
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:00.728 I/flutter ( 4286): [PERF][tab] t=379ms Schedule created
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:00.731 I/flutter ( 4286): [PERF][tab] t=382ms Friends created
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:00.749 I/flutter ( 4286): [PERF][tab] t=400ms Match created
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:00.759 I/flutter ( 4286): [PERF][tab] t=411ms OpenTables created
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:00.766 I/flutter ( 4286): [PERF][tab] t=417ms Recommendations created
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:00.923 I/flutter ( 4286): [PERF][tab] t=574ms LocationBanner created
+miguel_m1_antes_c1_consola.txt: 11-23 15:13:10.574 I/flutter ( 4286): [PERF][startup] t=10226ms summary 10s: requests=43 (completed=43 pending=0) bytes=203.4KB tabs=5 (Schedule,Friends,Match,OpenTables,Recommendations)
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:07.463 I/flutter ( 5581): [PERF][tab] t=417ms Schedule created
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:07.465 I/flutter ( 5581): [PERF][tab] t=419ms Friends created
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:07.473 I/flutter ( 5581): [PERF][tab] t=427ms Match created
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:07.476 I/flutter ( 5581): [PERF][tab] t=430ms OpenTables created
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:07.479 I/flutter ( 5581): [PERF][tab] t=433ms Recommendations created
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:07.617 I/flutter ( 5581): [PERF][tab] t=571ms LocationBanner created
+miguel_m1_antes_c2_consola.txt: 11-23 15:17:17.266 I/flutter ( 5581): [PERF][startup] t=10220ms summary 10s: requests=43 (completed=43 pending=0) bytes=203.4KB tabs=5 (Schedule,Friends,Match,OpenTables,Recommendations)
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:43.556 I/flutter ( 7295): [PERF][tab] t=386ms Schedule created
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:43.558 I/flutter ( 7295): [PERF][tab] t=389ms Friends created
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:43.569 I/flutter ( 7295): [PERF][tab] t=399ms Match created
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:43.576 I/flutter ( 7295): [PERF][tab] t=407ms OpenTables created
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:43.581 I/flutter ( 7295): [PERF][tab] t=411ms Recommendations created
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:43.709 I/flutter ( 7295): [PERF][tab] t=539ms LocationBanner created
+miguel_m1_antes_c3_consola.txt: 11-23 15:21:53.367 I/flutter ( 7295): [PERF][startup] t=10197ms summary 10s: requests=43 (completed=43 pending=0) bytes=203.4KB tabs=5 (Schedule,Friends,Match,OpenTables,Recommendations)

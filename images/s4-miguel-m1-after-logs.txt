@@ -1,0 +1,6 @@
+miguel_m1_despues_c1_consola.txt: 11-24 13:08:30.310 I/flutter (27678): [PERF][tab] t=384ms Schedule created
+miguel_m1_despues_c1_consola.txt: 11-24 13:08:40.137 I/flutter (27678): [PERF][startup] t=10211ms summary 10s: requests=5 (completed=5 pending=0) bytes=3.4KB tabs=1 (Schedule)
+miguel_m1_despues_c2_consola.txt: 11-24 13:24:07.350 I/flutter (  526): [PERF][tab] t=477ms Schedule created
+miguel_m1_despues_c2_consola.txt: 11-24 13:24:17.109 I/flutter (  526): [PERF][startup] t=10236ms summary 10s: requests=5 (completed=5 pending=0) bytes=3.4KB tabs=1 (Schedule)
+miguel_m1_despues_c3_consola.txt: 11-24 13:27:22.819 I/flutter ( 1874): [PERF][tab] t=375ms Schedule created
+miguel_m1_despues_c3_consola.txt: 11-24 13:27:32.659 I/flutter ( 1874): [PERF][startup] t=10216ms summary 10s: requests=5 (completed=5 pending=0) bytes=3.4KB tabs=1 (Schedule)

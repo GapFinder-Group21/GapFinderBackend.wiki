@@ -129,6 +129,7 @@ The Open Tables tab showed a box that said "Campus Map Placeholder". It was not 
 
 <table><tr><td align="center" valign="top"><a href="images/s4-opentables-without-map.png"><img src="images/s4-opentables-without-map.png" width="260"></a><br><sub><b>Image 5</b>. Open Tables without the map placeholder</sub></td></tr></table>
 
+
 ---
 
 ## 2. Business Questions
@@ -186,6 +187,10 @@ Sprint 1 questions 1 (about calendar providers) and 9 (about visibility options)
 <table><tr><td align="center" valign="top"><a href="images/s4-joel-BQ14.png"><img src="images/s4-joel-BQ14.png" width="600"></a><br><sub><b>Image 7</b>. Dashboard, BQ 14 (Type 3). Finished tables that nobody joined, 88.9 % with photo and 20.3 % without photo</sub></td></tr></table>
 
 **BQ 15 (Miguel Cabrera)**
+
+<table><tr><td align="center" valign="top"><a href="images/s4-miguel-BQ15.png"><img src="images/s4-miguel-BQ15.png" width="600"></a><br><sub><b>Image 8</b>. Dashboard, BQ 15 (Type 3). Gaps with study mode per duration range</sub></td></tr></table>
+
+The captures are from the demo server, whose data comes from the seed students. The database of the server was created before the study periods existed, and the seed only runs on a new database, so BQ 15 shows 0 % in every range there. On a new database the seed adds study periods in every range.
 
 **BQ 16 (Sofía Arias)**
 
@@ -364,6 +369,8 @@ In the Flutter app, Image 10 was taken on the real test phone and the captures m
 
 #### 4.1.3 Study mode (Miguel Cabrera)
 
+<table><tr><td align="center" valign="top"><a href="images/s4-miguel-study-mode.png"><img src="images/s4-miguel-study-mode.png" width="300"></a><br><sub><b>Image 15</b>. Study mode with the switch "Estoy estudiando ahora", the durations, the gaps of the week with "Ocultar" and the study periods (emulator)</sub></td></tr></table>
+
 #### 4.1.4 My matches in the Kotlin app (Sofía Arias)
 
 It uses `GET /matches/user/{userId}/history` and `POST /matches/{matchId}/ratings`, the same endpoints as the Flutter app.
@@ -422,6 +429,20 @@ It is a simple chat on purpose, with no read receipts, no list of conversations 
 **Value for the app.** The student stays in the app from the moment they see that a friend is free until they meet, so more plans start and end inside GapFinder. The chat only works between friends whose request was accepted, so it does not open a door to messages from strangers, which keeps the trust in the app. The time a message takes to reach the server is the data of BQ 17 of the Kotlin subgroup, and the same chat exists in the Kotlin app.
 
 #### 4.2.3 Study mode (Miguel Cabrera)
+
+Study mode lets the student stop being visible for a while without logging out or deleting their schedule.
+
+| What the student does | What the app and the backend do |
+|---|---|
+| Turns on "Estoy estudiando ahora" | The student chooses 30 min, 1 h or until the gap ends, and the app remembers the last duration chosen. A period must end after it starts and lasts at most 12 hours. |
+| Hides a whole gap of the week | The "Ocultar" switch of a gap creates a period with the start and the end of that gap. |
+| Is studying | While a period lasts, the backend leaves the student out of the match candidates, the match requests and the nearby friends alert. The Match tab shows the study mode banner and turns off the search button. |
+| Removes a period | "Quitar" removes it at once. Removing is idempotent in the backend, so a period that is already gone counts as removed. |
+| The period ends | The countdown reaches zero, the banner goes away and the student is visible again without doing anything. |
+
+**Why we chose it.** The app worked in only one direction. It made a student visible every time they had a gap, but sometimes a gap is for studying or resting. There was no way to say no in advance, so the student received requests that they could only reject one by one. That goes against the Sprint 1 promise that the student controls when they are visible. Study mode replaces the audience selection of Sprint 1 with something simpler, a switch with a time.
+
+**Value for the app.** When the student does not want company they do not have to reject requests one by one or stop using the app, because they can hide for a while and become visible again by themselves when the period ends. The candidates of a match search get better, because the people who appear are the ones who really want company, so a request is less likely to be ignored or rejected. It also protects the privacy of the student, who is hidden from the nearby friends alert too. BQ 15 tells the team in which gaps it is used and if it should stay.
 
 ### 4.3 How the strategies fit together
 
@@ -725,17 +746,86 @@ On the emulator, with more steps of the same flow
 | The backend answers 409 (already saved) | `ChatCouriers` | Pending actions queue | A 409 counts as delivered, because the message is already on the backend. |
 | The backend rejects the message (400 or 422) | `ChatPage` / `ChatCouriers` | Inform | The message is marked as failed with the reason ("You can only message friends", or "This message can't be sent (empty or longer than 500 characters)") and a Retry button. Retry sends it again with the same `clientId`. If the rejection arrives from the queue, a toast says "A message couldn't be sent. Open the chat and tap Retry". |
 
+
 **Rationale.** A chat message is something the student writes once and expects to arrive, so the screen does not ask them to wait for the network. It saves the message in Room and in the pending actions queue that already existed from Sprint 3, and it shows it as waiting. The queue keeps the order of the messages, and the `clientId` makes sending a message again safe. The messages already seen are read many times, so they are shown from Room when there is no connection. The polling stops without a connection because it would only fail and waste battery.
 
 ### 4.6 Study mode (Miguel Cabrera)
 
 #### 4.6.1 Caching
 
+| What is cached | Key | Maximum entries | Expiry policy | Cleared when |
+|---|---|---|---|---|
+| Study periods, shared by the study mode screen and the Match tab | user id | 4 | `ValueBasedExpiry`, it expires at the nearest end time of the periods, or after 5 minutes if there are none | Logout |
+
+**Why it fits study mode.** The same periods are needed by two screens, the study mode screen and the Match tab, which shows the banner and turns off the search button. The Match tab is where the student searches for a match, so it has to know at once if the student is studying. With one cache shared by both screens, turning the mode on in one is known at once by the other, without reading SQLite or asking the backend again, and both screens always agree. The time of the entry is the moment when the data stops being true. When the nearest period ends the student is visible again, so the entry expires exactly then. The next read is a miss, the periods are read again and both screens update by themselves, so the banner goes away on time. With no periods the entry lives 5 minutes, so a period made from another phone also shows up. There is one entry per student, so 4 entries are enough.
+
+After the first read (`FALLO`) the periods come from memory in every next read (`ACIERTO`, hits up to 6, size=1/4). The FALLO line already shows expired=1, because an earlier entry had expired, so that read went to SQLite and the next ones came from memory again.
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-estudio_1_caching_multithreading.png"><img src="images/s4-fn-estudio_1_caching_multithreading.png" width="700"></a><br><sub><b>Image 50</b>. Console of study mode with one FALLO and then ACIERTO six times</sub></td></tr></table>
+
 #### 4.6.2 Local storage
+
+| What is saved | Storage | File |
+|---|---|---|
+| Study periods of the student, with `synced` | SQLite, table `study_periods` | `lib/data/local/miguel/study_period_dao.dart`, `miguel_database_module.dart` |
+| Preferred duration of the study mode | SharedPreferences, key `study_default_minutes:<userId>` | `lib/data/local/miguel/study_mode_prefs.dart` |
+
+**Why SQLite for the periods.** Study mode has to work when the student turns it on, also without a signal, so the period is saved on the phone first. The periods are rows with a start, an end, their `clientId` and the id of the backend, they are removed one by one and the ones that ended are deleted. The column `synced` says if the backend already has the period, and that decides what removing it means. If the period never left the phone, removing it only cancels its pending send. If it is already in the backend, a DELETE goes to the queue.
+
+**Why SharedPreferences for the duration.** It is one number per student, read when the screen opens to select the chip that the student used last time.
+
+A period created without internet stays in SQLite with `synced = 0` until it is sent, so study mode works without internet and the period shows at once.
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-estudio_4_local_storage_codigo.png"><img src="images/s4-fn-estudio_4_local_storage_codigo.png" width="450"></a><br><sub><b>Image 51</b>. StudyPeriodDao with the table study_periods and the column synced, saved with db.insert (ConflictAlgorithm.replace)</sub></td><td align="center" valign="top"><a href="images/s4-fn-estudio_2_local_storage_eventual_pendiente.png"><img src="images/s4-fn-estudio_2_local_storage_eventual_pendiente.png" width="300"></a><br><sub><b>Image 52</b>. The period created in airplane mode, saved with synced = 0 and shown as "Pendiente de enviar"</sub></td></tr></table>
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-local_storage_base_de_datos.png"><img src="images/s4-fn-local_storage_base_de_datos.png" width="450"></a><br><sub><b>Image 53</b>. The one SQLite database of the app, gapfinder.db. AppDatabase is a singleton and each module adds its tables when the database opens (openDatabase with onOpen createModuleTables)</sub></td></tr></table>
 
 #### 4.6.3 Multi-threading
 
+| Tool | Where | What it does |
+|---|---|---|
+| **Isolate** (`Isolate.run`) | `buildStudyPlan` in `lib/viewmodels/match/study_plan_processing.dart` | It sorts the periods, joins the ones that overlap in one pass and crosses them with the gaps of the week to know which gaps are hidden and until when |
+| **Future.wait** with handlers | `refresh` in `StudyModeViewModel` | It asks the backend for the gaps of the week and the study periods at the same time and handles the answer with `then`, `catchError` and `whenComplete` |
+
+**Why an isolate in study mode.** The plan crosses two lists, all the gaps of the week and all the periods, and it is calculated again on every change, when the screen loads, when the student turns the mode on, hides a gap or removes a period. That happens right when the student taps a switch, so the switch and the countdown must not stop while it runs. It is CPU work that does not wait for anything, so it runs in another isolate, and an older plan that finishes late is ignored. The Match tab only needs to know until when the student is studying, which is a very small calculation, so it does it directly and does not pay the cost of starting an isolate.
+
+**Why Future.wait with handlers.** The gaps of the week and the periods come from two endpoints that do not depend on each other, and the plan needs both, so they are asked at the same time. The screen already shows what was saved while it waits. `then` merges the answer with the periods that wait in the queue, `catchError` keeps the saved data on screen if the network fails, and `whenComplete` turns off the loading.
+
+The countdown of study mode runs on the same thread as the UI, so we do not present it as multi-threading.
+
+Each `buildStudyPlan runs in isolate` line with `_RemoteRunner._remoteExecute` shows that the plan is calculated in a worker isolate every time the screen changes.
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-estudio_1_caching_multithreading.png"><img src="images/s4-fn-estudio_1_caching_multithreading.png" width="700"></a><br><sub><b>Image 54</b>. Console of study mode. Every buildStudyPlan line runs in _RemoteRunner._remoteExecute, the worker isolate</sub></td></tr></table>
+
 #### 4.6.4 Eventual connectivity
+
+| Strategy | Where | Why it fits study mode |
+|---|---|---|
+| **Network falling back to cache** | Gaps and study periods | The periods are needed to know if the student is hidden, also without a connection, so the saved ones are shown with the banner. |
+| **Cached on network response** | Every list of periods the backend sends | The saved periods are always the last ones the backend confirmed. |
+| **Pending actions queue** (ours) | Turn on or remove a period | The student usually turns study mode on in places without a good signal, like the library or a classroom. The period goes to the queue with the key `study_mode:<userId>:<clientId>` and reaches the backend later, and a 409 for a repeated `clientId` counts as sent. |
+| **Optimistic action** (ours) | The period and the Match banner | The period shows at once with "Pendiente de enviar" and the Match tab shows the banner at once, so the student knows they are hidden from that moment. |
+| **Generic fallback** | Nothing saved | Each list with nothing saved shows its own message, like "No tienes periodos de estudio activos", and the switch still works with 30 min or 1 h. |
+
+| Scenario | Screen | Strategy | What happens without a connection | Evidence |
+|---|---|---|---|---|
+| Open study mode | Study mode | **Network falling back to cache** | The gaps and periods saved in SQLite are shown with the banner "Sin conexión · tus cambios se enviarán cuando vuelva". | Image 55, Image 57 |
+| Turn on study mode | Study mode | **Pending actions queue** | The period is saved with `synced = 0`, applied at once and queued. The message says "Se sincronizará al volver la conexión" and the period shows "Pendiente de enviar". | Image 55, Image 57 |
+| Remove a period that never reached the backend | Study mode | **Pending actions queue** | The pending POST is cancelled and the period is deleted from the phone, so nothing is sent. | |
+| Remove a period that is already in the backend | Study mode | **Pending actions queue** | A DELETE is queued and sent when the connection returns. | |
+| See the Match tab while studying | Match | **Network falling back to cache** | The banner "Modo estudio activo hasta HH:mm — no apareces en matches" comes from the saved periods. The Match tab also shows "Quita el modo estudio para buscar un match", and without a connection "Buscar un match necesita conexión". | Image 58 |
+| The connection returns | Study mode | **Pending actions queue** | The queue sends the periods and the screen reloads from the backend. | Image 56, Image 59 |
+
+**Evidence**
+
+On the test phone
+
+<table><tr><td align="center" valign="top"><a href="images/s4-fn-estudio_2_local_storage_eventual_pendiente.png"><img src="images/s4-fn-estudio_2_local_storage_eventual_pendiente.png" width="300"></a><br><sub><b>Image 55</b>. Study mode turned on in airplane mode. The banner says the changes will be sent when the connection returns and the period 12:28 to 13:28 shows "Pendiente de enviar"</sub></td><td align="center" valign="top"><a href="images/s4-fn-estudio_3_eventual_enviado.png"><img src="images/s4-fn-estudio_3_eventual_enviado.png" width="300"></a><br><sub><b>Image 56</b>. The Wi Fi came back. It is the same period 12:28 to 13:28, now without "Pendiente de enviar" and with the countdown "Termina en 58:59"</sub></td></tr></table>
+
+On the emulator, with more steps of the same flow
+
+<table><tr><td align="center" valign="top"><a href="images/s4-miguel-EC1.png"><img src="images/s4-miguel-EC1.png" width="300"></a><br><sub><b>Image 57</b>. Study mode turned on without connection (30 min), with the countdown, the period in "Pendiente de enviar" and "Se sincronizará al volver la conexión" (emulator)</sub></td><td align="center" valign="top"><a href="images/s4-miguel-EC2.png"><img src="images/s4-miguel-EC2.png" width="300"></a><br><sub><b>Image 58</b>. Match tab without connection, with the study mode banner and the search turned off (emulator)</sub></td><td align="center" valign="top"><a href="images/s4-miguel-EC3.png"><img src="images/s4-miguel-EC3.png" width="300"></a><br><sub><b>Image 59</b>. The connection came back and the period was sent, so "Pendiente de enviar" is gone (emulator)</sub></td></tr></table>
+
 
 ---
 
@@ -769,6 +859,67 @@ Each person of the Flutter team designed and implemented one micro-optimization 
 The micro-optimizations of the Kotlin app are in section 5.7, with their own way of measuring.
 
 ### 5.3 Miguel Cabrera, build each tab only when it is opened
+
+**From the course.** One of the common performance bug patterns is *wasted work on UI that is not visible*. It also touches HTTP requests, which the course lists as a point of performance failure.
+
+**The problem.** In `lib/views/main/main_view.dart`, the `IndexedStack` of the home screen built the 5 tabs when the app opened, and each tab created its ViewModel, which loaded data from the network. The student only sees Schedule, but the app also asked for all the friendships and the gap of each friend (Friends), the 325 Open Tables with a participants request per open table and two location requests (Open Tables), and the data of Match and Recommendations.
+
+**The change.** Each tab and its ViewModel are created the first time the student opens that tab, and after that the tab stays alive as before. The first opening does not call `refresh()`, because `init()` of the new ViewModel already loads the data, so there is no double load. (GapFinderFrontEnd-Dart PR #97)
+
+```dart
+// Micro-optimización (lazy tabs): a tab and its ViewModel are built only the first time it is opened
+final Set<int> _visited = {};
+
+Widget build(BuildContext context) {
+  final vm = context.watch<MainViewModel>();
+  // Covers the first tab, the one restored from the last session and the ones opened from a reminder
+  _visited.add(vm.selectedIndex);
+
+  return Scaffold(
+    body: IndexedStack(
+      index: vm.selectedIndex,
+      children: [
+        for (var i = 0; i < widget.tabs.length; i++)
+          // A tab that was never opened is an empty box that reads no ViewModel
+          _visited.contains(i) ? widget.tabs[i] : const SizedBox.shrink(),
+      ],
+    ),
+    bottomNavigationBar: BottomNav(activeTab: vm.activeTabId, onTab: _onTabChanged),
+  );
+}
+```
+
+**How we measured.** With the session of Mateo already open, we closed the app completely, opened it with `flutter run --profile` and left it on Schedule for 10 seconds without touching it. Ten seconds after the first frame the app prints `[PERF][startup] summary 10s` with the requests that went out, the ones that finished, the bytes and the tabs created. Then, in DevTools, we loaded all the CPU samples of the start (sampling rate low, **Load all CPU samples**) and opened Network.
+
+**Results**
+
+| Metric | c1 | c2 | c3 | Average |
+|---|---|---|---|---|
+| Requests in the first 10 s, before | 43 | 43 | 43 | **43** |
+| Requests in the first 10 s, after | 5 | 5 | 5 | **5** |
+| Data downloaded, before | 203.4 KB | 203.4 KB | 203.4 KB | **203.4 KB** |
+| Data downloaded, after | 3.4 KB | 3.4 KB | 3.4 KB | **3.4 KB** |
+| Tabs created at start, before | 5 | 5 | 5 | **5** |
+| Tabs created at start, after | 1 | 1 | 1 | **1** |
+| CPU Profiler duration of the start, before | 4.1 s (3303 samples) | Bar cut in the capture | 8.5 s (6908 samples) | **≈ 6.3 s** |
+| CPU Profiler duration of the start, after | 45.6 ms (137 samples) | 398.7 ms (351 samples) | 223.0 ms (197 samples) | **≈ 222 ms** |
+
+The requests, the data and the tabs were the same in the 3 runs of each side, so the result is stable. In the capture of the second run before the change the samples are loaded, but the bottom bar with the duration was cut, so the average of the CPU uses c1 and c3. These are the log lines that support the table.
+
+| | Before | After |
+|---|---|---|
+| `summary 10s` | `requests=43 (completed=43 pending=0) bytes=203.4KB tabs=5 (Schedule,Friends,Match,OpenTables,Recommendations)` | `requests=5 (completed=5 pending=0) bytes=3.4KB tabs=1 (Schedule)` |
+| `[PERF][tab] ... created` | Schedule, Friends, Match, OpenTables, Recommendations and LocationBanner (6 lines) | Only Schedule (1 line) |
+
+The full lines of the 3 runs are in [before](images/s4-miguel-m1-before-logs.txt) and [after](images/s4-miguel-m1-after-logs.txt).
+
+<table><tr><td align="center" valign="top"><a href="images/s4-miguel-m1-before-cpu.png"><img src="images/s4-miguel-m1-before-cpu.png" width="450"></a><br><sub><b>Image 60</b>. Before, CPU Profiler of the start with 4.1 s and 3303 samples, spent on building and drawing 5 tabs</sub></td><td align="center" valign="top"><a href="images/s4-miguel-m1-after-cpu.png"><img src="images/s4-miguel-m1-after-cpu.png" width="450"></a><br><sub><b>Image 61</b>. After, CPU Profiler of the start with 45.6 ms and 137 samples, only the start of Schedule and a few socket calls</sub></td></tr></table>
+
+<table><tr><td align="center" valign="top"><a href="images/s4-miguel-m1-before-network.png"><img src="images/s4-miguel-m1-before-network.png" width="450"></a><br><sub><b>Image 62</b>. Before, Network with the requests after the start (DevTools was opened after the first 10 s, see the note below)</sub></td><td align="center" valign="top"><a href="images/s4-miguel-m1-after-network.png"><img src="images/s4-miguel-m1-after-network.png" width="450"></a><br><sub><b>Image 63</b>. After, Network with only the check of notifications every 10 s and no request to /friendships or /open-tables</sub></td></tr></table>
+
+DevTools only records the network from the moment it is opened, and it was opened after the first 10 seconds. That is why the Network captures show the requests that come after the start, and the `summary 10s` line is the count of the first 10 seconds.
+
+**Conclusion.** When the app opens it no longer makes 38 requests and downloads about 200 KB that the student never sees, and the start uses much less CPU. A tab that is not opened spends no network, CPU or memory.
 
 ### 5.4 Joel Niño, pause the background work when the app is hidden
 
@@ -914,7 +1065,35 @@ The APK numbers of both sides are also in [APK size before and after](images/s4-
 These are all the files of the before and the after of the three micro-optimizations, run by run (c1, c2 and c3). The tables above use the average of these runs. Each run has its console with every `[PERF]` line and its DevTools captures. Click a title to open it.
 
 <details>
+<summary><b>Micro-optimization 1 (Miguel Cabrera), build each tab only when it is opened</b></summary>
+
+
+**Before**
+
+| Run | CPU Profiler of the start | Network | Console |
+|---|---|---|---|
+| c1 | <a href="images/s4-ev-miguel_m1_antes_c1_cpu_arranque.png"><img src="images/s4-ev-miguel_m1_antes_c1_cpu_arranque.png" width="230"></a> | <a href="images/s4-ev-miguel_m1_antes_c1_network.png"><img src="images/s4-ev-miguel_m1_antes_c1_network.png" width="230"></a> | [c1 console](images/s4-ev-miguel_m1_antes_c1_consola.txt) |
+| c2 | <a href="images/s4-ev-miguel_m1_antes_c2_cpu_arranque.png"><img src="images/s4-ev-miguel_m1_antes_c2_cpu_arranque.png" width="230"></a> | <a href="images/s4-ev-miguel_m1_antes_c2_network.png"><img src="images/s4-ev-miguel_m1_antes_c2_network.png" width="230"></a> | [c2 console](images/s4-ev-miguel_m1_antes_c2_consola.txt) |
+| c3 | <a href="images/s4-ev-miguel_m1_antes_c3_cpu_arranque.png"><img src="images/s4-ev-miguel_m1_antes_c3_cpu_arranque.png" width="230"></a> | <a href="images/s4-ev-miguel_m1_antes_c3_network.png"><img src="images/s4-ev-miguel_m1_antes_c3_network.png" width="230"></a> | [c3 console](images/s4-ev-miguel_m1_antes_c3_consola.txt) |
+
+Summary of the 3 runs in [the log summary](images/s4-ev-miguel_m1_antes_resumen_logs.txt).
+
+
+**After**
+
+| Run | CPU Profiler of the start | Network | Console |
+|---|---|---|---|
+| c1 | <a href="images/s4-ev-miguel_m1_despues_c1_cpu_arranque.png"><img src="images/s4-ev-miguel_m1_despues_c1_cpu_arranque.png" width="230"></a> | <a href="images/s4-ev-miguel_m1_despues_c1_network.png"><img src="images/s4-ev-miguel_m1_despues_c1_network.png" width="230"></a> | [c1 console](images/s4-ev-miguel_m1_despues_c1_consola.txt) |
+| c2 | <a href="images/s4-ev-miguel_m1_despues_c2_cpu_arranque.png"><img src="images/s4-ev-miguel_m1_despues_c2_cpu_arranque.png" width="230"></a> | <a href="images/s4-ev-miguel_m1_despues_c2_network.png"><img src="images/s4-ev-miguel_m1_despues_c2_network.png" width="230"></a> | [c2 console](images/s4-ev-miguel_m1_despues_c2_consola.txt) |
+| c3 | <a href="images/s4-ev-miguel_m1_despues_c3_cpu_arranque.png"><img src="images/s4-ev-miguel_m1_despues_c3_cpu_arranque.png" width="230"></a> | <a href="images/s4-ev-miguel_m1_despues_c3_network.png"><img src="images/s4-ev-miguel_m1_despues_c3_network.png" width="230"></a> | [c3 console](images/s4-ev-miguel_m1_despues_c3_consola.txt) |
+
+Summary of the 3 runs in [the log summary](images/s4-ev-miguel_m1_despues_resumen_logs.txt).
+
+</details>
+
+<details>
 <summary><b>Micro-optimization 2 (Joel Niño), pause the background work when the app is hidden</b></summary>
+
 
 **Before**
 
@@ -925,6 +1104,7 @@ These are all the files of the before and the after of the three micro-optimizat
 | c3 | <a href="images/s4-ev-joel_m2_antes_c3_logging.png"><img src="images/s4-ev-joel_m2_antes_c3_logging.png" width="230"></a> | <a href="images/s4-ev-joel_m2_antes_c3_network.png"><img src="images/s4-ev-joel_m2_antes_c3_network.png" width="230"></a> | [c3 console](images/s4-ev-joel_m2_antes_c3_consola.txt) |
 
 Summary of the 3 runs in [the log summary](images/s4-ev-joel_m2_antes_resumen_logs.txt).
+
 
 **After**
 
@@ -941,6 +1121,7 @@ Summary of the 3 runs in [the log summary](images/s4-ev-joel_m2_despues_resumen_
 <details>
 <summary><b>Micro-optimization 3 (Sofía Morato), logos at the size they are drawn</b></summary>
 
+
 **Before**
 
 | Run | Phone, Welcome | Phone, Main | Phone, Match | Console |
@@ -956,6 +1137,7 @@ Summary of the 3 runs in [the log summary](images/s4-ev-joel_m2_despues_resumen_
 | c3 | <a href="images/s4-ev-sofia_m3_antes_c3_memory_welcome.png"><img src="images/s4-ev-sofia_m3_antes_c3_memory_welcome.png" width="230"></a> | <a href="images/s4-ev-sofia_m3_antes_c3_memory_main.png"><img src="images/s4-ev-sofia_m3_antes_c3_memory_main.png" width="230"></a> | <a href="images/s4-ev-sofia_m3_antes_c3_memory_match.png"><img src="images/s4-ev-sofia_m3_antes_c3_memory_match.png" width="230"></a> | [c3 console](images/s4-ev-sofia_m3_antes_c3_consola.txt) |
 
 App Size of the APK in [the App Size capture](images/s4-ev-sofia_m3_antes_appsize_assets.png), the weight of the files in [the weight of the logos](images/s4-ev-sofia_m3_antes_peso_logos.txt) and the summary of the 3 runs in [the log summary](images/s4-ev-sofia_m3_antes_resumen_logs.txt). The APK analysis file and the build console of the before were damaged in the evidence folder (the files only have empty bytes), so the before of the APK comes from the App Size capture.
+
 
 **After**
 
