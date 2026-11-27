@@ -442,7 +442,7 @@ NetworkMonitor (foundation/NetworkMonitor.kt) registers a ConnectivityManager.Ne
 
 #### 3.2.2 Sofía Arias: screens, pending actions queue and offline behavior
 
-All the screens below read the connection state through Connectivity in foundation/NetworkStatus.kt, which uses the NetworkMonitor by Daniela Martínez (section 3.2.1).
+All the screens below read the connection state through Connectivity in foundation/NetworkStatus.kt, which uses the NetworkMonitor by Daniela Martínez (section 3.2.1). Section 3.2.3 explains which strategy each screen uses and why we chose it.
 
 | Scenario | Screen | Strategy | Behavior without a connection | Evidence |
 |---|---|---|---|---|
@@ -460,7 +460,27 @@ All the screens below read the connection state through Connectivity in foundati
 | Join an Open Table | HangoutDetailPage | Pending actions queue | The request is not sent. It goes to the queue (JOIN in HangoutCouriers), a toast explains it, and the button changes to "Join pending". | <img src="images/sprint3-offline-14-join-offline.png" width="180"> <img src="images/sprint3-offline-14b-join-pending.png" width="180"> <img src="images/sprint3-offline-14c-join-synced-online.png" width="180"> |
 | Detect the current building | SpotStatusLine | Pause | The location is not sent and friends are not looked up. The header line says that building detection is paused. | <img src="images/sprint3-offline-15-building-detection-paused.png" width="180"> |
 
-#### 3.2.3 Pending actions queue
+#### 3.2.3 Sofía Arias: why we chose each strategy
+
+The names are the ones of the Eventual Connectivity class, the same as in section 3.1.1. The ones marked **(ours)** are not in the class: we added them for what the student does without a connection and for the screens that cannot work without one. The "Strategy" column of the table in section 3.2.2 uses short names (Saved data, Block, Pause...); this table says which class strategy each one is and why we picked it.
+
+We decided with one rule. If the data changes often, we ask the network first and use the saved copy only as a backup. If it almost never changes, we show the saved copy first and refresh it afterwards. If the screen needs the answer of the backend, we do not pretend: we explain it. And what the student does is never lost: it goes to the queue.
+
+| Strategy | Where | Why we chose it |
+|---|---|---|
+| **Network falling back to cache** | Open Tables map, My Open Tables, Open Table detail | Tables change all the time (people join and tables fill up), so a copy that is old would mislead the student, and we ask the network first. But inside a building the signal is often weak, so if the request fails we show what Room has with "No connection · Last updated", and the student knows how old it is. The detail only has a copy when that table was saved by the map or by My Open Tables; if not, we say that it shows up when the connection returns. |
+| **Network falling back to cache** | Activities and buildings of the creation wizard | The wizard needs them to create a table. We ask the network for both at the same time and save them; if there is no connection we use the last ones we saved, so the student can fill the wizard and publish anyway (the table goes to the queue). |
+| **Cache then network** | Interests (HobbyPickerPage) | The list of interests almost never changes and the screen belongs to the sign-up, where waiting is annoying. We show the saved list at once, ask the network afterwards and save the answer. The request is repeated when the connection returns, so if nothing was saved the list loads by itself. |
+| **Cached on network response** | Open Tables map, My Open Tables, interests, activities and buildings | Every good answer of the network is saved in Room (LocalStore). It is the reason why the strategies above have something to show later. LocalStore is the only class that reads and writes this data in Room. |
+| **Generic fallback** | Wizard catalogs, interests, Open Table detail | When there is nothing saved and no network, we show our own message that says what is missing and when it will load ("No connection. Activities and buildings load when you're back online."), with a Retry button when it applies. We never show the text of an error. |
+| **Network only** (we block and retry when the connection returns) | Log in, Create an account | They need the answer of the backend and there is nothing useful to save. The request is not sent (so the student does not wait for a timeout), a toast and an OfflineNote explain it, and when Connectivity reports online the same action runs again by itself. The password is not stored. |
+| **Pending actions queue** (ours) | Interests, create an Open Table with its photo, join an Open Table, abandonment report | These are decisions of the student, and losing them would be worse than sending them late. They are saved in Room and sent by WorkManager when the connection returns, even if the app is closed (section 3.2.4). |
+| **Disable** (ours) | Google Calendar option in the schedule setup | Importing needs Google and our backend, and there is nothing to do offline. We disable it and explain that it needs internet, but the manual option stays, so the student is not blocked. |
+| **Pause** (ours) | Detect the current building | It sends the location and looks up friends. Without a connection that would only fail and use battery, so it stops and the header line says that it is paused. |
+| **Works locally** | Location permission | Asking for the permission does not use the network, so the screen works the same. |
+| **Inform** (ours) | Landing page | The student has not tried anything yet, so we do not block: an OfflineNote says that signing up and logging in need a connection. |
+
+#### 3.2.4 Pending actions queue
 
 **Diagram file:** [pending-actions-queue.drawio](https://github.com/user-attachments/files/34082002/pending-actions-queue.drawio) · **Page:** Pending actions queue · **PNG filename:** pending-actions-queue.png
 
