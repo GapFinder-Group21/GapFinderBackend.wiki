@@ -1206,7 +1206,7 @@ The pull requests #66 and #64 of the Kotlin repository are merged into `main`.
 
 ## 6. Ethics Video
 
-**Video link**
+https://youtu.be/cxDqFOMYTtk
 
 ---
 
